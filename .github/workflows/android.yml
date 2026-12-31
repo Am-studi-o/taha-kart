@@ -94,11 +94,11 @@ jobs:
           find . -name "*.apk" -printf "%p %s\n" || true
           echo "### errors" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          grep -inE "error|fatal|cannot|no such|not found|failed|rc=" /tmp/build.log | tail -40 >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "no error lines" >> "$GITHUB_STEP_SUMMARY"
+          grep -inE "(^|: )(error|fatal error|Error:|make.*\*\*\*)|No such file|rc=[1-9]" /tmp/build.log | grep -viE "Looking for|Performing Test|asciidoctor|-- " | tail -30 >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "no error lines" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           echo "### build log tail" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          tail -c 12000 /tmp/build.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "no build log" >> "$GITHUB_STEP_SUMMARY"
+          tail -n 60 /tmp/build.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "no build log" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit $rc
 
