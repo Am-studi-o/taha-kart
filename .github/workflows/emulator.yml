@@ -44,6 +44,18 @@ jobs:
       - name: Emulator and system image
         run: |
           set -euo pipefail
+          # qemu-system-x86_64 refused to start: "libpulse.so.0: cannot open shared
+          # object file". The emulator package does not pull its runtime libraries in.
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libpulse0 libgl1 libx11-6 libxcb1 libnss3 libxcomposite1 libxcursor1 \
+            libxi6 libxtst6 libasound2t64 || sudo apt-get install -y --no-install-recommends \
+            libpulse0 libgl1 libx11-6 libxcb1 libnss3 libxcomposite1 libxcursor1 \
+            libxi6 libxtst6 libasound2
+          # avdmanager and the emulator have to agree on where the avd lives, or the
+          # emulator answers "Unknown AVD name [taha]".
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
           SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           SDKM="$SDK/cmdline-tools/latest/bin/sdkmanager"
           if [ ! -x "$SDKM" ]; then SDKM=$(find "$SDK" -name sdkmanager -type f | head -1); fi
@@ -53,10 +65,14 @@ jobs:
             -k "system-images;android-33;google_apis;x86_64" -d pixel_5 --force
           "$SDK/emulator/emulator" -version > /tmp/shots/emulator-version.txt 2>&1 || true
           cat /tmp/shots/emulator-version.txt
+          "$SDK/emulator/emulator" -list-avds > /tmp/shots/avd-list.txt 2>&1 || true
+          cat /tmp/shots/avd-list.txt
+          ls -l "$ANDROID_AVD_HOME" >> /tmp/shots/avd-list.txt 2>&1 || true
 
       - name: Boot, install, start, screenshot
         run: |
           set +e
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
           SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           export PATH="$SDK/emulator:$SDK/platform-tools:$PATH"
           emulator -avd taha -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim \
