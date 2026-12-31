@@ -69,7 +69,20 @@ jobs:
             https://svn.code.sf.net/p/supertuxkart/code/stk-assets stk-assets
           du -sh stk-assets
 
+      - name: Restore built dependencies
+        id: deps-cache
+        uses: actions/cache@v4
+        with:
+          # Bump the version suffix whenever a dependency is added or repinned:
+          # a restored tree is trusted because make_deps.sh only skips what is stamped.
+          key: stk-deps-arm64-v8a-v1
+          path: |
+            android/deps-arm64-v8a
+            android/mesa
+
       - name: Dependencies sources
+        # Always fetched: the cache holds the compiled trees, not the sources, and a
+        # cache restored from a failed run still needs them for the missing stamps.
         run: |
           set -euo pipefail
           curl -L --retry 3 -o /tmp/deps.tar.xz \
@@ -200,3 +213,19 @@ jobs:
           name: apk
           path: /tmp/out/*.apk
           if-no-files-found: warn
+
+      - name: Publish the APK as a prerelease asset
+        # A release asset is the only copy of the APK that can be fetched without a
+        # token, which is how it gets checked and handed over. Prerelease: this is a
+        # test build, not the published game.
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -l /tmp/out
+          gh release create "build-${GITHUB_RUN_NUMBER}" /tmp/out/*.apk \
+            --target "${GITHUB_SHA}" \
+            --prerelease \
+            --title "Taha Kart build ${GITHUB_RUN_NUMBER}" \
+            --notes "Automatic build from ${GITHUB_SHA:0:7}. A test build, not a release of the game." \
+            || gh release upload "build-${GITHUB_RUN_NUMBER}" /tmp/out/*.apk --clobber
