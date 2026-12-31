@@ -5,6 +5,9 @@ on:
   push:
     branches: [ master, build ]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -120,6 +123,17 @@ jobs:
           mkdir -p /tmp/out && find . -name "*.apk" -exec cp {} /tmp/out/ \; || true
           ls -l /tmp/out || true
           if [ -z "$(ls -A /tmp/out 2>/dev/null)" ]; then echo "no apk produced"; exit 1; fi
+
+      - name: Publish the build log to the ci-logs branch
+        if: always()
+        run: |
+          git config user.email "ci@taha-kart.local"
+          git config user.name "taha-kart ci"
+          mkdir -p ci-logs
+          tail -c 400000 /tmp/build.log > ci-logs/build.log 2>/dev/null || echo "no log" > ci-logs/build.log
+          git add -f ci-logs/build.log
+          git commit -m "ci log for ${GITHUB_SHA}" || true
+          git push --force origin HEAD:refs/heads/ci-logs || true
 
       - name: Upload APK
         if: always()
