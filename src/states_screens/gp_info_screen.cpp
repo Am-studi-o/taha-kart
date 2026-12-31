@@ -18,6 +18,8 @@
 
 #include "states_screens/gp_info_screen.hpp"
 
+#include "states_screens/story_screen.hpp"
+
 #include "audio/sfx_manager.hpp"
 #include "challenges/unlock_manager.hpp"
 #include "config/player_manager.hpp"
@@ -378,7 +380,23 @@ void GPInfoScreen::eventCallback(Widget *, const std::string &name,
             }
 
             m_gp.changeReverse(getReverse());
-            RaceManager::get()->startGP(m_gp, false, false);
+
+            // Before a cup of the story, the father says his line and then the cup
+            // starts on its own when the last line is done. A cup with no scene
+            // starts straight away, exactly as before.
+            const std::string story_scene =
+                StoryScreen::getSceneForGP(m_gp.getId());
+            if (story_scene.empty())
+            {
+                RaceManager::get()->startGP(m_gp, false, false);
+            }
+            else
+            {
+                std::vector<std::string> scene(1, story_scene);
+                StoryScreen::getInstance()->setScenes(scene);
+                StoryScreen::getInstance()->setNextGP(m_gp.getId());
+                StoryScreen::getInstance()->push();
+            }
         }
         else if (button == "continue")
         {

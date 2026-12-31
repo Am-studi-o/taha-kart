@@ -63,6 +63,10 @@ private:
     static std::map<std::string, std::vector<Line> > m_scenes;
     static bool m_loaded;
 
+    /** When the story is over, start this cup instead of going back. Empty means
+     *  go back. The id is a grand prix id, looked up when the last line is done. */
+    static std::string m_next_gp;
+
     /** The scenes to play, in order. */
     std::vector<std::string> m_playlist;
     unsigned int             m_playlist_pos;
@@ -85,6 +89,12 @@ private:
 
 public:
     void setScenes(const std::vector<std::string> &scene_ids);
+
+    /** Start this cup when the story ends. */
+    void setNextGP(const std::string &gp_id) { m_next_gp = gp_id; }
+
+    /** The scene the father says before a cup, or "" for a cup with no scene. */
+    static std::string getSceneForGP(const std::string &gp_id);
 
     /** The scenes of the story, in the order the client tells it. */
     static std::vector<std::string> getStoryOrder();

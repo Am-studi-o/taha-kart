@@ -31,6 +31,9 @@
 #include "guiengine/engine.hpp"
 #include "guiengine/widgets/label_widget.hpp"
 #include "io/file_manager.hpp"
+#include "race/grand_prix_data.hpp"
+#include "race/grand_prix_manager.hpp"
+#include "race/race_manager.hpp"
 #include "states_screens/state_manager.hpp"
 #include "utils/log.hpp"
 #include "utils/string_utils.hpp"
@@ -44,6 +47,7 @@ static const float AFTER_VOICE_PAUSE = 0.8f;
 
 std::map<std::string, std::vector<StoryScreen::Line> > StoryScreen::m_scenes;
 bool StoryScreen::m_loaded = false;
+std::string StoryScreen::m_next_gp;
 
 // ----------------------------------------------------------------------------
 StoryScreen::StoryScreen() : Screen("story.stkgui")
@@ -68,6 +72,18 @@ std::vector<std::string> StoryScreen::getStoryOrder()
     order.push_back("ending");
     return order;
 }   // getStoryOrder
+
+// ----------------------------------------------------------------------------
+/** The cup definitions are named 1_..., 2_..., 3_..., and that is the only thing
+ *  that ties a cup to the scene the father says before it. */
+std::string StoryScreen::getSceneForGP(const std::string &gp_id)
+{
+    if (gp_id.size() < 2) return "";
+    if (gp_id[0] == '1' && gp_id[1] == '_') return "advice_cup1";
+    if (gp_id[0] == '2' && gp_id[1] == '_') return "advice_cup2";
+    if (gp_id[0] == '3' && gp_id[1] == '_') return "advice_cup3";
+    return "";
+}   // getSceneForGP
 
 // ----------------------------------------------------------------------------
 void StoryScreen::setScenes(const std::vector<std::string> &scene_ids)
@@ -222,6 +238,16 @@ void StoryScreen::nextLine()
 
     stopVoice();
     StateManager::get()->popMenu();
+
+    // The father has had his say: now the cup he was talking about.
+    if (!m_next_gp.empty())
+    {
+        const std::string gp_id = m_next_gp;
+        m_next_gp.clear();
+        const GrandPrixData *gp = grand_prix_manager->getGrandPrix(gp_id);
+        if (gp != NULL)
+            RaceManager::get()->startGP(*gp, false, false);
+    }
 }   // nextLine
 
 // ----------------------------------------------------------------------------
