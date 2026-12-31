@@ -1404,7 +1404,7 @@ namespace UserConfigParams
                                         "Latest approved addon time.") );
 
     PARAM_PREFIX StringUserConfigParam      m_language
-            PARAM_DEFAULT( StringUserConfigParam("system", "language",
+            PARAM_DEFAULT( StringUserConfigParam("ar", "language",
                         "Which language to use (language code or 'system')") );
 
     PARAM_PREFIX BoolUserConfigParam        m_artist_debug_mode
