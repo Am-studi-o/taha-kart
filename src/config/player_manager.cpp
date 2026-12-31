@@ -61,7 +61,12 @@ void PlayerManager::setUserDetails(std::shared_ptr<Online::HTTPRequest> request,
 /** Returns whether a user is signed in or not. */
 bool PlayerManager::isCurrentLoggedIn()
 {
-    return getCurrentPlayer()->isLoggedIn();
+    // The current player is still being constructed when the achievements of a fresh
+    // profile are created, and an achievement that is already satisfied calls back into
+    // here through Achievement::onCompletion. Without this check the game dies on a null
+    // dereference the first time it is started on a device.
+    PlayerProfile* player = getCurrentPlayer();
+    return player != NULL && player->isLoggedIn();
 }   // isCurrentLoggedIn
 
 // ----------------------------------------------------------------------------
