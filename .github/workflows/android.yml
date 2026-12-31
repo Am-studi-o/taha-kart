@@ -8,6 +8,12 @@ on:
 permissions:
   contents: write
 
+# One build at a time per branch: a new push replaces the run in flight instead of
+# leaving a four-ABI build burning a runner for an hour.
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -76,6 +82,25 @@ jobs:
           cp -a "$SRC"/. lib/
           ls lib | head -30
 
+      - name: Start log pusher
+        # A full native build here runs well past half an hour. Push the log to the ci-logs
+        # branch every couple of minutes so progress and the first error can be read with git
+        # instead of waiting for the run to end (and instead of the run page, which times out).
+        run: |
+          git config user.email "ci@taha-kart.local"
+          git config user.name "taha-kart ci"
+          nohup bash -c 'while true; do
+            if [ -f /tmp/build.log ]; then
+              mkdir -p ci-logs
+              tail -c 400000 /tmp/build.log > ci-logs/build.log
+              git add -f ci-logs/build.log
+              git commit -q -m "wip log $(date -u +%H:%M:%S)" || true
+              git push --force origin HEAD:refs/heads/ci-logs || true
+            fi
+            sleep 120
+          done' > /tmp/pusher.log 2>&1 &
+          echo "pusher pid $!"
+
       - name: Build APK
         run: |
           set -uo pipefail
@@ -85,6 +110,10 @@ jobs:
           # debug, not release: make.sh exits at its keystore check for any release build,
           # and it exits with status 0, so the job reported success with no APK at all.
           export BUILD_TYPE=debug
+          # One ABI, not four: "all" makes make_deps.sh build ~15 libraries for each of
+          # armv7/aarch64/x86/x86_64, which is hours of work, and the ndk-build step then
+          # looks for deps-<abi> trees that never finished. arm64-v8a is what phones run.
+          export COMPILE_ARCH=aarch64
           # Only the hub track and one kart: the full asset set spends fifteen minutes in
           # pngquant alone before the compiler starts, and a first working APK does not need
           # every track. Widen this once the build is green.
@@ -94,26 +123,36 @@ jobs:
           # thirteen minutes of image optimisation before the compiler starts.
           export DECREASE_QUALITY=0
           export RUN_OPTIMIZE_SCRIPT=0
+          {
+            echo "=== taha-kart android build"
+            echo "run=${GITHUB_RUN_NUMBER} sha=${GITHUB_SHA} arch=${COMPILE_ARCH} karts=${KARTS} tracks=${TRACKS}"
+            echo "started=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "=== end header"
+          } > /tmp/build.log
           rc=0
-          ./generate_assets.sh > /tmp/build.log 2>&1 || rc=$?
-          echo "generate_assets rc=$rc"
+          ./generate_assets.sh >> /tmp/build.log 2>&1 || rc=$?
+          echo "rc_generate_assets=$rc" >> /tmp/build.log
           ./make_deps.sh >> /tmp/build.log 2>&1 || rc=$?
-          echo "make_deps rc=$rc"
+          echo "rc_make_deps=$rc" >> /tmp/build.log
+          # make.sh ends with check_error, which reads the status of the "if" statement above
+          # it, not of gradle, so a gradle failure exits 0 with no APK. Read gradle's own
+          # verdict from the log as well.
           ./make.sh -j"$(nproc)" >> /tmp/build.log 2>&1 || rc=$?
-          echo "make rc=$rc"
+          echo "rc_make=$rc" >> /tmp/build.log
+          grep -q "^FAILURE: Build failed" /tmp/build.log && rc=1
+          echo "finished=$(date -u +%Y-%m-%dT%H:%M:%SZ) final_rc=$rc" >> /tmp/build.log
+          echo "generate/make_deps/make rc: $rc"
           echo "--- apk search"
           find . -name "*.apk" -printf "%p %s\n" || true
+          echo "--- so search"
+          find . -name "*.so" -printf "%p %s\n" | head -20 || true
           echo "### errors" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          grep -inE "(^|: )(error|fatal error|Error:|make.*\*\*\*)|No such file|rc=[1-9]" /tmp/build.log | grep -viE "Looking for|Performing Test|asciidoctor|-- " | tail -30 >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "no error lines" >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          echo "### build log tail" >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          grep -nE "Android NDK:|ndk-build|error:|\*\*\* |No rule|recipe for|Android.mk" /tmp/build.log | tail -60 >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          grep -inE "(^|: )(error|fatal error|Error:)|No such file|No rule to make|rc_[a-z_]+=[1-9]|FAILURE:" /tmp/build.log | tail -40 >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "no error lines" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           echo "### raw tail" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          tail -n 200 /tmp/build.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "no build log" >> "$GITHUB_STEP_SUMMARY"
+          tail -n 150 /tmp/build.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "no build log" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit $rc
 
@@ -132,7 +171,7 @@ jobs:
           mkdir -p ci-logs
           tail -c 400000 /tmp/build.log > ci-logs/build.log 2>/dev/null || echo "no log" > ci-logs/build.log
           git add -f ci-logs/build.log
-          git commit -m "ci log for ${GITHUB_SHA}" || true
+          git commit -m "ci log run=${GITHUB_RUN_NUMBER} sha=${GITHUB_SHA} result=${{ job.status }}" || true
           git push --force origin HEAD:refs/heads/ci-logs || true
 
       - name: Upload APK
