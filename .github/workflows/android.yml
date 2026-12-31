@@ -168,11 +168,12 @@ jobs:
           # every track. Widen this once the build is green.
           export KARTS="tux"
           export TRACKS="overworld"
-          # 442 MB is not a phone download. Resize textures to 512, recompress them, turn
-          # the safe ones into jpeg and squeeze the audio. The separate pngquant/optipng
-          # pass stays off: it costs thirteen minutes and this pass already recompresses.
+          # 442 MB is not a phone download. Resize textures to 256, which is the size
+          # SuperTuxKart's own Android build uses, recompress them, turn the safe ones
+          # into jpeg and squeeze the audio. The separate pngquant/optipng pass stays
+          # off: it costs thirteen minutes and this pass already recompresses.
           export DECREASE_QUALITY=1
-          export TEXTURE_SIZE=512
+          export TEXTURE_SIZE=256
           export PNG_QUALITY=90
           export CONVERT_TO_JPG=1
           export SOUND_QUALITY=48
