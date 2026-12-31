@@ -1,7 +1,8 @@
 name: emulator-check
 
 # Separate from the build on purpose: this takes a published apk and only tries to
-# install and start it, so an attempt costs about fifteen minutes instead of an hour.
+# install and start it, so an attempt costs minutes instead of an hour. Every adb call
+# is wrapped in a timeout: without one, a device that never appears blocks the job.
 on:
   push:
     branches: [ emu ]
@@ -10,10 +11,16 @@ on:
 permissions:
   contents: write
 
+env:
+  # build-19 carries both arm64-v8a and x86_64; the delivered arm64-only builds cannot
+  # install on an x86_64 emulator.
+  APK_URL: https://github.com/Am-studi-o/taha-kart/releases/download/build-19/android-release.apk
+  PACKAGE: studio.am.tahakart
+
 jobs:
   emu:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,19 +31,15 @@ jobs:
             | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-          ls -l /dev/kvm || true
+          ls -l /dev/kvm || echo "no /dev/kvm"
 
-      - name: Fetch the newest published apk
+      - name: Fetch the apk
         run: |
           set -euo pipefail
           mkdir -p /tmp/out /tmp/shots
-          URL=$(curl -sS "https://api.github.com/repos/Am-studi-o/taha-kart/releases" \
-            | jq -r '[.[] | select(.prerelease)] | .[0].assets[] | select(.name | endswith(".apk")) | .browser_download_url' \
-            | head -1)
-          echo "apk: $URL"
-          curl -sSL -o /tmp/out/taha.apk "$URL"
+          curl -sSL -o /tmp/out/taha.apk "$APK_URL"
           ls -l /tmp/out
-          echo "$URL" > /tmp/shots/apk-source.txt
+          unzip -l /tmp/out/taha.apk | grep -E "lib/.*libmain.so" || true
 
       - name: Emulator and system image
         run: |
@@ -48,6 +51,8 @@ jobs:
           "$SDKM" "emulator" "platform-tools" "system-images;android-33;google_apis;x86_64"
           echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd -n taha \
             -k "system-images;android-33;google_apis;x86_64" -d pixel_5 --force
+          "$SDK/emulator/emulator" -version > /tmp/shots/emulator-version.txt 2>&1 || true
+          cat /tmp/shots/emulator-version.txt
 
       - name: Boot, install, start, screenshot
         run: |
@@ -58,39 +63,47 @@ jobs:
             -no-snapshot -memory 3072 -partition-size 6144 > /tmp/shots/emu.log 2>&1 &
           EMU_PID=$!
           echo "emulator pid $EMU_PID"
-          adb start-server
-          adb wait-for-device
-          echo "device visible"
-          BOOTED=0
-          for i in $(seq 1 60); do
-            B=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
-            if [ "$B" = "1" ]; then BOOTED=1; echo "booted after $((i*5))s"; break; fi
-            if ! kill -0 $EMU_PID 2>/dev/null; then echo "emulator process died"; break; fi
+          timeout 30 adb start-server
+          DEVICE=""
+          for i in $(seq 1 30); do
+            if ! kill -0 $EMU_PID 2>/dev/null; then echo "emulator process died after ~$((i*5))s"; break; fi
+            DEVICE=$(timeout 15 adb devices | tr -d '\r' | awk 'NR>1 && $2=="device" {print $1}' | head -1)
+            if [ -n "$DEVICE" ]; then echo "device $DEVICE after ~$((i*5))s"; break; fi
             sleep 5
           done
+          echo "device=${DEVICE:-none}"
+          timeout 30 adb devices -l > /tmp/shots/devices.txt 2>&1
+          BOOTED=0
+          if [ -n "$DEVICE" ]; then
+            for i in $(seq 1 60); do
+              B=$(timeout 15 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+              if [ "$B" = "1" ]; then BOOTED=1; echo "boot completed after ~$((i*5))s"; break; fi
+              sleep 5
+            done
+          fi
           echo "boot_completed=$BOOTED"
-          adb devices -l > /tmp/shots/devices.txt 2>&1
-          adb shell getprop ro.build.version.sdk >> /tmp/shots/devices.txt 2>&1
-          adb exec-out screencap -p > /tmp/shots/00-boot.png 2>/dev/null
+          timeout 60 adb shell getprop > /tmp/shots/props.txt 2>&1
+          timeout 60 adb exec-out screencap -p > /tmp/shots/00-home.png 2>/dev/null
           echo "--- installing"
-          adb install -r /tmp/out/taha.apk > /tmp/shots/install.txt 2>&1
+          timeout 600 adb install -r /tmp/out/taha.apk > /tmp/shots/install.txt 2>&1
           echo "install exit: $?"
           cat /tmp/shots/install.txt
-          adb shell pm list packages 2>/dev/null | tr -d '\r' | grep -i tahakart > /tmp/shots/packages.txt
+          timeout 30 adb shell pm list packages 2>/dev/null | tr -d '\r' | grep -i tahakart > /tmp/shots/packages.txt
           cat /tmp/shots/packages.txt
-          adb logcat -c 2>/dev/null
-          adb shell monkey -p studio.am.tahakart -c android.intent.category.LAUNCHER 1 \
+          timeout 30 adb logcat -c 2>/dev/null
+          timeout 60 adb shell monkey -p "$PACKAGE" -c android.intent.category.LAUNCHER 1 \
             > /tmp/shots/launch.txt 2>&1
+          echo "launch exit: $?"
           cat /tmp/shots/launch.txt
-          for i in 30 60 120 180 300; do
-            sleep 30
-            adb exec-out screencap -p > /tmp/shots/at-${i}s.png 2>/dev/null
+          for i in 20 40 60 90 120 180 240 300; do
+            sleep 20
+            timeout 60 adb exec-out screencap -p > /tmp/shots/at-${i}s.png 2>/dev/null
             echo "shot ${i}s: $(stat -c %s /tmp/shots/at-${i}s.png 2>/dev/null) bytes"
           done
-          adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -i -A3 tahakart \
+          timeout 60 adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -i -A3 tahakart \
             > /tmp/shots/activity.txt
-          adb logcat -d 2>/dev/null > /tmp/shots/logcat.txt
-          adb shell ps -A 2>/dev/null | tr -d '\r' | grep -i tahakart > /tmp/shots/process.txt
+          timeout 30 adb shell ps -A 2>/dev/null | tr -d '\r' | grep -i tahakart > /tmp/shots/process.txt
+          timeout 90 adb logcat -d 2>/dev/null > /tmp/shots/logcat.txt
           ls -l /tmp/shots
 
       - name: Publish results to the ci-logs branch
@@ -101,6 +114,7 @@ jobs:
           mkdir -p ci-logs/shots
           rm -f ci-logs/shots/*
           cp /tmp/shots/* ci-logs/shots/ 2>/dev/null || true
+          ls -l ci-logs/shots || true
           git add -f ci-logs/shots || true
           git commit -m "emulator check run=${GITHUB_RUN_NUMBER}" || true
           git push --force origin HEAD:refs/heads/ci-logs || true
