@@ -64,18 +64,27 @@ jobs:
 
       - name: Build APK
         run: |
-          set -euo pipefail
+          set -uo pipefail
           cd android
           export SDK_PATH="$GITHUB_WORKSPACE/android/android-sdk"
           export NDK_PATH="$GITHUB_WORKSPACE/android/android-ndk"
           # debug, not release: make.sh exits at its keystore check for any release build,
           # and it exits with status 0, so the job reported success with no APK at all.
           export BUILD_TYPE=debug
-          ./generate_assets.sh
-          ./make_deps.sh
-          ./make.sh -j"$(nproc)"
+          rc=0
+          ./generate_assets.sh > /tmp/build.log 2>&1 || rc=$?
+          echo "generate_assets rc=$rc"
+          ./make_deps.sh >> /tmp/build.log 2>&1 || rc=$?
+          echo "make_deps rc=$rc"
+          ./make.sh -j"$(nproc)" >> /tmp/build.log 2>&1 || rc=$?
+          echo "make rc=$rc"
           echo "--- apk search"
           find . -name "*.apk" -printf "%p %s\n" || true
+          echo "### build log tail" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          tail -c 12000 /tmp/build.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "no build log" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
 
       - name: Collect APK
         if: always()
