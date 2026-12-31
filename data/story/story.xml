@@ -26,27 +26,27 @@
 
   <scene id="advice_cup1" when="before_cup" cup="overworld">
     <line speaker="عبدالرحمن" audio="advice_cup1_1.ogg">خد القفاز ده. مش هيديك سرعة، بس هيفكّرك إن اللي جوه العربية أهم من اللي براها.</line>
-    <line speaker="طه" audio="advice_cup1_2.ogg">وانت هتكون فين؟</line>
+    <line speaker="طه" audio="advice_cup1_2.ogg">وانت هتكون فين يابابا؟</line>
     <line speaker="عبدالرحمن" audio="advice_cup1_3.ogg">على الحيطة، زي كل مرة. وهفضل أشجع فيك لحد آخر لفة.</line>
-    <line speaker="طه" audio="advice_cup1_4.ogg">أنا هكسب عشانك.</line>
-    <line speaker="عبدالرحمن" audio="advice_cup1_5.ogg">لا. اكسب عشان انت. وأنا هكون مبسوط في الحالتين.</line>
+    <line speaker="طه" audio="advice_cup1_4.ogg">أنا هكسب عشانك يابابا.</line>
+    <line speaker="عبدالرحمن" audio="advice_cup1_5.ogg">لا يا طه. اكسب عشان انت. وأنا هكون مبسوط في الحالتين.</line>
   </scene>
 
   <scene id="advice_cup2" when="before_cup" cup="cup2">
     <line speaker="عبدالرحمن" audio="advice_cup2_1.ogg">لو تعبت، افتكر إن أنا كنت بقف هنا وأنا بتمنى أكون مكانك.</line>
-    <line speaker="طه" audio="advice_cup2_2.ogg">أنا مش هخيبك.</line>
+    <line speaker="طه" audio="advice_cup2_2.ogg">مش هخيب ظنك يابابا.</line>
     <line speaker="عبدالرحمن" audio="advice_cup2_3.ogg">انت عمرك ما خيبتني. ولا مرة.</line>
     <line speaker="عبدالرحمن" audio="advice_cup2_4.ogg">أنا مش خايف إنك تخسر، أنا خايف إنك تنسى إنك بتحب السباق.</line>
   </scene>
 
   <scene id="advice_cup3" when="before_cup" cup="cup3">
     <line speaker="عبدالرحمن" audio="advice_cup3_1.ogg">أنا مش عايزك تكسب عشاني.</line>
-    <line speaker="طه" audio="advice_cup3_2.ogg">ليه؟</line>
+    <line speaker="طه" audio="advice_cup3_2.ogg">ليه يابابا؟</line>
     <line speaker="عبدالرحمن" audio="advice_cup3_3.ogg">عشان انت تستاهل تكسب لوحدك. وأنا فخور بيك من قبل ما تكسب.</line>
   </scene>
 
   <scene id="between_overworld_1" when="between_races" cup="overworld" after="1">
-    <line speaker="طه" audio="between_overworld_1_1.ogg">شفتك النهاردة؟</line>
+    <line speaker="طه" audio="between_overworld_1_1.ogg">شفتك النهاردة يابابا؟</line>
     <line speaker="عبدالرحمن" audio="between_overworld_1_2.ogg">شفتك. كنت بطيء في اللفة التانية، بس اللفة الأخيرة كانت أحلى لفة شفتها في حياتي.</line>
   </scene>
 
