@@ -80,14 +80,16 @@ jobs:
           echo "deps root: $SRC"
           mkdir -p lib
           cp -a "$SRC"/. lib/
-          # The tarball ships libadrenotools as plain files, but make_deps.sh does
-          # "git clone ../lib/libadrenotools", which needs a repository. Make the copy one.
-          if [ -d lib/libadrenotools ] && [ ! -d lib/libadrenotools/.git ]; then
-            git -C lib/libadrenotools init -q
-            git -C lib/libadrenotools -c user.email=ci@local -c user.name=ci add -A
-            git -C lib/libadrenotools -c user.email=ci@local -c user.name=ci commit -qm "tarball snapshot"
-          fi
+          # The tarball ships libadrenotools as plain files with its submodule directory
+          # empty, and make_deps.sh both clones that directory and needs lib/linkernsbypass
+          # to exist inside it. Take the upstream sources at the commit the dependencies
+          # repository pins, with the submodule filled in.
+          rm -rf lib/libadrenotools
+          git clone -q https://github.com/bylaws/libadrenotools lib/libadrenotools
+          git -C lib/libadrenotools checkout -q 8fae8ce254dfc1344527e05301e43f37dea2df80
+          git -C lib/libadrenotools submodule update --init --recursive
           ls lib | head -30
+          ls lib/libadrenotools/lib/linkernsbypass | head -5
 
       - name: Start log pusher
         # A full native build here runs well past half an hour. Push the log to the ci-logs
