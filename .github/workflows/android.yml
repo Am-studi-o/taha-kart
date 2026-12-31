@@ -15,6 +15,14 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: JDK 17
+        # The runner's default JDK is too new for the Gradle 8.9 that STK pins:
+        # "Unsupported class file major version 69" kills the build before a single task runs.
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
       - name: System packages
         run: |
           sudo apt-get update
