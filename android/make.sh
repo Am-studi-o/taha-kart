@@ -78,15 +78,35 @@ if [ -z "$COMPILE_ARCH" ]; then
     COMPILE_ARCH="all"
 fi
 
-if [ "$COMPILE_ARCH" = "armv7" ]; then
-    COMPILE_ARCH="armeabi-v7a"
-elif [ "$COMPILE_ARCH" = "aarch64" ]; then
-    COMPILE_ARCH="arm64-v8a"
-elif [ "$COMPILE_ARCH" != "x86" ] && [ "$COMPILE_ARCH" != "x86_64" ] && \
-     [ "$COMPILE_ARCH" != "all" ]; then
-    echo "Unknown COMPILE_ARCH: $COMPILE_ARCH. Possible values are:" \
-         "all, armv7, aarch64, x86, x86_64"
-    exit
+# COMPILE_ARCH may be a comma separated list, so one apk can carry both the phone
+# ABI and the emulator ABI. Every entry is normalised and checked on its own; the
+# list is passed to gradle, which splits it again.
+if [ "$COMPILE_ARCH" != "all" ]; then
+    NORMALISED_ARCH=""
+    OLD_IFS="$IFS"
+    IFS=','
+    for ARCH_ENTRY in $COMPILE_ARCH; do
+        case "$ARCH_ENTRY" in
+            armv7)   ARCH_ENTRY="armeabi-v7a" ;;
+            aarch64) ARCH_ENTRY="arm64-v8a" ;;
+        esac
+        case "$ARCH_ENTRY" in
+            armeabi-v7a|arm64-v8a|x86|x86_64) ;;
+            *)
+                IFS="$OLD_IFS"
+                echo "Unknown COMPILE_ARCH: $ARCH_ENTRY. Possible values are:" \
+                     "all, armv7, aarch64, x86, x86_64"
+                exit 1
+                ;;
+        esac
+        if [ -z "$NORMALISED_ARCH" ]; then
+            NORMALISED_ARCH="$ARCH_ENTRY"
+        else
+            NORMALISED_ARCH="$NORMALISED_ARCH,$ARCH_ENTRY"
+        fi
+    done
+    IFS="$OLD_IFS"
+    COMPILE_ARCH="$NORMALISED_ARCH"
 fi
 
 # Update variables for selected build type

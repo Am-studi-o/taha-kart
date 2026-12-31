@@ -130,15 +130,35 @@ jobs:
           done' > /tmp/pusher.log 2>&1 &
           echo "pusher pid $!"
 
+      - name: Signing key for the release build
+        # Generated per build, never committed. A published game needs one keystore kept
+        # for its whole life (an update signed with a different key is refused), so this
+        # is a test key until the client wants the game on a store.
+        run: |
+          set -euo pipefail
+          PW="$(head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 24)"
+          echo "::add-mask::$PW"
+          keytool -genkeypair -keystore "$GITHUB_WORKSPACE/release.keystore" \
+            -storetype PKCS12 -alias tahakart -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$PW" -keypass "$PW" \
+            -dname "CN=AM Studios, OU=Taha Kart, O=AM Studios, C=EG"
+          {
+            echo "STK_KEYSTORE=$GITHUB_WORKSPACE/release.keystore"
+            echo "STK_STOREPASS=$PW"
+            echo "STK_ALIAS=tahakart"
+          } >> "$GITHUB_ENV"
+
       - name: Build APK
         run: |
           set -uo pipefail
           cd android
           export SDK_PATH="$GITHUB_WORKSPACE/android/android-sdk"
           export NDK_PATH="$GITHUB_WORKSPACE/android/android-ndk"
-          # debug, not release: make.sh exits at its keystore check for any release build,
-          # and it exits with status 0, so the job reported success with no APK at all.
-          export BUILD_TYPE=debug
+          # release: the debug build carried unstripped libraries and -O0 code, and a
+          # game that ships has to be the optimized one.
+          export BUILD_TYPE=release
+          export PROJECT_VERSION=0.1.0
+          export PROJECT_CODE=1
           # Two ABIs, not four: arm64-v8a is what phones run, x86_64 is what the emulator
           # runs. "all" would also build armv7 and x86 for no benefit, and the dependency
           # step has to be called once per architecture because it builds one at a time.
@@ -148,9 +168,14 @@ jobs:
           # every track. Widen this once the build is green.
           export KARTS="tux"
           export TRACKS="overworld"
-          # Skip the pngquant/optipng pass while the build is being made to work: it is about
-          # thirteen minutes of image optimisation before the compiler starts.
-          export DECREASE_QUALITY=0
+          # 442 MB is not a phone download. Resize textures to 512, recompress them, turn
+          # the safe ones into jpeg and squeeze the audio. The separate pngquant/optipng
+          # pass stays off: it costs thirteen minutes and this pass already recompresses.
+          export DECREASE_QUALITY=1
+          export TEXTURE_SIZE=512
+          export PNG_QUALITY=90
+          export CONVERT_TO_JPG=1
+          export SOUND_QUALITY=48
           export RUN_OPTIMIZE_SCRIPT=0
           {
             echo "=== taha-kart android build"
@@ -160,6 +185,8 @@ jobs:
           } > /tmp/build.log
           rc=0
           ./generate_assets.sh >> /tmp/build.log 2>&1 || rc=$?
+          # make.sh refuses a release build unless this marker matches PROJECT_VERSION.
+          touch "assets/data/supertuxkart.${PROJECT_VERSION}"
           echo "rc_generate_assets=$rc" >> /tmp/build.log
           COMPILE_ARCH=aarch64 ./make_deps.sh >> /tmp/build.log 2>&1 || rc=$?
           COMPILE_ARCH=x86_64 ./make_deps.sh >> /tmp/build.log 2>&1 || rc=$?
@@ -256,7 +283,9 @@ jobs:
             adb install -r /tmp/out/*.apk
             adb shell pm list packages | grep -i tahakart || true
             adb logcat -c || true
-            adb shell am start -W -n studio.am.tahakart_dbg/studio.am.tahakart_dbg.SuperTuxKartActivity
+            PKG="$(adb shell pm list packages | tr -d '\r' | sed -n 's/^package:studio\.am\.tahakart.*/&/p' | head -1 | sed 's/^package://')"
+            echo "installed package: $PKG"
+            adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1
             for i in 30 60 90 120 180 240 300 360; do
               sleep 30
               adb exec-out screencap -p > /tmp/shots/at-${i}s.png || true
