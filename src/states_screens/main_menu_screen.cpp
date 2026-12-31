@@ -561,6 +561,18 @@ void MainMenuScreen::eventCallback(Widget* widget, const std::string& name,
         StateManager::get()->popMenu();
         return;
     }
+    else if (selection == "quick")
+    {
+        // A race straight from the menu, without walking through three screens:
+        // the first track of the first cup, three laps, the player's own kart and
+        // three computer racers.
+        NetworkConfig::get()->unsetNetworking();
+        RaceManager::get()->setPlayerKart(0, "sara_the_racer");
+        RaceManager::get()->setNumKarts(4);
+        RaceManager::get()->setDifficulty(RaceManager::DIFFICULTY_EASY);
+        RaceManager::get()->startSingleRace("sandtrack", 3, false);
+        return;
+    }
     else if (selection == "qissa")
     {
         // The story of Taha and his father, told in their own words.

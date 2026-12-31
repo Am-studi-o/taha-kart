@@ -7236,3 +7236,7 @@ msgstr "قصة طه"
 #: data/gui/screens/story.stkgui:7
 msgid "Next"
 msgstr "التالي"
+
+#: data/gui/screens/main_menu.stkgui:10
+msgid "Quick race"
+msgstr "سباق سريع"
