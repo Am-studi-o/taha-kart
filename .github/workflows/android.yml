@@ -159,9 +159,10 @@ jobs:
           export BUILD_TYPE=release
           export PROJECT_VERSION=0.1.0
           export PROJECT_CODE=1
-          # Both ABIs while a change is being checked on an emulator; the delivered build
-          # drops x86_64.
-          export COMPILE_ARCH="arm64-v8a,x86_64"
+          # The delivery build: phones only. The emulator check ran on the two-ABI build
+          # (run 50), which is the same code with x86_64 added, and the apk a phone
+          # downloads should not carry a second copy of every library.
+          export COMPILE_ARCH="arm64-v8a"
           # Only the hub track and one kart: the full asset set spends fifteen minutes in
           # pngquant alone before the compiler starts, and a first working APK does not need
           # every track. Widen this once the build is green.
