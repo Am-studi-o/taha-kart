@@ -32,7 +32,6 @@
 #include "guiengine/widgets/label_widget.hpp"
 #include "io/file_manager.hpp"
 #include "states_screens/state_manager.hpp"
-#include "utils/file_utils.hpp"
 #include "utils/log.hpp"
 #include "utils/string_utils.hpp"
 
@@ -177,7 +176,7 @@ void StoryScreen::playVoice(const std::string &audio)
     if (sfx_manager == NULL) return;
 
     const std::string path = file_manager->getAsset("story/audio/" + audio);
-    if (path.empty() || !FileUtils::fileExist(path)) return;
+    if (path.empty() || !file_manager->fileExists(path)) return;
 
     SFXBuffer *buffer = sfx_manager->addSingleSfx("story_" + audio, path,
                                                   false, 0.0f, 0.0f, 1.0f);
