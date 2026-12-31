@@ -15,7 +15,7 @@ env:
   # The apk comes straight from the build run's artifact: a run whose release upload
   # failed still has a good apk there, and waiting for the release just to look at the
   # game costs an hour. The release url stays as the fallback.
-  BUILD_RUN_ID: "52999999649"
+  BUILD_RUN_ID: "53008434495"
   APK_URL: https://github.com/Am-studi-o/taha-kart/releases/download/build-25/android-release.apk
   PACKAGE: studio.am.tahakart
 
@@ -162,21 +162,28 @@ jobs:
           done
           shot() { timeout 60 adb exec-out screencap -p > "/tmp/shots/$1.png" 2>/dev/null; \
                    echo "$1: $(stat -c %s "/tmp/shots/$1.png" 2>/dev/null) bytes"; }
-          # «لاعب مفرد» sits at (563,420) in the 1578x728 screenshot, which is (835,623)
-          # in device pixels: the screenshots are 1.483x smaller than the screen.
+          shot() { timeout 60 adb exec-out screencap -p > "/tmp/shots/$1.png" 2>/dev/null; \
+                   echo "$1: $(stat -c %s "/tmp/shots/$1.png" 2>/dev/null) bytes"; }
+          # Screenshots are 1.483x smaller than the screen: a point read off a screenshot
+          # has to be multiplied by that to become a device coordinate.
+          # «لاعب مفرد» at (563,420) -> (835,623).
           timeout 30 adb shell input tap 835 623
           sleep 25; shot 06-single
-          # Kart selection. One tap per shot, so whatever the screen turns out to be, the
-          # run still says which tap did what. Enter activates the focused widget too.
-          timeout 30 adb shell input tap 1100 500
-          sleep 10; shot 07-pick-kart
+          # The race setup screen has no continue button: tapping a difficulty goes on.
+          # «مبتدئ» at (321,210) -> (476,311).
+          timeout 30 adb shell input tap 476 311
+          sleep 25; shot 07-difficulty
+          # Track selection: the first track sits top-left of the list.
+          timeout 30 adb shell input tap 500 400
+          sleep 20; shot 08-track
+          # Kart selection, then whatever button starts the race.
+          timeout 30 adb shell input tap 1150 500
+          sleep 12; shot 09-kart
           timeout 30 adb shell input tap 2050 980
-          sleep 12; shot 08-start
+          sleep 12; shot 10-start
           timeout 30 adb shell input keyevent 66
-          sleep 15; shot 09-enter
-          timeout 30 adb shell input tap 1170 980
-          sleep 20; shot 10-tap-bottom
-          for i in 20 40 60 80; do sleep 20; shot "11-later-${i}s"; done
+          sleep 20; shot 11-enter
+          for i in 20 40 60 80; do sleep 20; shot "12-later-${i}s"; done
           timeout 60 adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -i -A3 tahakart \
             > /tmp/shots/activity.txt
           timeout 30 adb shell ps -A 2>/dev/null | tr -d '\r' | grep -i tahakart > /tmp/shots/process.txt
