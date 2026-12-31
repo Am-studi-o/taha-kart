@@ -106,7 +106,11 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           echo "### build log tail" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          tail -n 60 /tmp/build.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "no build log" >> "$GITHUB_STEP_SUMMARY"
+          grep -nE "Android NDK:|ndk-build|error:|\*\*\* |No rule|recipe for|Android.mk" /tmp/build.log | tail -60 >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          echo "### raw tail" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          tail -n 200 /tmp/build.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "no build log" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit $rc
 
