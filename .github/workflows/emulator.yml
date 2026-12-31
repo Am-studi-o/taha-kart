@@ -171,22 +171,29 @@ jobs:
           # Screenshots are 1.483x smaller than the screen: a point read off a screenshot
           # has to be multiplied by that to become a device coordinate. The six menu icons
           # sit at screenshot x 270, 490, 705, 930, 1160, 1390, y 450.
-          # A cup, the way the boy will start one: single player, a kart, then the
-          # race setup screen. The menu in this build, read off 05-menu-45s: «سباق سريع»
-          # x 270, «قصة طه» x 490, «لاعب مفرد» x 705, all at y 450, and the screenshot is
-          # 1.483x smaller than the screen, so device x = 1046 for «لاعب مفرد».
+          # A cup, the way the boy will start one: single player, a kart, the race setup
+          # screen, then the cup. Device x = screenshot x * 1.483.
           timeout 30 adb shell input tap 1046 667
           sleep 10; shot 11-karts
-          # The green tick at screenshot (1425,615) -> device (2113,912) leaves the kart
-          # selection for the race setup screen.
+          # The green tick at screenshot (1425,615) leaves the kart selection.
           timeout 30 adb shell input tap 2113 912
-          sleep 10; shot 12-setup-10s
-          sleep 8; shot 12-setup-18s
-          # The game modes sit in the lower ribbon of race_setup.stkgui, in the order the
-          # game lists them; the first is the grand prix.
+          sleep 10; shot 12-setup
+          # The first game mode is the normal race, and it opens the tracks and cups.
           timeout 30 adb shell input tap 300 792
-          sleep 10; shot 13-mode-10s
-          sleep 8; shot 13-mode-18s
+          sleep 10; shot 13-tracks
+          # The first cup, the left trophy at screenshot (305,128).
+          timeout 30 adb shell input tap 452 190
+          sleep 8; shot 14-gpinfo-8s
+          sleep 6; shot 14-gpinfo-14s
+          # «Start Race» is the green tick in the bottom button bar of gp_info.stkgui.
+          timeout 30 adb shell input tap 1170 1000
+          sleep 8; shot 15-start-8s
+          # The father speaks before the cup; «التالي» sits at 50% across, 89.5% down.
+          for i in 1 2 3 4 5 6 7; do
+            timeout 30 adb shell input tap 1170 967
+            sleep 6; shot "16-beforecup-$i"
+          done
+          for i in 15 30 45 60 75 90; do sleep 15; shot "17-cup-${i}s"; done
           timeout 60 adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -i -A3 tahakart \
             > /tmp/shots/activity.txt
           timeout 30 adb shell ps -A 2>/dev/null | tr -d '\r' | grep -i tahakart > /tmp/shots/process.txt
