@@ -38,8 +38,11 @@ jobs:
           "$SDKM" "ndk;28.1.13356709" "platforms;android-35" "build-tools;35.0.0" || \
             "$SDKM" "ndk;28.1.13356709" "platforms;android-35"
           ln -sfn "$SDK" android/android-sdk
-          ln -sfn "$SDK/ndk/28.1.13356709" android/android-ndk
+          # NDK_PATH points at the directory that HOLDS the version folders: make.sh appends
+          # $STK_NDK_VERSION itself and looked for .../28.1.13356709/28.1.13356709.
+          ln -sfn "$SDK/ndk" android/android-ndk
           ls -l android/android-sdk android/android-ndk
+          ls "$SDK/ndk"
 
       - name: Assets (svn)
         run: |
@@ -76,6 +79,10 @@ jobs:
           # every track. Widen this once the build is green.
           export KARTS="tux"
           export TRACKS="overworld"
+          # Skip the pngquant/optipng pass while the build is being made to work: it is about
+          # thirteen minutes of image optimisation before the compiler starts.
+          export DECREASE_QUALITY=0
+          export RUN_OPTIMIZE_SCRIPT=0
           rc=0
           ./generate_assets.sh > /tmp/build.log 2>&1 || rc=$?
           echo "generate_assets rc=$rc"
