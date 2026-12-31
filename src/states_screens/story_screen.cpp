@@ -28,7 +28,12 @@
 #include "audio/sfx_base.hpp"
 #include "audio/sfx_buffer.hpp"
 #include "audio/sfx_manager.hpp"
+#include "graphics/2dutils.hpp"
+#include "graphics/irr_driver.hpp"
 #include "guiengine/engine.hpp"
+#include "guiengine/scalable_font.hpp"
+#include "karts/kart_properties.hpp"
+#include "karts/kart_properties_manager.hpp"
 #include "guiengine/widgets/label_widget.hpp"
 #include "io/file_manager.hpp"
 #include "race/grand_prix_data.hpp"
@@ -38,6 +43,9 @@
 #include "utils/log.hpp"
 #include "utils/string_utils.hpp"
 
+#include <ITexture.h>
+
+using namespace irr;
 using namespace GUIEngine;
 
 /** How long a line with no voice stays on screen before moving on. */
@@ -55,6 +63,7 @@ StoryScreen::StoryScreen() : Screen("story.stkgui")
     m_playlist_pos = 0;
     m_index        = 0;
     m_voice        = NULL;
+    m_portrait     = NULL;
     m_silence      = 0.0f;
     m_had_voice    = false;
 }   // StoryScreen
@@ -172,13 +181,10 @@ void StoryScreen::showLine(unsigned int n)
     if (n >= lines.size()) return;
     m_index = n;
 
-    LabelWidget *speaker = getWidget<LabelWidget>("speaker");
-    LabelWidget *line    = getWidget<LabelWidget>("line");
-    if (speaker != NULL)
-        speaker->setText(StringUtils::utf8ToWide(lines[n].m_speaker), true);
-    if (line != NULL)
-        line->setText(StringUtils::utf8ToWide(lines[n].m_text), true);
+    // The text itself is drawn in onDraw, over a dark panel and beside the
+    // speaker's face, so nothing here sets a widget's text.
 
+    setPortrait(lines[n].m_speaker);
     playVoice(lines[n].m_audio);
 }   // showLine
 
@@ -201,6 +207,25 @@ void StoryScreen::playVoice(const std::string &audio)
     m_voice = sfx_manager->createSoundSource(buffer);
     if (m_voice != NULL) m_voice->play();
 }   // playVoice
+
+// ----------------------------------------------------------------------------
+/** The speaker's face is the icon of the kart that racer drives, so the screen
+ *  needs no new art and the characters stay exactly the game's own. */
+void StoryScreen::setPortrait(const std::string &speaker)
+{
+    m_portrait = NULL;
+    const char *ident = NULL;
+    if (speaker == "\xd8\xb7\xd9\x87")                 ident = "sara_the_racer";   // طه
+    else if (speaker == "\xd8\xb9\xd8\xa8\xd8\xaf\xd8\xa7\xd9\x84\xd8\xb1\xd8\xad\xd9\x85\xd9\x86")
+                                                          ident = "sara_the_wizard";  // عبدالرحمن
+    if (ident == NULL) return;
+
+    const KartProperties *kp = kart_properties_manager->getKart(ident);
+    if (kp == NULL) return;
+    const std::string icon = kp->getAbsoluteIconFile();
+    if (icon.empty()) return;
+    m_portrait = irr_driver->getTexture(icon);
+}   // setPortrait
 
 // ----------------------------------------------------------------------------
 void StoryScreen::stopVoice()
@@ -273,6 +298,112 @@ void StoryScreen::onUpdate(float dt)
     const float wait = m_had_voice ? AFTER_VOICE_PAUSE : TEXT_ONLY_TIME;
     if (m_silence > wait) nextLine();
 }   // onUpdate
+
+// ----------------------------------------------------------------------------
+/** Breaks a line into rows that fit the given width, on spaces. */
+static std::vector<core::stringw> wrapText(gui::ScalableFont *font,
+                                           const core::stringw &text,
+                                           s32 max_width)
+{
+    std::vector<core::stringw> rows;
+    std::vector<core::stringw> words;
+    core::stringw word;
+    for (u32 i = 0; i < text.size(); i++)
+    {
+        if (text[i] == L' ')
+        {
+            if (word.size() > 0) words.push_back(word);
+            word = L"";
+        }
+        else
+        {
+            word += text[i];
+        }
+    }
+    if (word.size() > 0) words.push_back(word);
+
+    core::stringw row;
+    for (u32 i = 0; i < words.size(); i++)
+    {
+        core::stringw trial = row.size() > 0 ? row + L" " + words[i] : words[i];
+        if (row.size() == 0 ||
+            font->getDimension(trial.c_str()).Width <= (u32)max_width)
+            row = trial;
+        else
+        {
+            rows.push_back(row);
+            row = words[i];
+        }
+    }
+    if (row.size() > 0) rows.push_back(row);
+    return rows;
+}   // wrapText
+
+// ----------------------------------------------------------------------------
+/** The dialogue itself: a dark panel so the words read on any background, the
+ *  speaker's face beside them, and white text over the top. */
+void StoryScreen::onDraw(float dt)
+{
+    if (m_playlist.empty() || m_playlist_pos >= m_playlist.size()) return;
+    std::vector<Line> &lines = m_scenes[m_playlist[m_playlist_pos]];
+    if (m_index >= lines.size()) return;
+
+    const core::dimension2d<u32> size =
+        GUIEngine::getDriver()->getCurrentRenderTargetSize();
+    const s32 w = (s32)size.Width;
+    const s32 h = (s32)size.Height;
+
+    // The panel sits low, wide, and dark enough for white words on any track.
+    const s32 panel_top = (s32)(h * 0.58f);
+    const s32 panel_bottom = (s32)(h * 0.95f);
+    GL32_draw2DRectangle(video::SColor(180, 8, 8, 10),
+                         core::rect<s32>((s32)(w * 0.03f), panel_top,
+                                         (s32)(w * 0.97f), panel_bottom));
+
+    gui::ScalableFont *title_font = GUIEngine::getTitleFont();
+    gui::ScalableFont *text_font  = GUIEngine::getLargeFont();
+    const video::SColor white(255, 255, 255, 255);
+
+    // The face of whoever is talking, on the right.
+    s32 portrait_size = 0;
+    s32 text_right = w - (s32)(w * 0.05f);
+    if (m_portrait != NULL)
+    {
+        portrait_size = (s32)((panel_bottom - panel_top) * 0.78f);
+        const s32 px = w - (s32)(w * 0.06f) - portrait_size;
+        const s32 py = panel_top + (s32)((panel_bottom - panel_top - portrait_size) * 0.5f);
+        draw2DImage(m_portrait,
+                    core::rect<s32>(px, py, px + portrait_size, py + portrait_size),
+                    core::rect<s32>(core::position2d<s32>(0, 0),
+                                    m_portrait->getOriginalSize()),
+                    NULL, white, true);
+        text_right = px - (s32)(w * 0.02f);
+    }
+
+    const s32 text_left = (s32)(w * 0.06f);
+    const s32 text_width = text_right - text_left;
+
+    // The speaker, larger than the line, above it.
+    const core::stringw speaker = StringUtils::utf8ToWide(lines[m_index].m_speaker);
+    const s32 speaker_h = (s32)title_font->getDimension(speaker.c_str()).Height;
+    title_font->draw(speaker,
+                     core::rect<s32>(text_left, panel_top + (s32)(h * 0.02f),
+                                     text_right, panel_top + (s32)(h * 0.02f) + speaker_h),
+                     white, true, false, NULL);
+
+    // The line, wrapped to the space beside the face.
+    const core::stringw text = StringUtils::utf8ToWide(lines[m_index].m_text);
+    std::vector<core::stringw> rows = wrapText(text_font, text, text_width);
+    s32 y = panel_top + (s32)(h * 0.02f) + speaker_h + (s32)(h * 0.015f);
+    for (u32 i = 0; i < rows.size(); i++)
+    {
+        const s32 row_h = (s32)text_font->getDimension(rows[i].c_str()).Height;
+        text_font->draw(rows[i],
+                        core::rect<s32>(text_left, y, text_right, y + row_h),
+                        white, true, false, NULL);
+        y += row_h + (s32)(h * 0.008f);
+    }
+}   // onDraw
 
 // ----------------------------------------------------------------------------
 void StoryScreen::eventCallback(Widget* widget, const std::string& name,

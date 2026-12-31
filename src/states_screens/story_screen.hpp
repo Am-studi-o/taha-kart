@@ -30,6 +30,7 @@
 #include "guiengine/screen.hpp"
 
 class SFXBase;
+namespace irr { namespace gui { class ScalableFont; } }
 
 namespace GUIEngine
 {
@@ -73,6 +74,8 @@ private:
 
     unsigned int             m_index;
     SFXBase                 *m_voice;
+    /** The icon of whoever is speaking, from the kart the game already has. */
+    irr::video::ITexture    *m_portrait;
     float                    m_silence;
     /** True once the current line has had a voice, so the pause after it is
      *  short instead of the full text-only time. */
@@ -82,6 +85,7 @@ private:
     void playScene(const std::string &scene_id);
     void showLine(unsigned int n);
     void playVoice(const std::string &audio);
+    void setPortrait(const std::string &speaker);
     void stopVoice();
     void nextLine();
 
@@ -103,6 +107,7 @@ public:
     virtual void init() OVERRIDE;
     virtual void tearDown() OVERRIDE;
     virtual void onUpdate(float dt) OVERRIDE;
+    virtual void onDraw(float dt) OVERRIDE;
     virtual void eventCallback(GUIEngine::Widget* widget,
                                const std::string& name,
                                const int playerID) OVERRIDE;
