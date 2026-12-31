@@ -494,7 +494,7 @@ msgstr "تعتيم المحيط"
 #. I18N: ./data/gui/dialogs/custom_video_settings.stkgui
 #. I18N: Video settings
 msgid "Screen space reflection"
-msgstr ""
+msgstr "انعكاس فضاء الشاشة"
 
 #. I18N: ./data/gui/dialogs/custom_video_settings.stkgui
 #. I18N: Video settings
@@ -534,7 +534,7 @@ msgstr "تفاصيل الهندسة"
 #. I18N: ./data/gui/dialogs/custom_video_settings.stkgui
 #. I18N: Video settings
 msgid "Render Driver"
-msgstr ""
+msgstr "مشغّل العرض"
 
 #. I18N: ./data/gui/dialogs/debug_message_dialog.stkgui
 #. I18N: Button in the debug dialog
@@ -1015,12 +1015,12 @@ msgstr "إعدادات الفيديو الموصى بها"
 #. I18N: ./data/gui/dialogs/recommend_video_settings.stkgui
 #. I18N: Recommend video settings dialog
 msgid "The recommended settings will be valid for the current resolution."
-msgstr ""
+msgstr "الإعدادات الموصى بها ستكون مناسبة لدقة الشاشة الحالية."
 
 #. I18N: ./data/gui/dialogs/recommend_video_settings.stkgui
 #. I18N: Recommend video settings dialog
 msgid "What should the settings prioritize?"
-msgstr ""
+msgstr "ما الذي يجب أن تُفضّله الإعدادات؟"
 
 #. I18N: ./data/gui/dialogs/recommend_video_settings.stkgui
 #. I18N: Recommend video settings dialog
@@ -1030,7 +1030,7 @@ msgstr "الأداء"
 #. I18N: ./data/gui/dialogs/recommend_video_settings.stkgui
 #. I18N: Recommend video settings dialog
 msgid "Balance performance and graphics quality"
-msgstr ""
+msgstr "التوازن بين الأداء وجودة الرسوميات"
 
 #. I18N: ./data/gui/dialogs/recommend_video_settings.stkgui
 #. I18N: Recommend video settings dialog
@@ -1040,12 +1040,12 @@ msgstr "جودة الرّسوم"
 #. I18N: ./data/gui/dialogs/recommend_video_settings.stkgui
 #. I18N: Recommend video settings dialog
 msgid "Sparing energy"
-msgstr ""
+msgstr "توفير الطاقة"
 
 #. I18N: ./data/gui/dialogs/recommend_video_settings.stkgui
 #. I18N: Recommend video settings dialog
 msgid "Do you like graphics effects creating blur?"
-msgstr ""
+msgstr "هل تحب تأثيرات الرسوميات التي تُنتج ضبابية؟"
 
 #. I18N: ./data/gui/dialogs/recommend_video_settings.stkgui
 #. I18N: Recommend video settings dialog
@@ -1102,7 +1102,7 @@ msgstr "المُثَّبتة"
 #. I18N: ./data/gui/screens/addons_screen.stkgui
 #: src/states_screens/addons_screen.cpp:145
 msgid "Featured"
-msgstr ""
+msgstr "مميّز"
 
 #. I18N: ./data/gui/screens/arenas.stkgui
 #. I18N: Section in arena tracks selection screen
@@ -1193,7 +1193,7 @@ msgstr "إشادات"
 
 #. I18N: ./data/gui/screens/credits.stkgui
 msgid "Donate"
-msgstr ""
+msgstr "تبرّع"
 
 #. I18N: ./data/gui/screens/cutscene.stkgui
 msgid "Skip"
@@ -2079,7 +2079,7 @@ msgstr "اسم المستخدم الشّبكيّ"
 #. I18N: ./data/gui/screens/online/register.stkgui
 #. I18N: In the registration dialog
 msgid "Email Address"
-msgstr ""
+msgstr "البريد الإلكتروني"
 
 #. I18N: ./data/gui/screens/online/register.stkgui
 #. I18N: ./data/gui/screens/options/user_screen_tab.stkgui
@@ -2412,7 +2412,7 @@ msgstr "المظهر"
 #. I18N: ./data/gui/screens/options/options_ui.stkgui
 #. I18N: In the ui settings
 msgid "Skin variant"
-msgstr ""
+msgstr "شكل الهيكل"
 
 #. I18N: ./data/gui/screens/options/options_ui.stkgui
 #. I18N: In the ui settings
@@ -2472,17 +2472,17 @@ msgstr "إعدادات مخصّصة..."
 #. I18N: ./data/gui/screens/options/options_video.stkgui
 #. I18N: In the video settings
 msgid "Performance tests"
-msgstr ""
+msgstr "اختبارات الأداء"
 
 #. I18N: ./data/gui/screens/options/options_video.stkgui
 #. I18N: In the video settings
 msgid "Performance test of the current settings"
-msgstr ""
+msgstr "اختبار أداء الإعدادات الحالية"
 
 #. I18N: ./data/gui/screens/options/options_video.stkgui
 #. I18N: In the video options
 msgid "Scene for the performance test"
-msgstr ""
+msgstr "مشهد اختبار الأداء"
 
 #. I18N: ./data/gui/screens/options/user_screen_tab.stkgui
 #. I18N: In the user screen
@@ -2545,7 +2545,7 @@ msgstr "عدد عربات الكومبيوتر للفريق الأزرق"
 #. I18N: ./data/gui/screens/tracks_and_gp.stkgui
 #. I18N: In the track and grand prix selection screen
 msgid "Edit favorite tracks"
-msgstr ""
+msgstr "تعديل الحلبات المفضّلة"
 
 #. I18N: ./data/gui/screens/tracks_and_gp.stkgui
 #. I18N: In the track and grand prix selection screen
@@ -2569,42 +2569,42 @@ msgstr "لِج"
 #. I18N: ./data/skin_names.xml
 #. I18N: Base theme name
 msgid "Classic"
-msgstr ""
+msgstr "كلاسيكي"
 
 #. I18N: ./data/skin_names.xml
 #. I18N: Base theme name
 msgid "Cartoon"
-msgstr ""
+msgstr "كرتوني"
 
 #. I18N: ./data/skin_names.xml
 #. I18N: Theme variant name
 msgid "Peach"
-msgstr ""
+msgstr "خوخي"
 
 #. I18N: ./data/skin_names.xml
 #. I18N: Theme variant name
 msgid "Ocean"
-msgstr ""
+msgstr "محيطي"
 
 #. I18N: ./data/skin_names.xml
 #. I18N: Theme variant name
 msgid "Forest"
-msgstr ""
+msgstr "غابة"
 
 #. I18N: ./data/skin_names.xml
 #. I18N: Theme variant name
 msgid "Ruby"
-msgstr ""
+msgstr "ياقوتي"
 
 #. I18N: ./data/skin_names.xml
 #. I18N: Theme variant name
 msgid "Coal"
-msgstr ""
+msgstr "فحمي"
 
 #. I18N: ./data/skin_names.xml
 #. I18N: Theme variant name
 msgid "Desert"
-msgstr ""
+msgstr "صحراوي"
 
 #. I18N: ./data/tips.xml
 msgid "The UI skin can be changed in the UI options."
@@ -3095,12 +3095,12 @@ msgstr "إطار/ثا: %d/%d/%d - %d كيلومثلّث، اختبار الات�
 #: src/graphics/irr_driver.cpp:2087
 #, c-format
 msgid "Screenshot saved to %s"
-msgstr ""
+msgstr "تم حفظ لقطة الشاشة في %s"
 
 #: src/graphics/irr_driver.cpp:2089
 #, c-format
 msgid "Failed to save the screenshot to %s"
-msgstr ""
+msgstr "فشل حفظ لقطة الشاشة في %s"
 
 #. I18N: Tip shown in gui for giving player hints
 #: src/guiengine/engine.cpp:1467 src/states_screens/race_result_gui.cpp:290
@@ -3812,7 +3812,7 @@ msgstr "لقد كنت بطيئًا جدًا!"
 
 #: src/karts/kart.cpp:1036
 msgid "You finished the race!"
-msgstr ""
+msgstr "أنهيت السباق!"
 
 #: src/karts/kart.cpp:1037
 msgid "You won the race!"
@@ -3833,19 +3833,19 @@ msgstr "%s خرج من اللعبة."
 msgid ""
 "SuperTuxKart may connect to a server to download add-ons and notify you of "
 "updates."
-msgstr ""
+msgstr "قد يتصل Taha Kart بخادم لتنزيل الإضافات وإبلاغك بالتحديثات."
 
 #: src/main.cpp:2144
 #, c-format
 msgid "Please read our privacy policy at %s."
-msgstr ""
+msgstr "يُرجى قراءة سياسة الخصوصية على %s."
 
 #: src/main.cpp:2145
 msgid ""
 "Would you like this feature to be enabled? (To change this setting at a "
 "later time, go to options, select tab 'General', and edit \"Connect to the "
 "Internet\")."
-msgstr ""
+msgstr "هل تريد تفعيل هذه الميزة؟ (لتغيير هذا الإعداد لاحقًا، افتح الإعدادات، تبويب «عام»، وعدّل «الاتصال بالإنترنت»)."
 
 #: src/main.cpp:2459
 msgid "Your screen resolution is too low to run STK."
@@ -4570,7 +4570,7 @@ msgstr "غير مثبت"
 
 #: src/states_screens/addons_screen.cpp:146
 msgid "Not featured"
-msgstr ""
+msgstr "غير مميّز"
 
 #. I18N: as in: The Old Island by Johannes Sjolund
 #: src/states_screens/addons_screen.cpp:339
@@ -5125,105 +5125,105 @@ msgstr "مخصّصة"
 #: src/states_screens/options/options_screen_video.cpp:426
 msgctxt "Particle effects"
 msgid "Disabled"
-msgstr ""
+msgstr "معطّل"
 
 #: src/states_screens/dialogs/custom_video_settings.cpp:70
 #: src/states_screens/options/options_screen_video.cpp:425
 msgctxt "Particle effects"
 msgid "Important only"
-msgstr ""
+msgstr "المهم فقط"
 
 #: src/states_screens/dialogs/custom_video_settings.cpp:71
 #: src/states_screens/options/options_screen_video.cpp:424
 msgctxt "Particle effects"
 msgid "Enabled"
-msgstr ""
+msgstr "مفعّل"
 
 #: src/states_screens/dialogs/custom_video_settings.cpp:75
 #: src/states_screens/options/options_screen_video.cpp:438
 #: src/states_screens/race_result_gui.cpp:2474
 msgctxt "Geometry level"
 msgid "Very low"
-msgstr ""
+msgstr "منخفض جدًا"
 
 #: src/states_screens/dialogs/custom_video_settings.cpp:76
 #: src/states_screens/options/options_screen_video.cpp:439
 #: src/states_screens/race_result_gui.cpp:2475
 msgctxt "Geometry level"
 msgid "Low"
-msgstr ""
+msgstr "منخفض"
 
 #: src/states_screens/dialogs/custom_video_settings.cpp:77
 #: src/states_screens/options/options_screen_video.cpp:440
 #: src/states_screens/race_result_gui.cpp:2476
 msgctxt "Geometry level"
 msgid "Medium"
-msgstr ""
+msgstr "متوسط"
 
 #: src/states_screens/dialogs/custom_video_settings.cpp:78
 #: src/states_screens/options/options_screen_video.cpp:441
 #: src/states_screens/race_result_gui.cpp:2477
 msgctxt "Geometry level"
 msgid "High"
-msgstr ""
+msgstr "مرتفع"
 
 #: src/states_screens/dialogs/custom_video_settings.cpp:79
 #: src/states_screens/options/options_screen_video.cpp:442
 #: src/states_screens/race_result_gui.cpp:2478
 msgctxt "Geometry level"
 msgid "Very high"
-msgstr ""
+msgstr "مرتفع جدًا"
 
 #: src/states_screens/dialogs/custom_video_settings.cpp:80
 #: src/states_screens/options/options_screen_video.cpp:443
 #: src/states_screens/race_result_gui.cpp:2479
 msgctxt "Geometry level"
 msgid "Ultra high"
-msgstr ""
+msgstr "فائق الارتفاع"
 
 #: src/states_screens/dialogs/custom_video_settings.cpp:84
 #: src/states_screens/options/options_screen_video.cpp:431
 msgctxt "Image quality"
 msgid "Very low"
-msgstr ""
+msgstr "منخفض جدًا"
 
 #: src/states_screens/dialogs/custom_video_settings.cpp:85
 #: src/states_screens/options/options_screen_video.cpp:432
 msgctxt "Image quality"
 msgid "Low"
-msgstr ""
+msgstr "منخفض"
 
 #: src/states_screens/dialogs/custom_video_settings.cpp:86
 #: src/states_screens/options/options_screen_video.cpp:433
 msgctxt "Image quality"
 msgid "High"
-msgstr ""
+msgstr "مرتفع"
 
 #: src/states_screens/dialogs/custom_video_settings.cpp:90
 #: src/states_screens/options/options_screen_video.cpp:376
 msgctxt "Shadows"
 msgid "Disabled"
-msgstr ""
+msgstr "معطّل"
 
 #: src/states_screens/dialogs/custom_video_settings.cpp:91
 msgctxt "Shadows"
 msgid "Low"
-msgstr ""
+msgstr "منخفض"
 
 #: src/states_screens/dialogs/custom_video_settings.cpp:92
 msgctxt "Shadows"
 msgid "Medium"
-msgstr ""
+msgstr "متوسط"
 
 #: src/states_screens/dialogs/custom_video_settings.cpp:93
 msgctxt "Shadows"
 msgid "High"
-msgstr ""
+msgstr "مرتفع"
 
 #: src/states_screens/dialogs/custom_video_settings.cpp:94
 msgctxt "Shadows"
 msgid "Very high"
-msgstr ""
+msgstr "مرتفع جدًا"
 
 #. I18N: In download assets dialog
 #: src/states_screens/dialogs/download_assets.cpp:113
@@ -5445,7 +5445,7 @@ msgstr "عُد إلى اختبار الأداء"
 
 #: src/states_screens/dialogs/race_paused_dialog.cpp:141
 msgid "Exit the Performance Test"
-msgstr ""
+msgstr "الخروج من اختبار الأداء"
 
 #: src/states_screens/dialogs/race_paused_dialog.cpp:145
 msgid "Back to Battle"
@@ -5474,11 +5474,11 @@ msgstr "اخرج من السباق"
 
 #: src/states_screens/dialogs/race_paused_dialog.cpp:560
 msgid "Disable advanced pipeline"
-msgstr ""
+msgstr "تعطيل المسار المتقدم"
 
 #: src/states_screens/dialogs/race_paused_dialog.cpp:560
 msgid "Enable advanced pipeline"
-msgstr ""
+msgstr "تفعيل المسار المتقدم"
 
 #. I18N: In the network player dialog, indiciating a network
 #. player has no ranking
@@ -5715,7 +5715,7 @@ msgstr "حدّد مسارًا"
 #: src/states_screens/feature_unlocked.cpp:254
 #, c-format
 msgid "You completed the novice challenge! Points earned on this level: %i/%i"
-msgstr ""
+msgstr "أكملت تحدي المبتدئين! النقاط في هذا المستوى: %i/%i"
 
 #: src/states_screens/feature_unlocked.cpp:260
 #, c-format
@@ -5726,7 +5726,7 @@ msgstr "تهانينا! أتممت التحدي المتوسط! حصلت من ن
 #: src/states_screens/feature_unlocked.cpp:266
 #, c-format
 msgid "You completed the expert challenge! Points earned on this level: %i/%i"
-msgstr ""
+msgstr "أكملت تحدي المحترفين! النقاط في هذا المستوى: %i/%i"
 
 #: src/states_screens/feature_unlocked.cpp:272
 #, c-format
@@ -5826,30 +5826,30 @@ msgstr "هل أنت متأكد أنك تريد إزالة جميع درجاتك 
 #. I18N: kart group name
 #: src/states_screens/kart_selection.cpp:224
 msgid "Favorite"
-msgstr ""
+msgstr "مفضّل"
 
 #. I18N: kart class name
 #: src/states_screens/kart_selection.cpp:230
 msgctxt "Kart class"
 msgid "Light"
-msgstr ""
+msgstr "خفيف"
 
 #. I18N: kart class name
 #: src/states_screens/kart_selection.cpp:232
 msgctxt "Kart class"
 msgid "Medium"
-msgstr ""
+msgstr "متوسط"
 
 #. I18N: kart class name
 #: src/states_screens/kart_selection.cpp:234
 msgctxt "Kart class"
 msgid "Heavy"
-msgstr ""
+msgstr "ثقيل"
 
 #: src/states_screens/kart_selection.cpp:263
 msgctxt "Kart class"
 msgid "All"
-msgstr ""
+msgstr "الكل"
 
 #: src/states_screens/kart_selection.cpp:367
 msgid "Connect a keyboard or gamepad to play splitscreen multiplayer"
@@ -6109,7 +6109,7 @@ msgstr "التاريخ"
 
 #: src/states_screens/online/online_screen.cpp:166
 msgid "There are currently no news available."
-msgstr ""
+msgstr "لا توجد أخبار متاحة حاليًا."
 
 #. I18N: Shown to players when he is not is not logged in
 #: src/states_screens/online/online_screen.cpp:316
@@ -6170,21 +6170,21 @@ msgstr "النّفاذ إلى الشّابكة معطّل، فضلًا مكّن�
 
 #: src/states_screens/online/register_screen.cpp:508
 msgid "You can play without creating an online account."
-msgstr ""
+msgstr "يمكنك اللعب من غير إنشاء حساب على الإنترنت."
 
 #: src/states_screens/online/register_screen.cpp:509
 msgid ""
 "An online account is required for online multiplayer, to be notified when "
 "friends are online, etc."
-msgstr ""
+msgstr "الحساب على الإنترنت مطلوب للعب الجماعي عبر الشبكة وللإشعار عند وجود أصدقائك، إلخ."
 
 #: src/states_screens/online/server_selection.cpp:114
 msgid "Public servers"
-msgstr ""
+msgstr "خوادم عامة"
 
 #: src/states_screens/online/server_selection.cpp:115
 msgid "Private servers"
-msgstr ""
+msgstr "خواص خاصة"
 
 #: src/states_screens/online/server_selection.cpp:140
 msgctxt "column_name"
@@ -6271,7 +6271,7 @@ msgstr "مغلق: حل التحديات النشطة للوصول إلى الم�
 
 #: src/states_screens/options/options_common.cpp:53
 msgid "This option cannot be changed during a race."
-msgstr ""
+msgstr "لا يمكن تغيير هذا الإعداد أثناء السباق."
 
 #: src/states_screens/options/options_screen_device.cpp:61
 msgid "Action"
@@ -6479,31 +6479,31 @@ msgstr "في الوسط"
 #: src/states_screens/options/options_screen_ui.cpp:91
 msgctxt "Font size"
 msgid "Very small"
-msgstr ""
+msgstr "صغير جدًا"
 
 #. I18N: In the UI options, Small font size
 #: src/states_screens/options/options_screen_ui.cpp:93
 msgctxt "Font size"
 msgid "Small"
-msgstr ""
+msgstr "صغير"
 
 #. I18N: In the UI options, Medium font size
 #: src/states_screens/options/options_screen_ui.cpp:95
 msgctxt "Font size"
 msgid "Medium"
-msgstr ""
+msgstr "متوسط"
 
 #. I18N: In the UI options, Large font size
 #: src/states_screens/options/options_screen_ui.cpp:97
 msgctxt "Font size"
 msgid "Large"
-msgstr ""
+msgstr "كبير"
 
 #. I18N: In the UI options, Very large font size
 #: src/states_screens/options/options_screen_ui.cpp:99
 msgctxt "Font size"
 msgid "Very large"
-msgstr ""
+msgstr "كبير جدًا"
 
 #: src/states_screens/options/options_screen_ui.cpp:500
 msgid ""
@@ -6534,24 +6534,24 @@ msgstr "لن يعمل تزامن Vsync إذا كانت برامج التشغيل
 
 #: src/states_screens/options/options_screen_video.cpp:220
 msgid "Performance tests are not possible during a race."
-msgstr ""
+msgstr "اختبارات الأداء غير ممكنة أثناء السباق."
 
 #. I18N: video setting - Vulkan is the name of a graphics API and should not
 #. be translated, only possibly moved
 #: src/states_screens/options/options_screen_video.cpp:274
 msgid "3 (Vulkan)"
-msgstr ""
+msgstr "٣ (Vulkan)"
 
 #. I18N: in the graphical options
 #: src/states_screens/options/options_screen_video.cpp:371
 #: src/states_screens/race_result_gui.cpp:2466
 msgid "Dynamic lights: Enabled"
-msgstr ""
+msgstr "إضاءة ديناميكية: مفعّلة"
 
 #: src/states_screens/options/options_screen_video.cpp:372
 #: src/states_screens/race_result_gui.cpp:2467
 msgid "Dynamic lights: Disabled"
-msgstr ""
+msgstr "إضاءة ديناميكية: معطّلة"
 
 #: src/states_screens/options/options_screen_video.cpp:376
 #, c-format
@@ -6562,7 +6562,7 @@ msgstr "الظّلال: %s"
 #: src/states_screens/options/options_screen_video.cpp:384
 #: src/states_screens/race_result_gui.cpp:2489
 msgid "Soft shadows: Disabled"
-msgstr ""
+msgstr "ظلال ناعمة: معطّلة"
 
 #: src/states_screens/options/options_screen_video.cpp:381
 #, c-format
@@ -6572,93 +6572,93 @@ msgstr "الظّلال: %i"
 #: src/states_screens/options/options_screen_video.cpp:383
 #: src/states_screens/race_result_gui.cpp:2488
 msgid "Soft shadows: Enabled"
-msgstr ""
+msgstr "ظلال ناعمة: مفعّلة"
 
 #: src/states_screens/options/options_screen_video.cpp:389
 #: src/states_screens/race_result_gui.cpp:2470
 msgid "Anti-aliasing: Enabled"
-msgstr ""
+msgstr "تنعيم الحواف: مفعّل"
 
 #: src/states_screens/options/options_screen_video.cpp:390
 #: src/states_screens/race_result_gui.cpp:2471
 msgid "Anti-aliasing: Disabled"
-msgstr ""
+msgstr "تنعيم الحواف: معطّل"
 
 #: src/states_screens/options/options_screen_video.cpp:393
 #: src/states_screens/race_result_gui.cpp:2468
 msgid "Image-based lighting: Enabled"
-msgstr ""
+msgstr "إضاءة قائمة على الصورة: مفعّلة"
 
 #: src/states_screens/options/options_screen_video.cpp:394
 #: src/states_screens/race_result_gui.cpp:2469
 msgid "Image-based lighting: Disabled"
-msgstr ""
+msgstr "إضاءة قائمة على الصورة: معطّلة"
 
 #: src/states_screens/options/options_screen_video.cpp:397
 msgid "Light scattering: Enabled"
-msgstr ""
+msgstr "تشتّت الضوء: مفعّل"
 
 #: src/states_screens/options/options_screen_video.cpp:398
 msgid "Light scattering: Disabled"
-msgstr ""
+msgstr "تشتّت الضوء: معطّل"
 
 #: src/states_screens/options/options_screen_video.cpp:401
 msgid "Glow (outlines): Enabled"
-msgstr ""
+msgstr "توهّج (حدود): مفعّل"
 
 #: src/states_screens/options/options_screen_video.cpp:402
 msgid "Glow (outlines): Disabled"
-msgstr ""
+msgstr "توهّج (حدود): معطّل"
 
 #: src/states_screens/options/options_screen_video.cpp:405
 #: src/states_screens/race_result_gui.cpp:2480
 msgid "Light shaft (God rays): Enabled"
-msgstr ""
+msgstr "أعمدة ضوء: مفعّلة"
 
 #: src/states_screens/options/options_screen_video.cpp:406
 #: src/states_screens/race_result_gui.cpp:2481
 msgid "Light shaft (God rays): Disabled"
-msgstr ""
+msgstr "أعمدة ضوء: معطّلة"
 
 #: src/states_screens/options/options_screen_video.cpp:409
 msgid "Bloom: Enabled"
-msgstr ""
+msgstr "توهّج عام: مفعّل"
 
 #: src/states_screens/options/options_screen_video.cpp:410
 msgid "Bloom: Disabled"
-msgstr ""
+msgstr "توهّج عام: معطّل"
 
 #: src/states_screens/options/options_screen_video.cpp:413
 #: src/states_screens/race_result_gui.cpp:2482
 msgid "Ambient occlusion: Enabled"
-msgstr ""
+msgstr "حجب الإضاءة المحيطة: مفعّل"
 
 #: src/states_screens/options/options_screen_video.cpp:414
 #: src/states_screens/race_result_gui.cpp:2483
 msgid "Ambient occlusion: Disabled"
-msgstr ""
+msgstr "حجب الإضاءة المحيطة: معطّل"
 
 #: src/states_screens/options/options_screen_video.cpp:416
 msgid "Screen space reflection: Enabled"
-msgstr ""
+msgstr "انعكاس فضاء الشاشة: مفعّل"
 
 #: src/states_screens/options/options_screen_video.cpp:417
 msgid "Screen space reflection: Disabled"
-msgstr ""
+msgstr "انعكاس فضاء الشاشة: معطّل"
 
 #: src/states_screens/options/options_screen_video.cpp:420
 msgid "Animated characters: Enabled"
-msgstr ""
+msgstr "شخصيات متحركة: مفعّلة"
 
 #: src/states_screens/options/options_screen_video.cpp:421
 msgid "Animated characters: Disabled"
-msgstr ""
+msgstr "شخصيات متحركة: معطّلة"
 
 #. I18N: in the graphical options
 #: src/states_screens/options/options_screen_video.cpp:423
 #, c-format
 msgid "Particle effects: %s"
-msgstr ""
+msgstr "تأثيرات الجزيئات: %s"
 
 #: src/states_screens/options/options_screen_video.cpp:430
 #, c-format
@@ -6669,26 +6669,26 @@ msgstr "جودة الصورة المعروضة: %s"
 #: src/states_screens/race_result_gui.cpp:2473
 #, c-format
 msgid "Geometry detail: %s"
-msgstr ""
+msgstr "تفاصيل الأشكال: %s"
 
 #. I18N: in the graphical options
 #: src/states_screens/options/options_screen_video.cpp:458
 msgid "Motion blur: Enabled"
-msgstr ""
+msgstr "ضبابية الحركة: مفعّلة"
 
 #: src/states_screens/options/options_screen_video.cpp:459
 msgid "Motion blur: Disabled"
-msgstr ""
+msgstr "ضبابية الحركة: معطّلة"
 
 #: src/states_screens/options/options_screen_video.cpp:463
 #: src/states_screens/race_result_gui.cpp:2490
 msgid "Depth of field: Enabled"
-msgstr ""
+msgstr "عمق الميدان: مفعّل"
 
 #: src/states_screens/options/options_screen_video.cpp:464
 #: src/states_screens/race_result_gui.cpp:2491
 msgid "Depth of field: Disabled"
-msgstr ""
+msgstr "عمق الميدان: معطّل"
 
 #: src/states_screens/options/user_screen.cpp:353
 msgid "Internet access is disabled. Do you want to enable it?"
@@ -6806,7 +6806,7 @@ msgstr "عُد إلى إعدادات الفيديو"
 
 #: src/states_screens/race_result_gui.cpp:329
 msgid "Save the test results"
-msgstr ""
+msgstr "حفظ نتائج الاختبار"
 
 #: src/states_screens/race_result_gui.cpp:332
 msgid "Back to main menu"
@@ -6843,7 +6843,7 @@ msgstr "أمتأكّد من إجهاض سباق الجائزة الكبرى؟"
 #: src/states_screens/race_result_gui.cpp:631
 #, c-format
 msgid "Performance report saved in \"%s\"."
-msgstr ""
+msgstr "تم حفظ تقرير الأداء في \"%s\"."
 
 #: src/states_screens/race_result_gui.cpp:741
 #: src/states_screens/race_result_gui.cpp:1598
@@ -6914,60 +6914,60 @@ msgstr "تم الوصول إلى متطلبات سوبر تاكس"
 
 #: src/states_screens/race_result_gui.cpp:2413
 msgid "Performance Test Results"
-msgstr ""
+msgstr "نتائج اختبار الأداء"
 
 #: src/states_screens/race_result_gui.cpp:2429
 #, c-format
 msgid "Test duration: %s"
-msgstr ""
+msgstr "مدة الاختبار: %s"
 
 #: src/states_screens/race_result_gui.cpp:2431
 #, c-format
 msgid "Number of frames: %s"
-msgstr ""
+msgstr "عدد الإطارات: %s"
 
 #: src/states_screens/race_result_gui.cpp:2433
 #, c-format
 msgid "Horizontal resolution: %s"
-msgstr ""
+msgstr "الدقة الأفقية: %s"
 
 #: src/states_screens/race_result_gui.cpp:2435
 #, c-format
 msgid "Vertical resolution: %s"
-msgstr ""
+msgstr "الدقة الرأسية: %s"
 
 #: src/states_screens/race_result_gui.cpp:2437
 #, c-format
 msgid "Steady FPS: %s"
-msgstr ""
+msgstr "إطارات ثابتة: %s"
 
 #: src/states_screens/race_result_gui.cpp:2439
 #, c-format
 msgid "Mostly Steady FPS: %s"
-msgstr ""
+msgstr "إطارات شبه ثابتة: %s"
 
 #: src/states_screens/race_result_gui.cpp:2441
 #, c-format
 msgid "Typical FPS: %s"
-msgstr ""
+msgstr "الإطارات المعتادة: %s"
 
 #: src/states_screens/race_result_gui.cpp:2465
 #, c-format
 msgid "Render resolution: %s%%"
-msgstr ""
+msgstr "دقة العرض: %s%%"
 
 #: src/states_screens/race_result_gui.cpp:2486
 #, c-format
 msgid "Shadow resolution: %s"
-msgstr ""
+msgstr "دقة الظلال: %s"
 
 #: src/states_screens/race_result_gui.cpp:2493
 msgid "OpenGL (modern)"
-msgstr ""
+msgstr "OpenGL (حديث)"
 
 #: src/states_screens/race_result_gui.cpp:2494
 msgid "OpenGL (legacy)"
-msgstr ""
+msgstr "OpenGL (قديم)"
 
 #: src/states_screens/race_setup_screen.cpp:89
 msgid "All blows allowed, so catch weapons and make clever use of them!"
@@ -7042,7 +7042,7 @@ msgstr "مقفل!"
 #: src/tips/tips_manager.cpp:83
 #, c-format
 msgid "You can visit %s for more information about the game."
-msgstr ""
+msgstr "يمكنك زيارة %s لمزيد من المعلومات عن اللعبة."
 
 #: src/utils/string_utils.cpp:1249
 #, c-format
