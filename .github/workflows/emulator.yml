@@ -179,12 +179,12 @@ jobs:
           sleep 15; shot 09-kart
           timeout 30 adb shell input tap 2150 905
           sleep 25; shot 10-tracks
-          # Track selection: tap a track once to select it, the same track again starts
-          # the race. sandtrack is the first thumbnail at (250,350) -> (370,519).
+          # A track opens its info screen, and that screen's green check starts the race:
+          # it sits at the bottom of the left pane, about (795,1000) on the device.
           timeout 30 adb shell input tap 370 519
-          sleep 12; shot 11-track-picked
-          timeout 30 adb shell input tap 370 519
-          for i in 10 30 50 70 90 110; do sleep 20; shot "12-race-${i}s"; done
+          sleep 20; shot 11-track-info
+          timeout 30 adb shell input tap 795 1000
+          for i in 15 35 55 75 95 115; do sleep 20; shot "12-race-${i}s"; done
           timeout 60 adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -i -A3 tahakart \
             > /tmp/shots/activity.txt
           timeout 30 adb shell ps -A 2>/dev/null | tr -d '\r' | grep -i tahakart > /tmp/shots/process.txt
