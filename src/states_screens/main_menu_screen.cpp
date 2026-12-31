@@ -563,14 +563,34 @@ void MainMenuScreen::eventCallback(Widget* widget, const std::string& name,
     }
     else if (selection == "quick")
     {
-        // A race straight from the menu, without walking through three screens:
-        // the first track of the first cup, three laps, the player's own kart and
-        // three computer racers.
+        // A race straight from the menu, the way the tutorial starts one: an active
+        // player on the last used device, a kart, and off. Without the active player
+        // the game had nobody to drive and crashed.
         NetworkConfig::get()->unsetNetworking();
-        RaceManager::get()->setPlayerKart(0, "sara_the_racer");
+
+        RaceManager::get()->setNumPlayers(1);
+        RaceManager::get()->setMajorMode(RaceManager::MAJOR_MODE_SINGLE);
+        RaceManager::get()->setMinorMode(RaceManager::MINOR_MODE_NORMAL_RACE);
         RaceManager::get()->setNumKarts(4);
+        RaceManager::get()->setTrack("sandtrack");
         RaceManager::get()->setDifficulty(RaceManager::DIFFICULTY_EASY);
-        RaceManager::get()->startSingleRace("sandtrack", 3, false);
+        RaceManager::get()->setReverseTrack(false);
+
+        InputDevice* device = input_manager->getDeviceManager()->getLatestUsedDevice();
+        StateManager::get()->createActivePlayer(PlayerManager::getCurrentPlayer(), device);
+
+        std::string kart = UserConfigParams::m_default_kart;
+        if (kart_properties_manager->getKart(kart) == NULL)
+            kart = "sara_the_racer";
+        RaceManager::get()->setPlayerKart(0, kart);
+
+        input_manager->getDeviceManager()->setAssignMode(ASSIGN);
+        input_manager->getDeviceManager()->setSinglePlayer(
+            StateManager::get()->getActivePlayer(0));
+
+        StateManager::get()->enterGameState();
+        RaceManager::get()->setupPlayerKartInfo();
+        RaceManager::get()->startNew(false);
         return;
     }
     else if (selection == "qissa")
