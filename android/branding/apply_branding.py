@@ -46,6 +46,22 @@ for directory, texture_dir, name in KARTS:
     open(kart_xml, "w", encoding="utf-8").write(renamed)
     print("named:", directory, "->", name)
 
+shutil.copy2(os.path.join(here, "am_logo.png"),
+             os.path.join(assets, "data", "gui", "icons", "am_logo.png"))
+print("studio logo copied")
+
+# This one is a new file, not a replacement: the android asset extractor only unpacks
+# what assets/files.txt lists, and generate_assets.sh wrote that list before this file
+# existed. Without the entry the credits screen would ask for a file the device never got.
+files_txt = os.path.join(assets, "files.txt")
+entry = "data/gui/icons/am_logo.png"
+lines = open(files_txt, encoding="utf-8").read().splitlines()
+if entry not in lines:
+    lines.append(entry)
+    lines.sort()
+    open(files_txt, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    print("registered in files.txt:", entry)
+
 for target in ("logo.png", "logo_slim.png"):
     shutil.copy2(os.path.join(here, "logo.png"),
                  os.path.join(assets, "data", "gui", "icons", target))
