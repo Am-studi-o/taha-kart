@@ -12,9 +12,9 @@ permissions:
   contents: write
 
 env:
-  # build-19 carries both arm64-v8a and x86_64; the delivered arm64-only builds cannot
-  # install on an x86_64 emulator.
-  APK_URL: https://github.com/Am-studi-o/taha-kart/releases/download/build-19/android-release.apk
+  # build-22 carries both arm64-v8a and x86_64 and includes the data-version marker fix;
+  # the delivered arm64-only builds cannot install on an x86_64 emulator.
+  APK_URL: https://github.com/Am-studi-o/taha-kart/releases/download/build-22/android-release.apk
   PACKAGE: studio.am.tahakart
 
 jobs:
