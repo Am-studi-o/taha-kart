@@ -127,10 +127,12 @@ jobs:
         run: |
           git config user.email "ci@taha-kart.local"
           git config user.name "taha-kart ci"
-          mkdir -p ci-logs/shots
-          rm -f ci-logs/shots/*
-          cp /tmp/shots/* ci-logs/shots/ 2>/dev/null || true
-          ls -l ci-logs/shots || true
-          git add -f ci-logs/shots || true
+          # Its own branch: the build job force-pushes its log to ci-logs and would
+          # take these files with it, which is exactly what happened to run 5.
+          mkdir -p ci-shots
+          rm -f ci-shots/*
+          cp /tmp/shots/* ci-shots/ 2>/dev/null || true
+          ls -l ci-shots || true
+          git add -f ci-shots || true
           git commit -m "emulator check run=${GITHUB_RUN_NUMBER}" || true
-          git push --force origin HEAD:refs/heads/ci-logs || true
+          git push --force origin HEAD:refs/heads/ci-shots || true
