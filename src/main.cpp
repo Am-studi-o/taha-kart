@@ -271,6 +271,7 @@ extern "C" {
 #include "race/race_manager.hpp"
 #include "replay/replay_play.hpp"
 #include "replay/replay_recorder.hpp"
+#include "states_screens/intro_screen.hpp"
 #include "states_screens/main_menu_screen.hpp"
 #include "states_screens/online/networking_lobby.hpp"
 #include "states_screens/online/register_screen.hpp"
@@ -2582,7 +2583,12 @@ int main(int argc, char *argv[])
             if(PlayerManager::getCurrentPlayer() && !
                 UserConfigParams::m_always_show_login_screen)
             {
-                MainMenuScreen::getInstance()->push();
+                // The studio mark first, then the menu. Once per launch: coming back
+                // from a race or from the background goes straight to the menu.
+                if (IntroScreen::hasPlayed())
+                    MainMenuScreen::getInstance()->push();
+                else
+                    IntroScreen::getInstance()->push();
             }
             else
             {
