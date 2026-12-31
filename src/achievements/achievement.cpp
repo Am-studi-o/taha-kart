@@ -377,6 +377,13 @@ bool Achievement::recursiveCompletionCheck(AchievementInfo::goalTree &progress, 
  */
 void Achievement::onCompletion()
 {
+    // A profile that is still being built has no current player: the achievements of a
+    // fresh profile are evaluated while PlayerProfile is being constructed, so there is
+    // no player, no server session and no one to show a message to yet. Two lines below
+    // dereference that null player, which crashed the game on its first start on a phone.
+    if (PlayerManager::getCurrentPlayer() == NULL)
+        return;
+
     //show achievement
     // Note: the "name" variable is required, see issue #2068
     // calling _("...", info->getName()) is invalid because getName also calls
