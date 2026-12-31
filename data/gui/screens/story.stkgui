@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<stkgui>
+    <icon-button id="back" x="1%" y="0" height="9%" icon="gui/icons/back.png"/>
+    <div x="6%" y="8%" width="88%" height="84%" layout="vertical-row">
+        <label id="speaker" width="100%" height="fit" text_align="center" text=" "/>
+        <spacer proportion="1"/>
+        <label id="line" width="100%" height="fit" text_align="center" word_wrap="true" text=" "/>
+        <spacer proportion="2"/>
+        <button id="next" width="fit" align="center" text="التالي"/>
+    </div>
+</stkgui>

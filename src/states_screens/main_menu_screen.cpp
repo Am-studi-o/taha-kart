@@ -55,6 +55,7 @@
 #include "states_screens/online/online_screen.hpp"
 #include "states_screens/options/options_screen_general.hpp"
 #include "states_screens/state_manager.hpp"
+#include "states_screens/story_screen.hpp"
 #include "states_screens/options/user_screen.hpp"
 #if DEBUG_MENU_ITEM
 #include "states_screens/feature_unlocked.hpp"
@@ -558,6 +559,13 @@ void MainMenuScreen::eventCallback(Widget* widget, const std::string& name,
     else if (selection == "quit")
     {
         StateManager::get()->popMenu();
+        return;
+    }
+    else if (selection == "qissa")
+    {
+        // The story of Taha and his father, told in their own words.
+        StoryScreen::getInstance()->setScenes(StoryScreen::getStoryOrder());
+        StoryScreen::getInstance()->push();
         return;
     }
     else if (selection == "about")
