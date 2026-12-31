@@ -167,7 +167,9 @@ jobs:
           # every track. Widen this once the build is green.
           # The two racers that ship: طه and عبدالرحمن. No penguin.
           export KARTS="sara_the_racer sara_the_wizard"
-          export TRACKS="overworld"
+          # The first cup's five tracks, so a race can actually be driven. The other
+          # cups' tracks are not shipped yet and their definitions are ignored.
+          export TRACKS="overworld sandtrack scotland abyss volcano_island hacienda"
           # 442 MB is not a phone download. Resize textures to 256, which is the size
           # SuperTuxKart's own Android build uses, recompress them, turn the safe ones
           # into jpeg and squeeze the audio. The separate pngquant/optipng pass stays
