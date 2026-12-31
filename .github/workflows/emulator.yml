@@ -12,8 +12,10 @@ permissions:
   contents: write
 
 env:
-  # build-25 carries both arm64-v8a and x86_64 and both first-start crash fixes;
-  # the delivered arm64-only builds cannot install on an x86_64 emulator.
+  # The apk comes straight from the build run's artifact: a run whose release upload
+  # failed still has a good apk there, and waiting for the release just to look at the
+  # game costs an hour. The release url stays as the fallback.
+  BUILD_RUN_ID: "52989015798"
   APK_URL: https://github.com/Am-studi-o/taha-kart/releases/download/build-25/android-release.apk
   PACKAGE: studio.am.tahakart
 
@@ -33,11 +35,27 @@ jobs:
           sudo udevadm trigger --name-match=kvm
           ls -l /dev/kvm || echo "no /dev/kvm"
 
+      - name: Fetch the apk from the build run
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: apk
+          path: /tmp/art
+          run-id: ${{ env.BUILD_RUN_ID }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Fetch the apk
         run: |
-          set -euo pipefail
+          set -uo pipefail
           mkdir -p /tmp/out /tmp/shots
-          curl -sSL -o /tmp/out/taha.apk "$APK_URL"
+          APK=$(find /tmp/art -name "*.apk" 2>/dev/null | head -1)
+          if [ -n "$APK" ]; then
+            cp "$APK" /tmp/out/taha.apk
+            echo "from the build artifact: $APK"
+          else
+            echo "no artifact, falling back to the release url"
+            curl -sSL -o /tmp/out/taha.apk "$APK_URL"
+          fi
           ls -l /tmp/out
           unzip -l /tmp/out/taha.apk | grep -E "lib/.*libmain.so" || true
 
@@ -150,6 +168,26 @@ jobs:
             timeout 60 adb exec-out screencap -p > /tmp/shots/06-single-${i}s.png 2>/dev/null
             echo "06-single-${i}s: $(stat -c %s /tmp/shots/06-single-${i}s.png 2>/dev/null) bytes"
           done
+          # Into a race. Every tap is followed by a shot, so whatever the screen turns
+          # out to be, the run still says which tap did what. Enter is sent too: STK
+          # activates the focused widget from the keyboard.
+          shot() { timeout 60 adb exec-out screencap -p > "/tmp/shots/$1.png" 2>/dev/null; \
+                   echo "$1: $(stat -c %s "/tmp/shots/$1.png" 2>/dev/null) bytes"; }
+          timeout 30 adb shell input keyevent 66
+          sleep 12; shot 07-enter
+          timeout 30 adb shell input tap 2010 985
+          sleep 12; shot 08-tap-br
+          timeout 30 adb shell input keyevent 66
+          sleep 15; shot 09-enter2
+          timeout 30 adb shell input tap 1170 985
+          sleep 12; shot 10-tap-bc
+          timeout 30 adb shell input keyevent 66
+          sleep 20; shot 11-enter3
+          timeout 30 adb shell input tap 1170 700
+          sleep 15; shot 12-tap-centre
+          timeout 30 adb shell input keyevent 66
+          sleep 25; shot 13-enter4
+          for i in 20 40 60; do sleep 20; shot "14-later-${i}s"; done
           timeout 60 adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -i -A3 tahakart \
             > /tmp/shots/activity.txt
           timeout 30 adb shell ps -A 2>/dev/null | tr -d '\r' | grep -i tahakart > /tmp/shots/process.txt
