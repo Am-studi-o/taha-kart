@@ -100,6 +100,11 @@ void StoryScreen::setScenes(const std::vector<std::string> &scene_ids)
 {
     m_playlist     = scene_ids;
     m_playlist_pos = 0;
+    // Whatever was going to be started when the last scene ends belongs to the
+    // visit that asked for it. The cup screen sets it again right after this
+    // call; the menu does not, so the story read from the menu never starts a
+    // cup the boy walked away from earlier.
+    m_next_gp.clear();
 }   // setScenes
 
 // ----------------------------------------------------------------------------
@@ -417,7 +422,9 @@ void StoryScreen::eventCallback(Widget* widget, const std::string& name,
     }
     if (name == "back")
     {
+        // Leaving early cancels the cup the father was about to introduce.
         stopVoice();
+        m_next_gp.clear();
         StateManager::get()->popMenu();
         return;
     }
