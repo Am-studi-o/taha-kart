@@ -187,7 +187,15 @@ void PlayerProfile::addIcon()
     if (m_icon_filename.size() > 0 || isGuestAccount())
         return;
 
-    int n = (m_unique_id + kart_properties_manager->getKartId("tux") - 1)
+    // Taha Kart ships its own racers and no penguin, so 'tux' may not be among the
+    // karts at all. getKartId throws when the ident is unknown, and this runs while the
+    // very first profile is being created, which took the whole game down on start.
+    // Any kart gives the same variety here: it only picks the icon a new profile gets.
+    int base = 0;
+    if (kart_properties_manager->getKart("tux") != NULL)
+        base = kart_properties_manager->getKartId("tux");
+
+    int n = (m_unique_id + base - 1)
           % kart_properties_manager->getNumberOfKarts();
 
     std::string source = kart_properties_manager->getKartById(n)
