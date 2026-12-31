@@ -256,14 +256,59 @@ jobs:
         # A release asset is the only copy of the APK that can be fetched without a
         # token, which is how it gets checked and handed over. Prerelease: this is a
         # test build, not the published game.
+        #
+        # Run 35 failed here with nothing readable without a token, so every attempt now
+        # prints its own output and pushes that output to the ci-publish branch, where it
+        # can be read with git alone.
         if: success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          ls -l /tmp/out
-          gh release create "build-${GITHUB_RUN_NUMBER}" /tmp/out/*.apk \
-            --target "${GITHUB_SHA}" \
-            --prerelease \
-            --title "Taha Kart build ${GITHUB_RUN_NUMBER}" \
-            --notes "Automatic build from ${GITHUB_SHA:0:7}. A test build, not a release of the game." \
-            || gh release upload "build-${GITHUB_RUN_NUMBER}" /tmp/out/*.apk --clobber
+          set -uo pipefail
+          TAG="build-${GITHUB_RUN_NUMBER}"
+          {
+            echo "=== publish ${TAG} at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            ls -l /tmp/out
+            echo "--- gh release create"
+            gh release create "$TAG" /tmp/out/*.apk \
+              --target "${GITHUB_SHA}" \
+              --prerelease \
+              --title "Taha Kart build ${GITHUB_RUN_NUMBER}" \
+              --notes "Automatic build from ${GITHUB_SHA:0:7}. A test build, not a release of the game." 2>&1
+            echo "rc_create=$?"
+            ASSETS=$(gh release view "$TAG" --json assets -q '.assets|length' 2>/dev/null || echo 0)
+            echo "assets=${ASSETS:-0}"
+            if [ "${ASSETS:-0}" = "0" ]; then
+              echo "--- api fallback: create the release"
+              curl -sS -X POST \
+                -H "Authorization: Bearer ${GH_TOKEN}" \
+                -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases" \
+                -d "{\"tag_name\":\"${TAG}\",\"target_commitish\":\"${GITHUB_SHA}\",\"name\":\"Taha Kart build ${GITHUB_RUN_NUMBER}\",\"prerelease\":true,\"body\":\"Automatic build from ${GITHUB_SHA:0:7}. A test build.\"}" 2>&1 | head -60
+              echo "--- api fallback: upload the asset"
+              UP=$(curl -sS -H "Authorization: Bearer ${GH_TOKEN}" \
+                    "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" \
+                    | python3 -c 'import json,sys; print(json.load(sys.stdin).get("upload_url",""))' 2>/dev/null)
+              UP=${UP%%\{*}
+              echo "upload_url=${UP}"
+              if [ -n "$UP" ]; then
+                APK=$(ls /tmp/out/*.apk | head -1)
+                curl -sS -X POST -H "Authorization: Bearer ${GH_TOKEN}" \
+                  -H "Content-Type: application/vnd.android.package-archive" \
+                  --data-binary "@${APK}" \
+                  "${UP}?name=$(basename "$APK")" 2>&1 | head -20
+              fi
+              ASSETS=$(gh release view "$TAG" --json assets -q '.assets|length' 2>/dev/null || echo 0)
+              echo "assets after fallback=${ASSETS:-0}"
+            fi
+            echo "--- final state"
+            gh release view "$TAG" --json tagName,assets 2>&1 || true
+          } 2>&1 | tee /tmp/publish.log
+          # Readable without a token, on its own branch so the build log on ci-logs stays.
+          rm -rf /tmp/plog && mkdir -p /tmp/plog && cd /tmp/plog
+          git init -q .
+          cp /tmp/publish.log .
+          git add -A
+          git -c user.email=ci@taha-kart.local -c user.name="taha-kart ci" commit -q -m "publish log run=${GITHUB_RUN_NUMBER}"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/ci-publish 2>&1 | tail -2
+          test "${ASSETS:-0}" != "0"
