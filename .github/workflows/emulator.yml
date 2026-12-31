@@ -171,39 +171,17 @@ jobs:
           # Screenshots are 1.483x smaller than the screen: a point read off a screenshot
           # has to be multiplied by that to become a device coordinate. The six menu icons
           # sit at screenshot x 270, 490, 705, 930, 1160, 1390, y 450.
-          # A cup, the way the boy will start one: single player, a kart, the race setup
-          # screen, then the cup. Device x = screenshot x * 1.483.
-          timeout 30 adb shell input tap 1046 667
-          sleep 10; shot 11-karts
-          # The green tick at screenshot (1425,615) leaves the kart selection.
-          timeout 30 adb shell input tap 2113 912
-          sleep 10; shot 12-setup
-          # The first game mode is the normal race, and it opens the tracks and cups.
-          timeout 30 adb shell input tap 300 792
-          sleep 10; shot 13-tracks
-          # The first cup, the left trophy at screenshot (305,128).
-          timeout 30 adb shell input tap 452 190
-          sleep 8; shot 14-gpinfo-8s
-          sleep 6; shot 14-gpinfo-14s
-          # «أبدأ السباق» is the green tick under the track list: screenshot (832,636)
-          # -> device (1234,943). Tapping beside it left the run sitting on this screen.
-          timeout 30 adb shell input tap 1234 943
-          sleep 8; shot 15-start-8s
-          # The father speaks before the cup; «التالي» is the button at 50% across,
-          # 89.5% down, so device (1234,959).
-          for i in 1 2 3 4 5 6 7 8; do
-            timeout 30 adb shell input tap 1234 959
-            sleep 6; shot "16-beforecup-$i"
-          done
-          for i in 15 30 45 60 75 90; do sleep 15; shot "17-cup-${i}s"; done
-          # The studio mark plays once per launch, and the first launch was covered by
-          # Android's own full screen notice, so the app is started a second time here
-          # and the first seconds are photographed.
+          # The studio mark plays once per launch, after the game has finished loading,
+          # and the first launch is covered by Android's own full screen notice. So the
+          # app is started a second time here and photographed for the first minute: the
+          # mark is the four seconds after the loading screen goes away.
           timeout 30 adb shell am force-stop "$PACKAGE"
-          sleep 4
+          sleep 5
           timeout 60 adb shell monkey -p "$PACKAGE" -c android.intent.category.LAUNCHER 1 \
             > /tmp/shots/relaunch.txt 2>&1
-          for i in 1 2 3 4 5 6 7 8 9 10; do sleep 1.5; shot "18-intro-$i"; done
+          for t in 6 8 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 42 44 46 48 50 52 54; do
+            sleep 2; shot "18-intro-${t}s"
+          done
           timeout 60 adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -i -A3 tahakart \
             > /tmp/shots/activity.txt
           timeout 30 adb shell ps -A 2>/dev/null | tr -d '\r' | grep -i tahakart > /tmp/shots/process.txt
