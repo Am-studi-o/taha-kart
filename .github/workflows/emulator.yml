@@ -15,7 +15,7 @@ env:
   # The apk comes straight from the build run's artifact: a run whose release upload
   # failed still has a good apk there, and waiting for the release just to look at the
   # game costs an hour. The release url stays as the fallback.
-  BUILD_RUN_ID: "53015716768"
+  BUILD_RUN_ID: "53029997223"
   APK_URL: https://github.com/Am-studi-o/taha-kart/releases/download/build-25/android-release.apk
   PACKAGE: studio.am.tahakart
 
@@ -165,26 +165,18 @@ jobs:
           shot() { timeout 60 adb exec-out screencap -p > "/tmp/shots/$1.png" 2>/dev/null; \
                    echo "$1: $(stat -c %s "/tmp/shots/$1.png" 2>/dev/null) bytes"; }
           # Screenshots are 1.483x smaller than the screen: a point read off a screenshot
-          # has to be multiplied by that to become a device coordinate.
-          # «لاعب مفرد» at (563,420) -> (835,623).
-          timeout 30 adb shell input tap 835 623
-          sleep 25; shot 06-single
-          # Race setup: a difficulty, then a game mode. There is no continue button.
-          timeout 30 adb shell input tap 476 311
-          sleep 15; shot 07-difficulty
-          timeout 30 adb shell input tap 845 734
-          sleep 30; shot 08-mode
-          # Kart selection: pick a kart, then the green tick at (1450,610) -> (2150,905).
-          timeout 30 adb shell input tap 1150 500
-          sleep 15; shot 09-kart
-          timeout 30 adb shell input tap 2150 905
-          sleep 25; shot 10-tracks
-          # A track opens its info screen, and that screen's green check starts the race:
-          # it sits at the bottom of the left pane, about (795,1000) on the device.
-          timeout 30 adb shell input tap 370 519
-          sleep 20; shot 11-track-info
-          timeout 30 adb shell input tap 795 1000
-          for i in 15 35 55 75 95 115; do sleep 20; shot "12-race-${i}s"; done
+          # has to be multiplied by that to become a device coordinate. The menu's five
+          # icons sit at (295,450), (563,450), (830,450), (1100,450), (1370,450).
+          # The story first: «قصة طه» is the second icon at (563,450) -> (835,667).
+          timeout 30 adb shell input tap 835 667
+          sleep 12; shot 05b-story
+          sleep 10; shot 05c-story
+          timeout 30 adb shell input tap 60 50
+          sleep 10; shot 05d-back
+          # Then a race in one tap: «سباق سريع» is the first icon at (295,450) -> (438,667).
+          timeout 30 adb shell input tap 438 667
+          sleep 40; shot 06-quick-40s
+          for i in 20 40 60 80; do sleep 20; shot "07-race-${i}s"; done
           timeout 60 adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -i -A3 tahakart \
             > /tmp/shots/activity.txt
           timeout 30 adb shell ps -A 2>/dev/null | tr -d '\r' | grep -i tahakart > /tmp/shots/process.txt
