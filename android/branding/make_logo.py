@@ -3,7 +3,9 @@ from PIL import Image, ImageDraw, ImageFont
 FONT = "/usr/share/fonts/truetype/noto/NotoKufiArabic-Bold.ttf"
 CREAM = (245, 232, 205, 255)
 GOLD  = (212, 168, 83, 255)
-ARABIC = "\u0647\u0637"   # طه, in visual order for a left-to-right renderer
+# طه in logical order: the font stack here shapes and orders Arabic itself
+# (raqm), so passing it in visual order made the mark read «هط» on the menu.
+ARABIC = "\u0637\u0647"
 
 S = 1024
 img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
