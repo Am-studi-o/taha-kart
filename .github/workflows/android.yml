@@ -1,0 +1,88 @@
+name: android-apk
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake meson ninja-build autoconf automake libtool libtool-bin \
+            flex bison gettext pkg-config subversion curl unzip \
+            imagemagick pngquant advancecomp libjpeg-turbo-progs optipng vorbis-tools \
+            python3 python3-pip
+          sudo pip3 install --break-system-packages mako packaging || sudo pip3 install mako packaging
+
+      - name: Android SDK and NDK
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=${ANDROID_HOME:-unset} SDK=$SDK"
+          ls "$SDK" || true
+          SDKM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKM" ]; then SDKM=$(find "$SDK" -name sdkmanager -type f | head -1); fi
+          echo "sdkmanager=$SDKM"
+          yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+          "$SDKM" "ndk;28.1.13356709" "platforms;android-35" "build-tools;35.0.0" || \
+            "$SDKM" "ndk;28.1.13356709" "platforms;android-35"
+          ln -sfn "$SDK" android/android-sdk
+          ln -sfn "$SDK/ndk/28.1.13356709" android/android-ndk
+          ls -l android/android-sdk android/android-ndk
+
+      - name: Assets (svn)
+        run: |
+          set -euo pipefail
+          cd ..
+          svn checkout --non-interactive --trust-server-cert-failures=unknown-ca,cn-mismatch,expired,not-yet-valid,other \
+            https://svn.code.sf.net/p/supertuxkart/code/stk-assets stk-assets
+          du -sh stk-assets
+
+      - name: Dependencies sources
+        run: |
+          set -euo pipefail
+          curl -L --retry 3 -o /tmp/deps.tar.xz \
+            https://github.com/supertuxkart/dependencies/releases/download/1.5/dependencies-android-src.tar.xz
+          rm -rf /tmp/depsx && mkdir -p /tmp/depsx
+          tar -xf /tmp/deps.tar.xz -C /tmp/depsx
+          SRC=$(dirname "$(find /tmp/depsx -maxdepth 3 -type d -name zlib | head -1)")
+          echo "deps root: $SRC"
+          mkdir -p lib
+          cp -a "$SRC"/. lib/
+          ls lib | head -30
+
+      - name: Build APK
+        run: |
+          set -euo pipefail
+          cd android
+          export SDK_PATH="$GITHUB_WORKSPACE/android/android-sdk"
+          export NDK_PATH="$GITHUB_WORKSPACE/android/android-ndk"
+          export BUILD_TYPE=release
+          ./generate_assets.sh
+          ./make_deps.sh
+          ./make.sh
+
+      - name: Collect APK
+        if: always()
+        run: |
+          find . -name "*.apk" -printf "%p %s\n" || true
+          mkdir -p /tmp/out && find . -name "*.apk" -exec cp {} /tmp/out/ \;
+
+      - name: Upload APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: /tmp/out/*.apk
+          if-no-files-found: warn
