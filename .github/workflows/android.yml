@@ -159,10 +159,10 @@ jobs:
           export BUILD_TYPE=release
           export PROJECT_VERSION=0.1.0
           export PROJECT_CODE=1
-          # Two ABIs, not four: arm64-v8a is what phones run, x86_64 is what the emulator
-          # runs. "all" would also build armv7 and x86 for no benefit, and the dependency
-          # step has to be called once per architecture because it builds one at a time.
-          export COMPILE_ARCH="arm64-v8a,x86_64"
+          # arm64-v8a only: that is what phones run, and carrying the emulator's x86_64
+          # as well costs 30 MB in a file people download over a phone connection. The
+          # emulator check runs in its own workflow against a build that has both.
+          export COMPILE_ARCH="arm64-v8a"
           # Only the hub track and one kart: the full asset set spends fifteen minutes in
           # pngquant alone before the compiler starts, and a first working APK does not need
           # every track. Widen this once the build is green.
@@ -189,7 +189,6 @@ jobs:
           touch "assets/data/supertuxkart.${PROJECT_VERSION}"
           echo "rc_generate_assets=$rc" >> /tmp/build.log
           COMPILE_ARCH=aarch64 ./make_deps.sh >> /tmp/build.log 2>&1 || rc=$?
-          COMPILE_ARCH=x86_64 ./make_deps.sh >> /tmp/build.log 2>&1 || rc=$?
           # check_error in make_deps.sh ends with a bare "exit", which returns the status
           # of the echo above it, so a failed dependency build still exits 0.
           if grep -q "^Error ocurred\.$" /tmp/build.log; then rc=1; fi
@@ -257,52 +256,3 @@ jobs:
             --title "Taha Kart build ${GITHUB_RUN_NUMBER}" \
             --notes "Automatic build from ${GITHUB_SHA:0:7}. A test build, not a release of the game." \
             || gh release upload "build-${GITHUB_RUN_NUMBER}" /tmp/out/*.apk --clobber
-
-      - name: Enable KVM
-        if: success()
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
-            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-
-      - name: Run the game on an emulated phone and screenshot it
-        id: emulator
-        if: success()
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 33
-          target: google_apis
-          arch: x86_64
-          profile: pixel_5
-          disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -memory 3072 -partition-size 6144
-          script: |
-            set -x
-            mkdir -p /tmp/shots
-            adb install -r /tmp/out/*.apk
-            adb shell pm list packages | grep -i tahakart || true
-            adb logcat -c || true
-            PKG="$(adb shell pm list packages | tr -d '\r' | sed -n 's/^package:studio\.am\.tahakart.*/&/p' | head -1 | sed 's/^package://')"
-            echo "installed package: $PKG"
-            adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1
-            for i in 30 60 90 120 180 240 300 360; do
-              sleep 30
-              adb exec-out screencap -p > /tmp/shots/at-${i}s.png || true
-              echo "shot at ${i}s: $(stat -c %s /tmp/shots/at-${i}s.png 2>/dev/null) bytes"
-            done
-            adb shell dumpsys activity activities | grep -i tahakart | head -5 || true
-            adb logcat -d -t 600 > /tmp/shots/logcat.txt || true
-            ls -l /tmp/shots
-
-      - name: Publish the screenshots to the ci-logs branch
-        if: always()
-        run: |
-          git config user.email "ci@taha-kart.local"
-          git config user.name "taha-kart ci"
-          mkdir -p ci-logs/shots
-          cp /tmp/shots/*.png ci-logs/shots/ 2>/dev/null || true
-          cp /tmp/shots/logcat.txt ci-logs/shots/ 2>/dev/null || true
-          git add -f ci-logs/shots || true
-          git commit -m "emulator shots run=${GITHUB_RUN_NUMBER}" || true
-          git push --force origin HEAD:refs/heads/ci-logs || true
