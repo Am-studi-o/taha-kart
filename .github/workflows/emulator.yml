@@ -171,15 +171,17 @@ jobs:
           # has to be multiplied by that to become a device coordinate. The six menu icons
           # sit at screenshot x 270, 490, 705, 930, 1160, 1390, y 450.
           # The whole journey the boy takes, in one run and one process: the story, then
-          # a race. «قصة طه» is the second icon: screenshot (563,450) -> device (835,667).
-          timeout 30 adb shell input tap 835 667
+          # a cup. The menu in this build, read off 05-menu-45s: «سباق سريع» x 270,
+          # «قصة طه» x 490, «لاعب مفرد» x 705, «تقسيم الشاشة» x 930, all at y 450, and
+          # the screenshot is 1.483x smaller than the screen.
+          timeout 30 adb shell input tap 727 667
           for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do sleep 10; shot "08-story-$((i*10))s"; done
           # The story walks itself to the end and drops back to the menu.
           sleep 10; shot 09-back-at-menu
-          # «سباق سريع» is the first icon at (270,450) -> (400,667): one tap and the race runs.
-          timeout 30 adb shell input tap 400 667
-          sleep 45; shot 10-quick-45s
-          for i in 20 40 60 80; do sleep 20; shot "11-race-${i}s"; done
+          # «لاعب مفرد» is where a cup is chosen, and the cup is where the father speaks
+          # and the race starts on its own.
+          timeout 30 adb shell input tap 1046 667
+          for i in 1 2 3 4 5 6 7 8; do sleep 10; shot "10-single-$((i*10))s"; done
           timeout 60 adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -i -A3 tahakart \
             > /tmp/shots/activity.txt
           timeout 30 adb shell ps -A 2>/dev/null | tr -d '\r' | grep -i tahakart > /tmp/shots/process.txt
