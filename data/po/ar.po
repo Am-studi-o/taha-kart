@@ -2829,7 +2829,7 @@ msgstr "معبر كورنفيلد"
 
 #. I18N: ../stk-assets/tracks/drainage_dash/track.xml
 msgid "Drainage Dash"
-msgstr ""
+msgstr "اندفاع المصرف"
 
 #. I18N: ../stk-assets/tracks/fortmagma/track.xml
 msgid "Fort Magma"
@@ -2837,7 +2837,7 @@ msgstr "حصن الصّهارة"
 
 #. I18N: ../stk-assets/tracks/freytra_peaks/track.xml
 msgid "Freytra Peaks"
-msgstr ""
+msgstr "قمم فريترا"
 
 #. I18N: ../stk-assets/tracks/gran_paradiso_island/track.xml
 msgid "Gran Paradiso Island"
@@ -2960,7 +2960,7 @@ msgstr "إكس‌آر591"
 
 #. I18N: ../stk-assets/tracks/xr_soccer/track.xml
 msgid "XR-4R3N4"
-msgstr ""
+msgstr "XR-4R3N4"
 
 #. I18N: ../stk-assets/tracks/zengarden/track.xml
 msgid "Zen Garden"
@@ -3762,14 +3762,14 @@ msgstr "%s مستوى البطارية منخفض."
 msgid ""
 "Connect your wiimote to the Bluetooth manager, then click on Ok. Detailed "
 "instructions at %s."
-msgstr ""
+msgstr "وصّل الـwiimote بمدير البلوتوث ثم اضغط «موافق». التعليمات بالتفصيل على %s."
 
 #: src/input/wiimote_manager.cpp:382
 #, c-format
 msgid ""
 "Press the buttons 1+2 simultaneously on your wiimote to put it in discovery "
 "mode, then click on Ok. Detailed instructions at %s."
-msgstr ""
+msgstr "اضغط الزرين ١+٢ معًا على الـwiimote لتفعيل وضع الاكتشاف ثم اضغط «موافق». التعليمات بالتفصيل على %s."
 
 #: src/input/wiimote_manager.cpp:405
 #, c-format
@@ -3965,133 +3965,133 @@ msgstr "لقد استُبعد '%s'."
 #: src/network/protocols/chat_commands.cpp:73
 #, c-format
 msgid "Unknown command: %s. Use /help to list the available commands"
-msgstr ""
+msgstr "أمر غير معروف: %s. استخدم /help لعرض الأوامر المتاحة"
 
 #: src/network/protocols/chat_commands.cpp:78
 msgid ""
 "To see the usage format of a command, use /help [command], for example "
 "'/help mute' gives information about the /mute command."
-msgstr ""
+msgstr "لمعرفة طريقة استخدام أمر، استخدم /help [الأمر]، مثلًا «/help mute» يعرض معلومات عن أمر /mute."
 
 #: src/network/protocols/chat_commands.cpp:82
 msgid ""
 "This server supports the following commands: /help /spectate "
 "/listserveraddon /playerhasaddon /serverhasaddon /playeraddonscore /kick "
 "/mute /unmute /listmute"
-msgstr ""
+msgstr "هذا الخادم يدعم الأوامر التالية: /help /spectate /listserveraddon /playerhasaddon /serverhasaddon /playeraddonscore /kick /mute /unmute /listmute"
 
 #: src/network/protocols/chat_commands.cpp:86
 msgid "This command allows to enable or disable spectator mode."
-msgstr ""
+msgstr "هذا الأمر يفعّل أو يعطّل وضع المشاهدة."
 
 #: src/network/protocols/chat_commands.cpp:88
 msgid "Usage: /spectate [0 or 1], before the game starts"
-msgstr ""
+msgstr "الاستخدام: /spectate [0 أو 1]، قبل بدء اللعبة"
 
 #: src/network/protocols/chat_commands.cpp:90
 msgid ""
 "This command allows to find all addons available on this server that contain"
 " the searched string in their name."
-msgstr ""
+msgstr "هذا الأمر يبحث عن كل الإضافات المتاحة على هذا الخادم التي يحتوي اسمها على النص المطلوب."
 
 #: src/network/protocols/chat_commands.cpp:93
 msgid ""
 "Usage: /listserveraddon [option] [addon string to find (at least 3 "
 "characters)]. Available options: -track, -arena, -kart, -soccer."
-msgstr ""
+msgstr "الاستخدام: /listserveraddon [خيار] [نص للبحث (٣ أحرف على الأقل)]. الخيارات المتاحة: -track، -arena، -kart، -soccer"
 
 #: src/network/protocols/chat_commands.cpp:97
 msgid "This command allows to check if a player has a specific addon."
-msgstr ""
+msgstr "هذا الأمر يتحقق إن كان لاعب معيّن يملك إضافة معيّنة."
 
 #: src/network/protocols/chat_commands.cpp:99
 msgid "Usage: /playerhasaddon [addon_identity] [player name]"
-msgstr ""
+msgstr "الاستخدام: /playerhasaddon [معرّف الإضافة] [اسم اللاعب]"
 
 #: src/network/protocols/chat_commands.cpp:101
 msgid "This command allows to check if the server has a specific addon."
-msgstr ""
+msgstr "هذا الأمر يتحقق إن كان الخادم يملك إضافة معيّنة."
 
 #: src/network/protocols/chat_commands.cpp:103
 msgid "Usage: /serverhasaddon [addon_identity]"
-msgstr ""
+msgstr "الاستخدام: /serverhasaddon [معرّف الإضافة]"
 
 #: src/network/protocols/chat_commands.cpp:105
 msgid ""
 "This command tells what share of the addons available in this server a "
 "player has installed."
-msgstr ""
+msgstr "هذا الأمر يوضّح نسبة الإضافات المتاحة على هذا الخادم التي ثبّتها لاعب معيّن."
 
 #: src/network/protocols/chat_commands.cpp:108
 msgid "Usage: /playeraddonscore [player name]"
-msgstr ""
+msgstr "الاستخدام: /playeraddonscore [اسم اللاعب]"
 
 #: src/network/protocols/chat_commands.cpp:110
 msgid ""
 "This command kicks the named player out of the server, if you have the "
 "rights to do so."
-msgstr ""
+msgstr "هذا الأمر يطرد اللاعب المذكور من الخادم، إن كانت لديك الصلاحية."
 
 #: src/network/protocols/chat_commands.cpp:113
 msgid "Usage: /kick [player name]"
-msgstr ""
+msgstr "الاستخدام: /kick [اسم اللاعب]"
 
 #: src/network/protocols/chat_commands.cpp:115
 msgid ""
 "This command prevents you from seeing chat messages from the selected "
 "player."
-msgstr ""
+msgstr "هذا الأمر يمنعك من رؤية رسائل اللاعب المحدّد."
 
 #: src/network/protocols/chat_commands.cpp:117
 msgid "Usage: /mute player_name (not including yourself)"
-msgstr ""
+msgstr "الاستخدام: /mute اسم_اللاعب (ليس نفسك)"
 
 #: src/network/protocols/chat_commands.cpp:119
 msgid ""
 "This command enables reading chat messages from a previously muted player."
-msgstr ""
+msgstr "هذا الأمر يعيد إظهار رسائل لاعب سبق أن كتمته."
 
 #: src/network/protocols/chat_commands.cpp:121
 msgid "Usage: /unmute player_name"
-msgstr ""
+msgstr "الاستخدام: /unmute اسم_اللاعب"
 
 #: src/network/protocols/chat_commands.cpp:123
 msgid "This command gives you the list of all players you have muted."
-msgstr ""
+msgstr "هذا الأمر يعرض كل اللاعبين الذين كتمتهم."
 
 #: src/network/protocols/chat_commands.cpp:125
 msgid "Usage: /listmute"
-msgstr ""
+msgstr "الاستخدام: /listmute"
 
 #: src/network/protocols/chat_commands.cpp:129
 msgid "Spectating is not possible on this server."
-msgstr ""
+msgstr "المشاهدة غير متاحة على هذا الخادم."
 
 #: src/network/protocols/chat_commands.cpp:131
 msgid "Spectating is not possible for the host of a GUI server."
-msgstr ""
+msgstr "المشاهدة غير متاحة لمضيف خادم بواجهة رسومية."
 
 #: src/network/protocols/chat_commands.cpp:133
 msgid "You have activated spectating mode."
-msgstr ""
+msgstr "فعّلت وضع المشاهدة."
 
 #: src/network/protocols/chat_commands.cpp:135
 msgid "You have disabled spectating mode."
-msgstr ""
+msgstr "عطّلت وضع المشاهدة."
 
 #: src/network/protocols/chat_commands.cpp:137
 #, c-format
 msgid ""
 "No addon with an internal name containing '%s' has been found on this "
 "server."
-msgstr ""
+msgstr "لا توجد إضافة يحتوي معرّفها الداخلي على «%s» على هذا الخادم."
 
 #: src/network/protocols/chat_commands.cpp:140
 #, c-format
 msgid "This server has the following addon matching your query: %s"
 msgid_plural "This server has the following addons matching your query: %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "هذا الخادم يملك الإضافة التالية المطابقة لبحثك: %s"
+msgstr[1] "هذا الخادم يملك الإضافات التالية المطابقة لبحثك: %s"
 msgstr[2] ""
 msgstr[3] ""
 msgstr[4] ""
@@ -4100,69 +4100,69 @@ msgstr[5] ""
 #: src/network/protocols/chat_commands.cpp:149
 #, c-format
 msgid "%s doesn't have the addon '%s'"
-msgstr ""
+msgstr "%s لا يملك الإضافة «%s»"
 
 #: src/network/protocols/chat_commands.cpp:157
 #, c-format
 msgid "%s has the addon '%s'"
-msgstr ""
+msgstr "%s يملك الإضافة «%s»"
 
 #: src/network/protocols/chat_commands.cpp:160
 #, c-format
 msgid "This server doesn't have the addon '%s'"
-msgstr ""
+msgstr "هذا الخادم لا يملك الإضافة «%s»"
 
 #: src/network/protocols/chat_commands.cpp:162
 #, c-format
 msgid "This server has the addon '%s'"
-msgstr ""
+msgstr "هذا الخادم يملك الإضافة «%s»"
 
 #: src/network/protocols/chat_commands.cpp:169
 #, c-format
 msgid ""
 "Of the addons available in this server, %s has installed %s of the karts, %s"
 " of the tracks, %s of the arenas and %s of the soccer fields."
-msgstr ""
+msgstr "من الإضافات المتاحة على هذا الخادم، ثبّت %s نسبة %s من الكارتات، و%s من الحلبات، و%s من الساحات، و%s من ملاعب الكرة."
 
 #: src/network/protocols/chat_commands.cpp:175
 msgid "You don't have the rights to kick other players out of this server."
-msgstr ""
+msgstr "لا تملك صلاحية طرد اللاعبين من هذا الخادم."
 
 #: src/network/protocols/chat_commands.cpp:177
 #, c-format
 msgid "You have kicked %s out of this server."
-msgstr ""
+msgstr "طردت %s من هذا الخادم."
 
 #: src/network/protocols/chat_commands.cpp:179
 #, c-format
 msgid "Player %s is already muted."
-msgstr ""
+msgstr "اللاعب %s مكتوم بالفعل."
 
 #: src/network/protocols/chat_commands.cpp:181
 #, c-format
 msgid "Player %s has been muted."
-msgstr ""
+msgstr "تم كتم اللاعب %s."
 
 #: src/network/protocols/chat_commands.cpp:183
 #, c-format
 msgid "Player %s is already unmuted."
-msgstr ""
+msgstr "اللاعب %s غير مكتوم بالفعل."
 
 #: src/network/protocols/chat_commands.cpp:185
 #, c-format
 msgid "Player %s has been unmuted."
-msgstr ""
+msgstr "تم إلغاء كتم اللاعب %s."
 
 #: src/network/protocols/chat_commands.cpp:187
 msgid "You have not muted any player."
-msgstr ""
+msgstr "لم تكتم أي لاعب."
 
 #: src/network/protocols/chat_commands.cpp:189
 #, c-format
 msgid "You have muted %s"
 msgid_plural "You have muted the following players: %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "كتمت %s"
+msgstr[1] "كتمت اللاعبين التالين: %s"
 msgstr[2] ""
 msgstr[3] ""
 msgstr[4] ""
@@ -4170,7 +4170,7 @@ msgstr[5] ""
 
 #: src/network/protocols/chat_commands.cpp:193
 msgid "Unknown command answer! The server is probably misconfigured."
-msgstr ""
+msgstr "رد غير معروف على الأمر! غالبًا إعداد الخادم غير صحيح."
 
 #: src/network/protocols/client_lobby.cpp:133
 msgid "Server has been shut down."
@@ -4409,28 +4409,28 @@ msgstr "استحوِذ على الراية"
 #: src/states_screens/online/register_screen.cpp:388
 #, c-format
 msgid "The password must be between %i and %i characters long!"
-msgstr ""
+msgstr "كلمة المرور يجب أن تكون بين %i و%i حرفًا!"
 
 #: src/online/online_player_profile.cpp:238
 #: src/states_screens/online/register_screen.cpp:374
 msgid ""
 "The online username can only contain alphanumeric characters, periods, "
 "dashes and underscores!"
-msgstr ""
+msgstr "اسم المستخدم على الإنترنت يقبل الحروف والأرقام والنقطة والشرطة والشرطة السفلية فقط!"
 
 #: src/online/online_player_profile.cpp:241
 #: src/states_screens/online/register_screen.cpp:380
 #, c-format
 msgid "The online username must be between %i and %i characters long!"
-msgstr ""
+msgstr "اسم المستخدم على الإنترنت يجب أن يكون بين %i و%i حرفًا!"
 
 #: src/online/online_player_profile.cpp:243
 msgid "The username or the password is invalid!"
-msgstr ""
+msgstr "اسم المستخدم أو كلمة المرور غير صحيحة!"
 
 #: src/online/online_player_profile.cpp:245
 msgid "Your user session is invalid, please sign in."
-msgstr ""
+msgstr "جلستك غير صالحة، يُرجى تسجيل الدخول."
 
 #: src/online/online_player_profile.cpp:495
 #, c-format
@@ -4452,8 +4452,8 @@ msgstr "%s، و %s و %s متّصلين الآن."
 #, c-format
 msgid "%i friend is now online."
 msgid_plural "%i friends are now online."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "صديق واحد متصل الآن."
+msgstr[1] "%i أصدقاء متصلون الآن."
 msgstr[2] ""
 msgstr[3] ""
 msgstr[4] ""
@@ -5027,7 +5027,7 @@ msgstr "الحجم: %s"
 
 #: src/states_screens/dialogs/addons_loading.cpp:295
 msgid "You must be logged in to rate this addon."
-msgstr ""
+msgstr "يجب تسجيل الدخول لتقييم هذه الإضافة."
 
 #: src/states_screens/dialogs/addons_loading.cpp:315
 #: src/states_screens/dialogs/addons_pack.cpp:233
@@ -5868,7 +5868,7 @@ msgstr "مقفل"
 msgid ""
 "Everyone:\n"
 "Press the 'Fire' or 'Select' button to join the game"
-msgstr ""
+msgstr "اضغط زر «الإطلاق» أو «اختيار» للانضمام إلى اللعبة"
 
 #: src/states_screens/main_menu_screen.cpp:362
 msgid "Would you like to play the tutorial of the game?"
@@ -5994,8 +5994,8 @@ msgstr "يرجى انتظار انتهاء اللعبة الحالية."
 #, c-format
 msgid "Game will start if there is more than %i player."
 msgid_plural "Game will start if there are more than %i players."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "ستبدأ اللعبة إذا كان هناك أكثر من لاعب واحد."
+msgstr[1] "ستبدأ اللعبة إذا كان هناك أكثر من %i لاعبين."
 msgstr[2] ""
 msgstr[3] ""
 msgstr[4] ""
@@ -6139,7 +6139,7 @@ msgstr "اسم المستخدم لا يمكن أن يكون فارغا."
 
 #: src/states_screens/online/register_screen.cpp:366
 msgid "Online username and password must be different!"
-msgstr ""
+msgstr "اسم المستخدم وكلمة المرور يجب أن يختلفا!"
 
 #: src/states_screens/online/register_screen.cpp:370
 msgid "Emails don't match!"
@@ -6147,16 +6147,16 @@ msgstr "البُرد الإلكترونيّة لا تتطابق!"
 
 #: src/states_screens/online/register_screen.cpp:384
 msgid "The online username cannot start with a number!"
-msgstr ""
+msgstr "اسم المستخدم على الإنترنت لا يبدأ برقم!"
 
 #: src/states_screens/online/register_screen.cpp:392
 #, c-format
 msgid "The email address must be between %i and %i characters long!"
-msgstr ""
+msgstr "البريد الإلكتروني يجب أن يكون بين %i و%i حرفًا!"
 
 #: src/states_screens/online/register_screen.cpp:398
 msgid "The email address is invalid!"
-msgstr ""
+msgstr "البريد الإلكتروني غير صحيح!"
 
 #: src/states_screens/online/register_screen.cpp:463
 msgid ""
@@ -7005,12 +7005,12 @@ msgstr "أكمل أكبر عدد ممكن من الجولات في الفترة 
 #. I18N: In soccer setup screen
 #: src/states_screens/soccer_setup_screen.cpp:127
 msgid "Press the red ball or the blue ball to change team."
-msgstr ""
+msgstr "اضغط الكرة الحمراء أو الزرقاء لتغيير الفريق."
 
 #. I18N: In soccer setup screen
 #: src/states_screens/soccer_setup_screen.cpp:132
 msgid "Use left/right to choose your team and press 'Fire' or 'Select'."
-msgstr ""
+msgstr "استخدم يمين/يسار لاختيار فريقك ثم اضغط «الإطلاق» أو «اختيار»."
 
 #. I18N: when showing who is the author of track '%s'
 #. I18N: (place %s where the name of the author should appear)

@@ -185,6 +185,11 @@ jobs:
           } > /tmp/build.log
           rc=0
           ./generate_assets.sh >> /tmp/build.log 2>&1 || rc=$?
+          # The main menu draws data/gui/icons/logo.png, which is the SuperTuxKart logo.
+          # Replace it with the project's own mark. The authors' copyright and the GPL
+          # attribution stay where they are, in the credits screen and the licence files.
+          cp android/branding/logo.png assets/data/gui/icons/logo.png
+          cp android/branding/logo.png assets/data/gui/icons/logo_slim.png
           # make.sh refuses a release build unless this marker matches PROJECT_VERSION,
           # and the game looks for it in the extracted data on first run. Writing the file
           # is not enough: the android asset extractor walks assets/files.txt, which
