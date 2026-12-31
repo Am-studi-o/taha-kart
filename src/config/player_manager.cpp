@@ -356,8 +356,9 @@ void PlayerManager::enforceCurrentPlayer()
  */
 void PlayerManager::addDefaultPlayer()
 {
-    // Translated, so the first profile on an Arabic phone is not called "Player".
-    core::stringw username = _("Player");
+    // The hero's name, in the hero's language: the first profile is طه, not "Player".
+    // Escapes rather than a literal so the name does not depend on the source encoding.
+    core::stringw username = L"\u0637\u0647";
 
 #ifndef MOBILE_STK
     // For mobile stk always use the name Player as in iOS the following
