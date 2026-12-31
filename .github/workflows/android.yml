@@ -68,16 +68,21 @@ jobs:
           cd android
           export SDK_PATH="$GITHUB_WORKSPACE/android/android-sdk"
           export NDK_PATH="$GITHUB_WORKSPACE/android/android-ndk"
-          export BUILD_TYPE=release
+          # debug, not release: make.sh exits at its keystore check for any release build,
+          # and it exits with status 0, so the job reported success with no APK at all.
+          export BUILD_TYPE=debug
           ./generate_assets.sh
           ./make_deps.sh
-          ./make.sh
+          ./make.sh -j"$(nproc)"
+          echo "--- apk search"
+          find . -name "*.apk" -printf "%p %s\n" || true
 
       - name: Collect APK
         if: always()
         run: |
-          find . -name "*.apk" -printf "%p %s\n" || true
-          mkdir -p /tmp/out && find . -name "*.apk" -exec cp {} /tmp/out/ \;
+          mkdir -p /tmp/out && find . -name "*.apk" -exec cp {} /tmp/out/ \; || true
+          ls -l /tmp/out || true
+          if [ -z "$(ls -A /tmp/out 2>/dev/null)" ]; then echo "no apk produced"; exit 1; fi
 
       - name: Upload APK
         if: always()
