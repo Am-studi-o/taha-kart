@@ -44,6 +44,7 @@
 #include "utils/string_utils.hpp"
 
 #include <ITexture.h>
+#include <IVideoDriver.h>
 
 using namespace irr;
 using namespace GUIEngine;
