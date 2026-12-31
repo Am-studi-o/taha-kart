@@ -1,11 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <stkgui>
     <icon-button id="back" x="1%" y="0" height="9%" icon="gui/icons/back.png"/>
-    <div x="6%" y="8%" width="88%" height="84%" layout="vertical-row">
-        <label id="speaker" width="100%" height="fit" text_align="center" text=" "/>
-        <spacer proportion="1"/>
-        <label id="line" width="100%" height="fit" text_align="center" word_wrap="true" text=" "/>
-        <spacer proportion="2"/>
-        <button id="next" width="fit" align="center" text="التالي"/>
-    </div>
+    <label id="speaker" x="10%" y="26%" width="80%" height="fit" text_align="center" text=" "/>
+    <label id="line" x="8%" y="34%" width="84%" height="fit" text_align="center" word_wrap="true" text=" "/>
+    <button id="next" x="42%" y="82%" width="16%" align="center" I18N="In the story screen" text="Next"/>
 </stkgui>

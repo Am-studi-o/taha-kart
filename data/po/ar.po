@@ -7228,3 +7228,11 @@ msgstr "إذا كنت بحاجة إلى مزيد من الاستقرار، فك�
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:49
 msgid "SuperTuxKart Team"
 msgstr "فريق سوبرتكس‌كارت"
+
+#: data/gui/screens/main_menu.stkgui:12
+msgid "Taha's story"
+msgstr "قصة طه"
+
+#: data/gui/screens/story.stkgui:7
+msgid "Next"
+msgstr "التالي"

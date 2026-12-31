@@ -9,7 +9,7 @@
                          I18N="Main menu button"  text="Story Mode" word_wrap="true"/>
             <icon-button id="qissa" width="128" height="128"
                          icon="gui/icons/am_logo.png"
-                         text="قصة طه" word_wrap="true"/>
+                         I18N="Main menu button" text="Taha's story" word_wrap="true"/>
             <icon-button id="new" width="128" height="128"
                          icon="gui/icons/menu_race.png" focus_icon="gui/icons/menu_race_focus.png"
                          I18N="Main menu button" text="Singleplayer" word_wrap="true"/>

@@ -311,4 +311,8 @@ jobs:
           git add -A
           git -c user.email=ci@taha-kart.local -c user.name="taha-kart ci" commit -q -m "publish log run=${GITHUB_RUN_NUMBER}"
           git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/ci-publish 2>&1 | tail -2
-          test "${ASSETS:-0}" != "0"
+          # The asset count was set inside the pipeline above, which is a subshell, so it
+          # never reached this line and every successful publish still failed the step.
+          FINAL=$(gh release view "$TAG" --json assets -q '.assets|length' 2>/dev/null || echo 0)
+          echo "assets in the published release: ${FINAL:-0}"
+          test "${FINAL:-0}" != "0"
