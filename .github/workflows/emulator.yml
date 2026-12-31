@@ -160,34 +160,23 @@ jobs:
             timeout 60 adb exec-out screencap -p > /tmp/shots/05-menu-${i}s.png 2>/dev/null
             echo "05-menu-${i}s: $(stat -c %s /tmp/shots/05-menu-${i}s.png 2>/dev/null) bytes"
           done
-          # And one tap into the single player entry, to see whether the game goes further.
-          timeout 30 adb shell input tap 468 842
-          sleep 20
-          for i in 5 20 40; do
-            sleep 20
-            timeout 60 adb exec-out screencap -p > /tmp/shots/06-single-${i}s.png 2>/dev/null
-            echo "06-single-${i}s: $(stat -c %s /tmp/shots/06-single-${i}s.png 2>/dev/null) bytes"
-          done
-          # Into a race. Every tap is followed by a shot, so whatever the screen turns
-          # out to be, the run still says which tap did what. Enter is sent too: STK
-          # activates the focused widget from the keyboard.
           shot() { timeout 60 adb exec-out screencap -p > "/tmp/shots/$1.png" 2>/dev/null; \
                    echo "$1: $(stat -c %s "/tmp/shots/$1.png" 2>/dev/null) bytes"; }
+          # «لاعب مفرد» sits at (563,420) in the 1578x728 screenshot, which is (835,623)
+          # in device pixels: the screenshots are 1.483x smaller than the screen.
+          timeout 30 adb shell input tap 835 623
+          sleep 25; shot 06-single
+          # Kart selection. One tap per shot, so whatever the screen turns out to be, the
+          # run still says which tap did what. Enter activates the focused widget too.
+          timeout 30 adb shell input tap 1100 500
+          sleep 10; shot 07-pick-kart
+          timeout 30 adb shell input tap 2050 980
+          sleep 12; shot 08-start
           timeout 30 adb shell input keyevent 66
-          sleep 12; shot 07-enter
-          timeout 30 adb shell input tap 2010 985
-          sleep 12; shot 08-tap-br
-          timeout 30 adb shell input keyevent 66
-          sleep 15; shot 09-enter2
-          timeout 30 adb shell input tap 1170 985
-          sleep 12; shot 10-tap-bc
-          timeout 30 adb shell input keyevent 66
-          sleep 20; shot 11-enter3
-          timeout 30 adb shell input tap 1170 700
-          sleep 15; shot 12-tap-centre
-          timeout 30 adb shell input keyevent 66
-          sleep 25; shot 13-enter4
-          for i in 20 40 60; do sleep 20; shot "14-later-${i}s"; done
+          sleep 15; shot 09-enter
+          timeout 30 adb shell input tap 1170 980
+          sleep 20; shot 10-tap-bottom
+          for i in 20 40 60 80; do sleep 20; shot "11-later-${i}s"; done
           timeout 60 adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -i -A3 tahakart \
             > /tmp/shots/activity.txt
           timeout 30 adb shell ps -A 2>/dev/null | tr -d '\r' | grep -i tahakart > /tmp/shots/process.txt
