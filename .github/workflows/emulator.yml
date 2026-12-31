@@ -179,9 +179,9 @@ jobs:
           sleep 5
           timeout 60 adb shell monkey -p "$PACKAGE" -c android.intent.category.LAUNCHER 1 \
             > /tmp/shots/relaunch.txt 2>&1
-          for t in 6 8 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 42 44 46 48 50 52 54; do
-            sleep 2; shot "18-intro-${t}s"
-          done
+          # The game needs about a minute and a half to load on this emulator before the
+          # menu, and the mark is the four seconds after that, so the window runs long.
+          for i in $(seq 1 32); do sleep 4; shot "18-intro-$((60+i*4))s"; done
           timeout 60 adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -i -A3 tahakart \
             > /tmp/shots/activity.txt
           timeout 30 adb shell ps -A 2>/dev/null | tr -d '\r' | grep -i tahakart > /tmp/shots/process.txt
