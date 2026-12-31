@@ -39,7 +39,7 @@ jobs:
             build-essential cmake meson ninja-build autoconf automake libtool libtool-bin \
             flex bison gettext pkg-config subversion curl unzip \
             imagemagick pngquant advancecomp libjpeg-turbo-progs optipng vorbis-tools \
-            python3 python3-pip
+            python3 python3-pip ccache
           sudo pip3 install --break-system-packages mako packaging || sudo pip3 install mako packaging
 
       - name: Android SDK and NDK
@@ -80,6 +80,13 @@ jobs:
           echo "deps root: $SRC"
           mkdir -p lib
           cp -a "$SRC"/. lib/
+          # The tarball ships libadrenotools as plain files, but make_deps.sh does
+          # "git clone ../lib/libadrenotools", which needs a repository. Make the copy one.
+          if [ -d lib/libadrenotools ] && [ ! -d lib/libadrenotools/.git ]; then
+            git -C lib/libadrenotools init -q
+            git -C lib/libadrenotools -c user.email=ci@local -c user.name=ci add -A
+            git -C lib/libadrenotools -c user.email=ci@local -c user.name=ci commit -qm "tarball snapshot"
+          fi
           ls lib | head -30
 
       - name: Start log pusher
@@ -133,6 +140,9 @@ jobs:
           ./generate_assets.sh >> /tmp/build.log 2>&1 || rc=$?
           echo "rc_generate_assets=$rc" >> /tmp/build.log
           ./make_deps.sh >> /tmp/build.log 2>&1 || rc=$?
+          # check_error in make_deps.sh ends with a bare "exit", which returns the status
+          # of the echo above it, so a failed dependency build still exits 0.
+          if grep -q "^Error ocurred\.$" /tmp/build.log; then rc=1; fi
           echo "rc_make_deps=$rc" >> /tmp/build.log
           # make.sh ends with check_error, which reads the status of the "if" statement above
           # it, not of gradle, so a gradle failure exits 0 with no APK. Read gradle's own

@@ -2,6 +2,10 @@ buildscript
 {
     repositories
     {
+        // Maven Central answers the shared runner IPs with HTTP 429, which fails the
+        // build at configuration time. Google's mirror of Maven Central serves the same
+        // artifacts without the throttle.
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
         mavenCentral()
         google()
     }
@@ -19,6 +23,10 @@ allprojects
 {
     repositories
     {
+        // Maven Central answers the shared runner IPs with HTTP 429, which fails the
+        // build at configuration time. Google's mirror of Maven Central serves the same
+        // artifacts without the throttle.
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
         mavenCentral()
         google()
     }
