@@ -88,6 +88,13 @@ jobs:
           git clone -q https://github.com/bylaws/libadrenotools lib/libadrenotools
           git -C lib/libadrenotools checkout -q 8fae8ce254dfc1344527e05301e43f37dea2df80
           git -C lib/libadrenotools submodule update --init --recursive
+          # stk-code master calls astcenc_context_alloc with the four-argument signature
+          # from astc-encoder 5.x, but the 1.5 tarball carries the 3.x sources and the
+          # build dies in ge_compressor_astc_4x4.cpp. Use the commit the dependencies
+          # repository's master branch pins.
+          rm -rf lib/astc-encoder
+          git clone -q https://github.com/ARM-software/astc-encoder lib/astc-encoder
+          git -C lib/astc-encoder checkout -q 27270637eb14e997baaa94a82a8839bae6f8f914
           ls lib | head -30
           ls lib/libadrenotools/lib/linkernsbypass | head -5
 
