@@ -129,11 +129,18 @@ jobs:
           # being shown at all.
           timeout 30 adb shell settings put secure immersive_mode_confirmations confirmed
           timeout 30 adb logcat -c 2>/dev/null
+          shot() { timeout 60 adb exec-out screencap -p > "/tmp/shots/$1.png" 2>/dev/null; \
+                   echo "$1: $(stat -c %s "/tmp/shots/$1.png" 2>/dev/null) bytes"; }
           timeout 60 adb shell monkey -p "$PACKAGE" -c android.intent.category.LAUNCHER 1 \
             > /tmp/shots/launch.txt 2>&1
           echo "launch exit: $?"
           cat /tmp/shots/launch.txt
-          sleep 45
+          # The AM Studios mark is on screen from the first frame and is gone by 4s,
+          # so the first shots come before anything else and are taken blind.
+          sleep 2; shot 00-intro-2s
+          sleep 2; shot 00-intro-4s
+          sleep 3; shot 00-intro-7s
+          sleep 38
           timeout 60 adb exec-out screencap -p > /tmp/shots/01-first-run.png 2>/dev/null
           echo "01-first-run: $(stat -c %s /tmp/shots/01-first-run.png 2>/dev/null) bytes"
           # Android puts its "Viewing full screen" notice over the game and it stays until
@@ -160,19 +167,19 @@ jobs:
             timeout 60 adb exec-out screencap -p > /tmp/shots/05-menu-${i}s.png 2>/dev/null
             echo "05-menu-${i}s: $(stat -c %s /tmp/shots/05-menu-${i}s.png 2>/dev/null) bytes"
           done
-          shot() { timeout 60 adb exec-out screencap -p > "/tmp/shots/$1.png" 2>/dev/null; \
-                   echo "$1: $(stat -c %s "/tmp/shots/$1.png" 2>/dev/null) bytes"; }
-          shot() { timeout 60 adb exec-out screencap -p > "/tmp/shots/$1.png" 2>/dev/null; \
-                   echo "$1: $(stat -c %s "/tmp/shots/$1.png" 2>/dev/null) bytes"; }
           # Screenshots are 1.483x smaller than the screen: a point read off a screenshot
           # has to be multiplied by that to become a device coordinate. The six menu icons
           # sit at screenshot x 270, 490, 705, 930, 1160, 1390, y 450.
-          # «سباق سريع» is the first at (270,450) -> (400,667): one tap and the race runs.
-          # The story screen is checked in its own run: opening it here kept the race tap
-          # from landing, because the story takes half a minute to play through.
+          # The whole journey the boy takes, in one run and one process: the story, then
+          # a race. «قصة طه» is the second icon: screenshot (563,450) -> device (835,667).
+          timeout 30 adb shell input tap 835 667
+          for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do sleep 10; shot "08-story-$((i*10))s"; done
+          # The story walks itself to the end and drops back to the menu.
+          sleep 10; shot 09-back-at-menu
+          # «سباق سريع» is the first icon at (270,450) -> (400,667): one tap and the race runs.
           timeout 30 adb shell input tap 400 667
-          sleep 45; shot 06-quick-45s
-          for i in 20 40 60 80 100; do sleep 20; shot "07-race-${i}s"; done
+          sleep 45; shot 10-quick-45s
+          for i in 20 40 60 80; do sleep 20; shot "11-race-${i}s"; done
           timeout 60 adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -i -A3 tahakart \
             > /tmp/shots/activity.txt
           timeout 30 adb shell ps -A 2>/dev/null | tr -d '\r' | grep -i tahakart > /tmp/shots/process.txt
