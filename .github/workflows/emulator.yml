@@ -15,7 +15,7 @@ env:
   # The apk comes straight from the build run's artifact: a run whose release upload
   # failed still has a good apk there, and waiting for the release just to look at the
   # game costs an hour. The release url stays as the fallback.
-  BUILD_RUN_ID: "53090410474"
+  BUILD_RUN_ID: "53098623189"
   APK_URL: https://github.com/Am-studi-o/taha-kart/releases/download/build-25/android-release.apk
   PACKAGE: studio.am.tahakart
 
@@ -132,6 +132,8 @@ jobs:
           # acknowledged, and it kept coming back over the game. This setting stops it
           # being shown at all.
           timeout 30 adb shell settings put secure immersive_mode_confirmations confirmed
+          timeout 30 adb shell settings put system accelerometer_rotation 0
+          timeout 30 adb shell settings put system user_rotation 1
           # The screen keeps the size the skin gives it: every tap point below was
           # proven on this resolution, and the smaller one moved the buttons enough
           # that a tap landed beside them.
@@ -143,8 +145,8 @@ jobs:
                    echo "$1: $(stat -c %s "/tmp/shots/$1.png" 2>/dev/null) bytes"; }
           # screenrecord runs on the device; killing it with SIGINT is what writes the
           # moov atom, so the file is playable. --time-limit is the safety net.
-          rec() { timeout 300 adb shell screenrecord --bit-rate 4000000 --time-limit 175 \
-                    /sdcard/"$1".mp4 & REC=$!; sleep 2; echo "recording $1"; }
+          rec() { timeout 300 adb shell screenrecord --size 1280x590 --bit-rate 4000000 \
+                    --time-limit 175 /sdcard/"$1".mp4 & REC=$!; sleep 2; echo "recording $1"; }
           recstop() { timeout 20 adb shell "kill -2 \$(pidof screenrecord)" 2>/dev/null; \
                       sleep 3; wait $REC 2>/dev/null; \
                       timeout 90 adb pull /sdcard/"$1".mp4 /tmp/shots/"$1".mp4 2>/dev/null; \
@@ -154,7 +156,7 @@ jobs:
           # the way, up to the menu. One continuous take: the flow is what is being
           # shown, so nothing here is cut. screenrecord stops itself at 175 s.
           rec p1
-          timeout 60 adb shell monkey -p "$PACKAGE" -c android.intent.category.LAUNCHER 1 \
+          timeout 60 adb shell am start -W -n "$PACKAGE/.IntroVideoActivity" \
             > /tmp/shots/launch.txt 2>&1
           echo "launch exit: $?"
           cat /tmp/shots/launch.txt
@@ -167,6 +169,14 @@ jobs:
           sleep 6
           recstop p1
           shot 10-menu
+          # The studio's own mark sits where the generic About icon used to be: tap it and
+          # photograph the page the player reaches, with the two WhatsApp buttons on it.
+          timeout 30 adb shell input tap 2131 985
+          sleep 8
+          shot 10b-studio
+          timeout 30 adb shell input keyevent 4
+          sleep 6
+          shot 10c-back-on-menu
 
           # --- p2: the story, three lines, then back out to the menu
           rec p2
