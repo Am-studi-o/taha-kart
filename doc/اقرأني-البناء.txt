@@ -12,8 +12,9 @@ taha-kart/            السورس كامل (سورس SuperTuxKart المعدّ�
 وكل اللي إحنا ضفناه أو عدّلناه، وكل واحد في مكانه جوه taha-kart/:
   data/story/story.xml             مشاهد القصة + مشاهد مالك
   data/story/dialog.tsv            نص كل سطر: مين بيقول إيه وفي أي مشهد
-  data/story/audio/*.ogg           أصوات القصة (17 سطر لطه وبابا + 8 لمالك)
+  data/story/audio/*.ogg           أصوات القصة (32 سطر: طه وبابا ومالك)
   data/race_voices/voices.tsv      كلام السباق: الملف، المتحدث، اللحظة، النص (15 سطر)
+  data/story/dialog.tsv            مولّد من story.xml بـtools/story_to_tsv.py — عدّل story.xml مش هو
   data/race_voices/*.ogg           أصوات كلام السباق
   data/gui/icons/taha.png          صورة طه
   data/gui/icons/baba.png          صورة عبدالرحمن
