@@ -23,91 +23,117 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Stop the earlier packaging run
+        # Never fails the job: an older run left going is housekeeping, not the work.
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -uo pipefail
-          gh api "repos/${{ github.repository }}/actions/workflows/package.yml/runs?status=in_progress" \
-            --jq '.workflow_runs[] | select(.id != '"${{ github.run_id }}"') | .id' 2>/dev/null |
-          while read -r id; do
+          {
+            gh api "repos/${{ github.repository }}/actions/runs?status=in_progress&per_page=50" \
+              --jq '.workflow_runs[] | select(.name == "package" and .id != '"${{ github.run_id }}"') | .id' \
+              2>/dev/null || true
+          } | while read -r id; do
             [ -n "$id" ] || continue
             gh api -X POST "repos/${{ github.repository }}/actions/runs/$id/cancel" >/dev/null 2>&1 \
               && echo "cancelled the earlier run $id" || true
           done
-          # The earlier plan (the code plus 1.3 GB of original assets) is not what was
-          # asked for in the end: take its release out if it ever landed.
+          # One source release at a time, and none of the old code+assets plan.
           gh release list --limit 60 2>/dev/null | awk '$1 ~ /^(full|source)-/ {print $1}' |
           while read -r t; do
             [ -n "$t" ] || continue
             gh release delete "$t" --yes --cleanup-tag >/dev/null 2>&1 && echo "removed old release $t" || true
           done
+          echo "housekeeping done"
+          exit 0
 
       - name: Tools
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends p7zip-full
-          7z | head -3
+          set -euo pipefail
+          {
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends 7zip || \
+              sudo apt-get install -y --no-install-recommends p7zip-full || true
+            7z | head -3
+          } 2>&1 | tee -a /tmp/pkg.log
 
       - name: Source at the newest commit
         run: |
           set -euo pipefail
-          mkdir -p pack
-          git clone -q --depth 1 --branch build https://github.com/Am-studi-o/taha-kart pack/taha-kart
-          git -C pack/taha-kart log -1 --format='%H' > /tmp/sha.txt
-          git -C pack/taha-kart log -1 --format='%H%n%ci%n%s' | tee pack/git-commit.txt
-          rm -rf pack/taha-kart/.git
-          du -sh pack/taha-kart
-          echo "source files: $(find pack/taha-kart -type f | wc -l)"
+          {
+            mkdir -p pack
+            git clone -q --depth 1 --branch build https://github.com/Am-studi-o/taha-kart pack/taha-kart
+            git -C pack/taha-kart log -1 --format='%H' > /tmp/sha.txt
+            git -C pack/taha-kart log -1 --format='%H%n%ci%n%s' | tee pack/git-commit.txt
+            rm -rf pack/taha-kart/.git
+            du -sh pack/taha-kart
+            echo "source files: $(find pack/taha-kart -type f | wc -l)"
+          } 2>&1 | tee -a /tmp/pkg.log
 
       - name: The Arabic instructions at the archive root
         run: |
           set -euo pipefail
-          cp "doc/اقرأني-البناء.txt" "pack/اقرأني - إزاي تبني اللعبة.txt"
-          ls -l pack/
-          head -6 "pack/اقرأني - إزاي تبني اللعبة.txt"
+          {
+            cp "doc/اقرأني-البناء.txt" "pack/اقرأني - إزاي تبني اللعبة.txt"
+            ls -l pack/
+            head -6 "pack/اقرأني - إزاي تبني اللعبة.txt"
+          } 2>&1 | tee -a /tmp/pkg.log
 
       - name: Two parts, each under 25 MB
         run: |
           set -euo pipefail
-          mkdir -p parts
-          cd pack
-          7z a -mx=7 -v24m -bso0 -bsp0 ../parts/taha-kart-source.7z .
-          cd ..
-          ls -l parts | tee parts-list.txt
-          for f in parts/*; do
-            size=$(stat -c %s "$f")
-            echo "$f $size"
-            [ "$size" -lt 26214400 ] || { echo "TOO BIG: $f $size"; exit 1; }
-          done
-          # They have to come back out whole: extract the parts and compare the tree.
-          7z x -y -o/tmp/check parts/taha-kart-source.7z.001 > /tmp/check.log 2>&1
-          echo "extracted files: $(find /tmp/check/taha-kart -type f | wc -l)"
-          echo "source files:    $(find pack/taha-kart -type f | wc -l)"
-          diff <(cd /tmp/check/taha-kart && find . -type f | sort) \
-               <(cd pack/taha-kart && find . -type f | sort) && echo "the parts extract to the same tree"
-          du -sh /tmp/check
+          {
+            mkdir -p parts
+            cd pack
+            7z a -mx=7 -v24m -bso0 -bsp0 ../parts/taha-kart-source.7z .
+            cd ..
+            ls -l parts | tee parts-list.txt
+            for f in parts/*; do
+              size=$(stat -c %s "$f")
+              echo "$f $size"
+              [ "$size" -lt 26214400 ] || { echo "TOO BIG: $f $size"; exit 1; }
+            done
+            # They have to come back out whole: extract the parts and compare the tree.
+            7z x -y -o/tmp/check parts/taha-kart-source.7z.001
+            echo "extracted files: $(find /tmp/check/taha-kart -type f | wc -l)"
+            echo "source files:    $(find pack/taha-kart -type f | wc -l)"
+            diff <(cd /tmp/check/taha-kart && find . -type f | sort) \
+                 <(cd pack/taha-kart && find . -type f | sort) && echo "the parts extract to the same tree"
+          } 2>&1 | tee -a /tmp/pkg.log
 
       - name: Publish the two parts as a release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          TAG="source-$(date -u +%Y%m%d-%H%M)"
-          SHA=$(cat /tmp/sha.txt)
           {
-            echo "حزمة سورس لعبة سباق طاطا — قابلة لإعادة البناء."
-            echo
-            echo "الكوميت: ${SHA} (فرع build)"
-            echo
-            echo "الأجزاء (نزّلهم كلهم في مجلد واحد وبعدين 7z x taha-kart-source.7z.001):"
-            echo '```'
-            cat parts-list.txt
-            echo '```'
-            echo
-            echo "جوه: السورس كامل + كل أصولنا (القصة وأصواتها، كلام السباق وأصواته، صور طه وبابا ومالك، البراندنج، الوركفلو) + ملف تعليمات بالعربي في جذر الأرشيف."
-            echo
-            echo "مش جوه: أصول SuperTuxKart الأصلية (حوالي 1.3 جيجا، بتتنزّل بـsvn وقت البناء)، Android SDK/NDK، مصادر الاعتماديات، الـkeystore، ومجلد assets/ المولّد."
-          } > notes.md
-          gh release create "$TAG" --target "$SHA" --title "سباق طاطا - سورس لإعادة البناء ($TAG)" --notes-file notes.md
-          gh release upload "$TAG" parts/* parts-list.txt --clobber
-          gh release view "$TAG" --json assets --jq '.assets[] | "\(.name) \(.size)"' | tee assets-final.txt
+            TAG="source-$(date -u +%Y%m%d-%H%M)"
+            SHA=$(cat /tmp/sha.txt)
+            {
+              echo "حزمة سورس لعبة سباق طاطا ومالك — قابلة لإعادة البناء."
+              echo
+              echo "الكوميت: ${SHA} (فرع build)"
+              echo
+              echo "الأجزاء (نزّلهم كلهم في مجلد واحد وبعدين 7z x taha-kart-source.7z.001):"
+              echo '```'
+              cat parts-list.txt
+              echo '```'
+              echo
+              echo "جوه: السورس كامل + كل أصولنا (القصة وأصواتها، كلام السباق وأصواته، صور طه وبابا ومالك، البراندنج، الوركفلو) + ملف تعليمات بالعربي في جذر الأرشيف."
+              echo
+              echo "مش جوه: أصول SuperTuxKart الأصلية (حوالي 1.3 جيجا، بتتنزّل بـsvn وقت البناء)، Android SDK/NDK، مصادر الاعتماديات، الـkeystore، ومجلد assets/ المولّد."
+            } > notes.md
+            gh release create "$TAG" --target "$SHA" --title "سباق طاطا ومالك - سورس لإعادة البناء ($TAG)" --notes-file notes.md
+            gh release upload "$TAG" parts/* parts-list.txt --clobber
+            gh release view "$TAG" --json assets --jq '.assets[] | "\(.name) \(.size)"' | tee assets-final.txt
+          } 2>&1 | tee -a /tmp/pkg.log
+
+      - name: Put the log where it can be read
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          mkdir -p /tmp/pub && cp /tmp/pkg.log /tmp/pub/ 2>/dev/null || echo "no log" > /tmp/pub/pkg.log
+          cd /tmp/pub && git init -q && git config user.email ci@taha-kart.local && git config user.name "taha-kart ci"
+          git add -A && git commit -q -m "package run ${{ github.run_id }}" || true
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/ci-package || true
