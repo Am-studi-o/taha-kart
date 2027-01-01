@@ -69,6 +69,19 @@ private:
      *  go back. The id is a grand prix id, looked up when the last line is done. */
     static std::string m_next_gp;
 
+public:
+    /** What happens after the last line, for the scenes that play inside the game
+     *  instead of from the menu. */
+    enum AfterStory { AFTER_NONE = 0, AFTER_NEXT_RACE };
+
+private:
+    static AfterStory m_after;
+
+    /** Inside the game the story moves on by itself as soon as a voice ends; from
+     *  the menu it waits for the boy to press the button. */
+    bool  m_auto;
+    float m_hold;
+
     /** The scenes to play, in order. */
     std::vector<std::string> m_playlist;
     unsigned int             m_playlist_pos;
@@ -98,6 +111,12 @@ public:
 
     /** Start this cup when the story ends. */
     void setNextGP(const std::string &gp_id) { m_next_gp = gp_id; }
+
+    /** True: the lines advance by themselves when their voice ends. */
+    void setAutoAdvance(bool on) { m_auto = on; }
+
+    /** What to do when the last line has been read. */
+    void setAfterStory(AfterStory after) { m_after = after; }
 
     /** The scene the father says before a cup, or "" for a cup with no scene. */
     static std::string getSceneForGP(const std::string &gp_id);

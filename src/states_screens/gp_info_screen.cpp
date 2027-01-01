@@ -394,6 +394,7 @@ void GPInfoScreen::eventCallback(Widget *, const std::string &name,
             {
                 std::vector<std::string> scene(1, story_scene);
                 StoryScreen::getInstance()->setScenes(scene);
+                StoryScreen::getInstance()->setAutoAdvance(true);
                 StoryScreen::getInstance()->setNextGP(m_gp.getId());
                 StoryScreen::getInstance()->push();
             }

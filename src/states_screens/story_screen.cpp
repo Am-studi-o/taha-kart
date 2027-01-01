@@ -58,6 +58,7 @@ static const float AFTER_VOICE_PAUSE = 0.8f;
 std::map<std::string, std::vector<StoryScreen::Line> > StoryScreen::m_scenes;
 bool StoryScreen::m_loaded = false;
 std::string StoryScreen::m_next_gp;
+StoryScreen::AfterStory StoryScreen::m_after = StoryScreen::AFTER_NONE;
 
 // ----------------------------------------------------------------------------
 StoryScreen::StoryScreen() : Screen("story.stkgui")
@@ -69,6 +70,8 @@ StoryScreen::StoryScreen() : Screen("story.stkgui")
     m_next_button  = NULL;
     m_silence      = 0.0f;
     m_had_voice    = false;
+    m_auto         = false;
+    m_hold         = 0.0f;
 }   // StoryScreen
 
 // ----------------------------------------------------------------------------
@@ -102,6 +105,8 @@ void StoryScreen::setScenes(const std::vector<std::string> &scene_ids)
 {
     m_playlist     = scene_ids;
     m_playlist_pos = 0;
+    m_auto         = false;
+    m_after        = AFTER_NONE;
     // Whatever was going to be started when the last scene ends belongs to the
     // visit that asked for it. The cup screen sets it again right after this
     // call; the menu does not, so the story read from the menu never starts a
@@ -286,6 +291,9 @@ void StoryScreen::nextLine()
     stopVoice();
     StateManager::get()->popMenu();
 
+    const AfterStory after = m_after;
+    m_after = AFTER_NONE;
+
     // The father has had his say: now the cup he was talking about.
     if (!m_next_gp.empty())
     {
@@ -294,21 +302,46 @@ void StoryScreen::nextLine()
         const GrandPrixData *gp = grand_prix_manager->getGrandPrix(gp_id);
         if (gp != NULL)
             RaceManager::get()->startGP(*gp, false, false);
+        return;
     }
+
+    // Spoken between the races or at the end: carry on with the cup.
+    if (after == AFTER_NEXT_RACE)
+        RaceManager::get()->next();
 }   // nextLine
 
 // ----------------------------------------------------------------------------
 void StoryScreen::onUpdate(float dt)
 {
     if (m_playlist.empty() || m_playlist_pos >= m_playlist.size()) return;
-    if (m_voice == NULL) return;
 
-    if (m_voice->getStatus() == SFXBase::SFX_PLAYING) return;
+    if (m_voice != NULL)
+    {
+        if (m_voice->getStatus() == SFXBase::SFX_PLAYING) return;
 
-    // The line has been read out in full: now the button that moves on.
-    stopVoice();
-    m_had_voice = true;
-    if (m_next_button != NULL) m_next_button->setVisible(true);
+        // The line has been read out in full.
+        stopVoice();
+        m_had_voice = true;
+        m_hold      = 0.0f;
+        if (!m_auto)
+        {
+            // Watched from the menu: the button that moves on.
+            if (m_next_button != NULL) m_next_button->setVisible(true);
+            return;
+        }
+    }
+
+    if (!m_auto) return;
+
+    // In the flow of the game nobody has to press anything: the next line comes
+    // when the voice is done, and the last one leads into the race. A line with no
+    // voice gets a longer pause so it can still be read.
+    m_hold += dt;
+    if (m_hold > (m_had_voice ? 0.8f : 2.5f))
+    {
+        m_hold = 0.0f;
+        nextLine();
+    }
 }   // onUpdate
 
 // ----------------------------------------------------------------------------

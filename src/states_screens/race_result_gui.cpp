@@ -20,6 +20,8 @@
 
 #include "states_screens/race_result_gui.hpp"
 
+#include "states_screens/story_screen.hpp"
+
 #include "audio/music_manager.hpp"
 #include "audio/sfx_manager.hpp"
 #include "audio/sfx_base.hpp"
@@ -602,7 +604,34 @@ void RaceResultGUI::eventCallback(GUIEngine::Widget* widget,
             {
                 cleanupGPProgress();
                 StateManager::get()->popMenu();
-                RaceManager::get()->next();
+
+                // The father speaks between the races and once more at the very
+                // end, inside the same flow: the cup carries on by itself when he
+                // is done, and so does the last race.
+                const std::string gp_id = RaceManager::get()->getGrandPrix().getId();
+                const int track_number  = RaceManager::get()->getTrackNumber();
+                const int track_count   =
+                    (int)RaceManager::get()->getGrandPrix().getTrackCount();
+                std::string scene;
+                if (gp_id.size() > 1 && gp_id[0] == '1' && track_number == 0)
+                    scene = "between_overworld_1";
+                else if (gp_id.size() > 1 && gp_id[0] == '3' &&
+                         track_number + 1 >= track_count)
+                    scene = "ending";
+
+                if (scene.empty())
+                {
+                    RaceManager::get()->next();
+                }
+                else
+                {
+                    std::vector<std::string> scenes(1, scene);
+                    StoryScreen::getInstance()->setScenes(scenes);
+                    StoryScreen::getInstance()->setAutoAdvance(true);
+                    StoryScreen::getInstance()->setAfterStory(
+                        StoryScreen::AFTER_NEXT_RACE);
+                    StoryScreen::getInstance()->push();
+                }
             }
             else if (action == "left")        // Abort
             {

@@ -258,6 +258,19 @@ void MainMenuScreen::init()
 
 void MainMenuScreen::onUpdate(float delta)
 {
+    // The game opens with the story: the intro line comes on by itself the first
+    // time the menu is reached, right after the studio's film, and the menu is
+    // waiting underneath when it is done.
+    static bool s_intro_shown = false;
+    if (!s_intro_shown)
+    {
+        s_intro_shown = true;
+        std::vector<std::string> intro(1, "intro");
+        StoryScreen::getInstance()->setScenes(intro);
+        StoryScreen::getInstance()->setAutoAdvance(true);
+        StoryScreen::getInstance()->push();
+    }
+
 #ifndef SERVER_ONLY
     NewsManager::get()->joinDownloadThreadIfExit();
 
@@ -595,8 +608,11 @@ void MainMenuScreen::eventCallback(Widget* widget, const std::string& name,
     }
     else if (selection == "qissa")
     {
-        // The story of Taha and his father, told in their own words.
+        // The story of Taha and his father, told in their own words. Watched from
+        // here it waits for the button on every line, because that is what the
+        // button is for; the scenes inside the game move on by themselves.
         StoryScreen::getInstance()->setScenes(StoryScreen::getStoryOrder());
+        StoryScreen::getInstance()->setAutoAdvance(false);
         StoryScreen::getInstance()->push();
         return;
     }
