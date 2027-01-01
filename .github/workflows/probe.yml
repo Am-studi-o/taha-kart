@@ -159,28 +159,20 @@ jobs:
           # Two questions come up over the menu on a first launch, one after the
           # other: the control choice, then the tutorial. The red cross at
           # (946, 716) answers the tutorial, and the control dialog goes with any
-          # tap outside its buttons, so both are cleared before every step.
+          # tap outside its buttons, so both are cleared first.
           for i in 1 2 3 4; do
             tap 946 716
             sleep 6
             shot "01c-clear-$i"
           done
-          # single player (third icon), the kart, a track, start
+          # Quick race, the first icon of the menu: it starts a race on a random
+          # track straight away, which is the shortest way to a running race.
           tap 946 716; sleep 3
-          tap 1023 400; sleep 10; shot 02-karts
-          tap 946 716; sleep 3
-          tap 2136 934; sleep 10; shot 03-tracks
-          tap 946 716; sleep 3
-          tap 1200 300; sleep 8;  shot 03b-track-picked
-          tap 946 716; sleep 3
-          tap 1936 949; sleep 8;  shot 04-setup
-          tap 946 716; sleep 3
-          tap 1936 949; sleep 12; shot 05-race-start
-          for i in 1 2 3 4 5 6 7 8; do
+          tap 356 400; sleep 20; shot 05-quick-1
+          for i in 1 2 3 4 5 6 7 8 9 10; do
             shot "06-race-$i"
-            sleep 3
+            sleep 4
           done
-          sleep 10; shot 06-race-later
           # pause, then give up the race: the cup carries on from the result screen
           timeout 30 adb shell input keyevent 4
           sleep 6;  shot 07-pause
