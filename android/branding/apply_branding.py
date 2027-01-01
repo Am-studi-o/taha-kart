@@ -47,6 +47,35 @@ for directory, texture_dir, name in KARTS:
     open(kart_xml, "w", encoding="utf-8").write(renamed)
     print("named:", directory, "->", name)
 
+# A card for every character in the field. The card is a picture of that character
+# drawn in the same frame as the boy's own, made from the game's own icon, and it
+# replaces the file kart.xml names as the race icon - so the kart picker and the
+# race list both show it. One file per character, named after its kart directory.
+# Nothing here is recoloured: a card is a picture, not a texture of the kart.
+cards_dir = os.path.join(here, "cards")
+if os.path.isdir(cards_dir):
+    for card_name in sorted(os.listdir(cards_dir)):
+        if not card_name.lower().endswith(".png"):
+            continue
+        directory = card_name[:-4]
+        kart_dir = os.path.join(assets, "data", "karts", directory)
+        if not os.path.isdir(kart_dir):
+            print("no kart directory for card, skipped:", directory)
+            continue
+        kart_xml = os.path.join(kart_dir, "kart.xml")
+        text = open(kart_xml, encoding="utf-8").read()
+        icon = (re.search(r'icon-file\s+value\s*=\s*"([^"]+)"', text) or
+                re.search(r'icon-file\s*=\s*"([^"]+)"', text))
+        if not icon:
+            print("no icon file named for", directory, "- card skipped")
+            continue
+        icon_path = os.path.join(kart_dir, icon.group(1))
+        if not os.path.exists(icon_path):
+            print("icon file missing for", directory, icon.group(1))
+            continue
+        shutil.copy2(os.path.join(cards_dir, card_name), icon_path)
+        print("card on the race icon:", directory, "->", icon.group(1))
+
 shutil.copy2(os.path.join(here, "am_logo.png"),
              os.path.join(assets, "data", "gui", "icons", "am_logo.png"))
 print("studio logo copied")
