@@ -193,6 +193,15 @@ if os.path.isdir(own_kart):
     entries.append("data/karts/driver_test/")
     for f in sorted(os.listdir(own_kart)):
         entries.append("data/karts/driver_test/" + f)
+    # the kart's body, wheels and exhaust are Tux's own meshes, so they name
+    # Tux's textures: bring them along instead of hoping the game finds them
+    tux_assets = os.path.join(assets, "data", "karts", "tux")
+    for f in ("engine.png", "tuxkart.png", "wheel.png"):
+        src_png = os.path.join(tux_assets, f)
+        if os.path.exists(src_png):
+            shutil.copy2(src_png, os.path.join(dest, f))
+            if "data/karts/driver_test/" + f not in entries:
+                entries.append("data/karts/driver_test/" + f)
     print("own kart added: driver_test")
 
 lines = open(files_txt, encoding="utf-8").read().splitlines()
