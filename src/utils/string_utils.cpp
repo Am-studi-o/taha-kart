@@ -686,6 +686,22 @@ namespace StringUtils
       * \param interval A float representing the time it takes to add a new dot
       * \param max_dots The number of dots used. Defaults to 3.
       */
+    // ------------------------------------------------------------------------
+    /** Arabic-Indic digits in place of the Latin ones, everything else untouched. */
+    irr::core::stringw toArabicDigits(const irr::core::stringw &s)
+    {
+        irr::core::stringw out;
+        for (unsigned int i = 0; i < s.size(); i++)
+        {
+            const wchar_t c = s[i];
+            if (c >= L'0' && c <= L'9')
+                out += (wchar_t)(0x0660 + (c - L'0'));
+            else
+                out += c;
+        }
+        return out;
+    }   // toArabicDigits
+
     irr::core::stringw loadingDots(float interval, int max_dots)
     {
         int nr_dots = int(floor(StkTime::getRealTime() / interval))

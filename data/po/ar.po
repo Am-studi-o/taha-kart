@@ -6863,12 +6863,12 @@ msgstr "إنّه تعادل"
 #: src/states_screens/race_result_gui.cpp:961
 #, c-format
 msgid "Eliminated after %s"
-msgstr "يتم الإقصاء بعد: %s"
+msgstr "انسحب بعد %s"
 
 #: src/states_screens/race_result_gui.cpp:966
 #: src/states_screens/race_result_gui.cpp:1419
 msgid "Eliminated"
-msgstr "استُبعد"
+msgstr "انسحب"
 
 #. I18N: indicates a player that scored in their own goal in result screen
 #: src/states_screens/race_result_gui.cpp:1698

@@ -2159,7 +2159,9 @@ int RaceResultGUI::displayLapDifficulty(int x, int y, bool increase_density)
     // display lap count
     if (RaceManager::get()->modeHasLaps())
     {
-        core::stringw laps = _("Laps: %i", RaceManager::get()->getNumLaps());
+        // The lap count in the same digits as the words around it.
+        core::stringw laps = StringUtils::toArabicDigits(
+            _("Laps: %i", RaceManager::get()->getNumLaps()));
         current_y += int(line_height * 1.6f);
         the_font->draw(laps,
             // 0.96 from stkgui

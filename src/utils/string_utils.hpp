@@ -50,6 +50,10 @@ namespace StringUtils
     std::string ticksTimeToString(int time);
     std::string timeToString(float time, unsigned int precision = 3,
                              bool display_minutes_if_zero = true, bool display_hours = false);
+    /** Arabic-Indic digits (٠١٢٣٤٥٦٧٨٩) in place of the Latin ones, so a number
+     *  inside an Arabic sentence reads as Arabic. Only the digits change. */
+    irr::core::stringw toArabicDigits(const irr::core::stringw &s);
+
     irr::core::stringw loadingDots(float interval = 0.5f, int max_dots = 3);
     irr::core::stringw loadingDots(const irr::core::stringw& s);
     std::string                     toUpperCase(const std::string&);
