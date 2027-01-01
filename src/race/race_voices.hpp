@@ -68,6 +68,9 @@ public:
 
     /** The words of the line being said, over the race. */
     void draw();
+
+    /** The dark panel the line is written on: call before the font batch. */
+    void drawPanel();
 };   // class RaceVoices
 
 #endif

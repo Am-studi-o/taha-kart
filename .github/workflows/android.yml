@@ -166,8 +166,10 @@ jobs:
           # Only the hub track and one kart: the full asset set spends fifteen minutes in
           # pngquant alone before the compiler starts, and a first working APK does not need
           # every track. Widen this once the build is green.
-          # The two racers that ship: طه and عبدالرحمن. No penguin.
-          export KARTS="tux"
+          # Taha's penguin and Malik's, and four of the game's own characters as the
+          # other racers: with only the two of them installed every rival in the race
+          # was another Malik.
+          export KARTS="tux gnu beastie wilber konqi"
           # Every track the three cups need, fifteen of them. The client does not care
           # about the download size; the fourth cup is not part of this game and its
           # definition is removed, so its tracks stay out.

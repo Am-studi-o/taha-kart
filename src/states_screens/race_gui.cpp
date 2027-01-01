@@ -279,9 +279,9 @@ void RaceGUI::renderGlobal(float dt)
 
     // The race talk moves on with the frame: RaceGUIBase::update is declared but
     // nothing calls it in this code base, so the work hangs off the drawing call
-    // that does run every frame. Then the line being said right now, over the race.
+    // that does run every frame. The line itself is drawn at the very end of this
+    // function, over everything else.
     updateRaceVoices(dt);
-    RaceVoices::get()->draw();
 
     // Special case : when 3 players play, use 4th window to display such
     // stuff (but we must clear it)
@@ -321,6 +321,10 @@ void RaceGUI::renderGlobal(float dt)
     if(!world->isRacePhase()) return;
 
     //drawGlobalTimer checks if it should display in the current phase/mode
+    // The panel the race talk is written on goes down before the font batch opens;
+    // the words themselves are drawn inside it, at the end.
+    RaceVoices::get()->drawPanel();
+
     FontDrawer::startBatching();
     drawGlobalTimer();
 
@@ -355,6 +359,9 @@ void RaceGUI::renderGlobal(float dt)
             drawGlobalPlayerIcons(0);
         }
     }
+    // The line being said right now, over everything the race has drawn.
+    RaceVoices::get()->draw();
+
     FontDrawer::endBatching();
 #endif
 }   // renderGlobal

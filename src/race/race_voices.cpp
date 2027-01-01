@@ -8,6 +8,7 @@
 #include "audio/sfx_base.hpp"
 #include "audio/sfx_buffer.hpp"
 #include "audio/sfx_manager.hpp"
+#include "graphics/2dutils.hpp"
 #include "graphics/irr_driver.hpp"
 #include "guiengine/engine.hpp"
 #include "guiengine/scalable_font.hpp"
@@ -25,7 +26,7 @@ namespace
     /** A line may not start closer than this to the one before it. */
     const float MIN_GAP = 4.0f;
     /** How long the words stay on the screen. */
-    const float TEXT_TIME = 4.5f;
+    const float TEXT_TIME = 6.0f;
 }
 
 // ----------------------------------------------------------------------------
@@ -201,9 +202,32 @@ void RaceVoices::update(float dt)
 }   // update
 
 // ----------------------------------------------------------------------------
+/** The dark panel the line is written on, drawn before the font batch: the words
+ *  have to read over a bright track, and this also shows that the drawing path
+ *  reaches the screen. */
+void RaceVoices::drawPanel()
+{
+    if (m_text_time <= 0.0f || m_text.empty()) return;
+
+    const core::dimension2d<u32> size = irr_driver->getActualScreenSize();
+    if (size.Width == 0 || size.Height == 0) return;
+
+    const int top    = (int)(size.Height * 0.13f);
+    const int height = (int)(size.Height * 0.05f);
+    const int left   = (int)(size.Width  * 0.10f);
+    const int width  = (int)(size.Width  * 0.80f);
+
+    GL32_draw2DRectangle(video::SColor(150, 0, 0, 0),
+                         core::rect<s32>(left - 12, top - 8,
+                                         left + width + 12, top + height * 3 + 8));
+}   // drawPanel
+
+// ----------------------------------------------------------------------------
 /** The line being said, small, over the top of the race: the speaker in the
  *  panel's own orange, the words in white, both with the dark edge the story uses
- *  so they read over a bright track. */
+ *  so they read over a bright track. This is called inside the font batch, the
+ *  same one the timer and the kart list are drawn in: text drawn outside it never
+ *  reached the screen. */
 void RaceVoices::draw()
 {
     if (m_text_time <= 0.0f || m_text.empty()) return;
@@ -233,6 +257,16 @@ void RaceVoices::draw()
     const int height  = (int)(size.Height * 0.05f);
     const int left    = (int)(size.Width  * 0.10f);
     const int width   = (int)(size.Width  * 0.80f);
+
+    static bool s_said_dim = false;
+    if (!s_said_dim)
+    {
+        s_said_dim = true;
+        const core::dimension2d<u32> dim = font->getDimension(text.c_str());
+        Log::info("TahaKart", "race talk: screen %dx%d, text %dx%d, at %d,%d",
+                  (int)size.Width, (int)size.Height,
+                  (int)dim.Width, (int)dim.Height, left, top);
+    }
 
     if (!speaker.empty())
     {
