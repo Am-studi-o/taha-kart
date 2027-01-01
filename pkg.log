@@ -1,0 +1,97 @@
+Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+Get:2 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+Hit:3 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:6 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main armhf Packages [1191 B]
+Get:8 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [257 kB]
+Get:9 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [239 kB]
+Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [1095 kB]
+Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [239 kB]
+Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [823 kB]
+Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [188 kB]
+Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [793 kB]
+Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [167 kB]
+Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [34.5 kB]
+Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [924 kB]
+Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [198 kB]
+Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [631 kB]
+Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [129 kB]
+Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [754 kB]
+Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [159 kB]
+Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [33.9 kB]
+Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [6368 B]
+Fetched 7086 kB in 1s (10.4 MB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+7zip is already the newest version (26.00+dfsg-1).
+Solving dependencies...
+0 upgraded, 0 newly installed, 0 to remove and 68 not upgraded.
+
+7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12
+ 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536, ASM
+gh version 2.108.0 (2026-12-16)
+https://github.com/cli/cli/releases/tag/v2.108.0
+You are not logged into any GitHub hosts. To log in, run: gh auth login
+c0b04a0eb1cd36b8916509083118a5fc379869c3
+2027-01-01 18:08:57 +0200
+the first line waits for the game data to finish unpacking, so it is not said under the progress bar
+109M	pack/taha-kart
+source files: 4373
+total 16
+-rw-r--r--  1 runner runner  168 Jan  1 17:00 git-commit.txt
+drwxr-xr-x 12 runner runner 4096 Jan  1 17:00 taha-kart
+-rw-r--r--  1 runner runner 7249 Jan  1 17:00 اقرأني - إزاي تبني اللعبة.txt
+سباق طاطا — حزمة السورس لإعادة البناء
+=====================================
+
+الحزمة دي فيها السورس كامل + كل اللي إحنا ضفناه. مافيهاش أصول SuperTuxKart الأصلية
+(المسارات والكارتات والتكستشرات، حوالي 1.3 جيجا) لأنها بتتنزّل وقت البناء.
+الكوميت اللي الحزمة مأخوذة منه مكتوب في وصف الـRelease وفي ملف git-commit.txt جوه.
+total 32456
+-rw-r--r-- 1 runner runner 23068672 Jan  1 17:01 taha-kart-source.7z.001
+-rw-r--r-- 1 runner runner 10165387 Jan  1 17:01 taha-kart-source.7z.002
+parts/taha-kart-source.7z.001 23068672
+parts/taha-kart-source.7z.002 10165387
+
+7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12
+ 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536, ASM
+
+Scanning the drive for archives:
+1 file, 23068672 bytes (22 MiB)
+
+Extracting archive: parts/taha-kart-source.7z.001
+--
+Path = parts/taha-kart-source.7z.001
+Type = Split
+Physical Size = 23068672
+Volumes = 2
+Total Physical Size = 33234059
+----
+Path = taha-kart-source.7z
+Size = 33234059
+--
+Path = taha-kart-source.7z
+Type = 7z
+Physical Size = 33234059
+Headers Size = 51283
+Method = LZMA2:27
+Solid = +
+Blocks = 1
+
+Everything is Ok
+
+Folders: 213
+Files: 4375
+Size:       103107799
+Compressed: 33234059
+extracted files: 4373
+source files:    4373
+the parts extract to the same tree
+https://github.com/Am-studi-o/taha-kart/releases/tag/source-20270101-1701
+parts-list.txt 158
+taha-kart-source.7z.001 23068672
+taha-kart-source.7z.002 10165387
