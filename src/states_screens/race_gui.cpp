@@ -277,7 +277,10 @@ void RaceGUI::renderGlobal(float dt)
     RaceGUIBase::renderGlobal(dt);
     cleanupMessages(dt);
 
-    // The line the friend or the father is saying right now, over the race.
+    // The race talk moves on with the frame: RaceGUIBase::update is declared but
+    // nothing calls it in this code base, so the work hangs off the drawing call
+    // that does run every frame. Then the line being said right now, over the race.
+    updateRaceVoices(dt);
     RaceVoices::get()->draw();
 
     // Special case : when 3 players play, use 4th window to display such
