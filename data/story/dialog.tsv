@@ -6,14 +6,22 @@ advice_cup1	طه	advice_cup1_2.ogg	وانت هتكون فين يابابا؟
 advice_cup1	عبدالرحمن	advice_cup1_3.ogg	هقعد هنا وأشجع فيك.
 advice_cup1	طه	advice_cup1_4.ogg	أنا هكسب عشانك يابابا.
 advice_cup1	عبدالرحمن	advice_cup1_5.ogg	اكسب عشان انت، وأنا مبسوط في الحالتين.
+advice_cup1	مالك	malek_cup1_1.ogg	أنا مالك، صاحب طه! أنا كمان بسابق معاك النهاردة.
+advice_cup1	مالك	malek_cup1_2.ogg	هتسبقني؟ ما تيجي نشوف... بس متزعلش لو أنا كسبت.
 advice_cup2	عبدالرحمن	advice_cup2_1.ogg	لو تعبت، بصلي وأنا هجري وراك.
 advice_cup2	طه	advice_cup2_2.ogg	مش هخيب ظنك يابابا.
 advice_cup2	عبدالرحمن	advice_cup2_3.ogg	انت عمرك ما خيبت ظني. وأنا مبسوط بيك دلوقتي، مش لما تكسب.
+advice_cup2	مالك	malek_cup2_1.ogg	الكأس ده صعب، وأنا خايف شوية... بس مش هسيبك تسبقني.
 advice_cup3	عبدالرحمن	advice_cup3_1.ogg	أنا مش عايزك تكسب عشاني.
 advice_cup3	طه	advice_cup3_2.ogg	ليه يابابا؟
 advice_cup3	عبدالرحمن	advice_cup3_3.ogg	عشان انت تستاهل. وأنا فخور بيك.
+advice_cup3	مالك	malek_cup3_1.ogg	آخر كأس. أنا هديك كل اللي عندي... وانت هات كل اللي عندك.
 between_overworld_1	طه	between_overworld_1_1.ogg	شفتك النهاردة يابابا؟
 between_overworld_1	عبدالرحمن	between_overworld_1_2.ogg	شفتك. كنت بطيء في اللفة التانية، بس آخر لفة كانت أحلى لفة شفتها في حياتي.
+between_overworld_1	مالك	malek_between1_1.ogg	شفتك في اللفة الأخيرة، كنت طاير! أنا هجري وراك على طول.
 ending	طه	ending_1.ogg	كسبت! وطلعت بابا معايا على المنصة، وحطيت الكأس في إيده هو الأول.
 ending	عبدالرحمن	ending_2.ogg	أنا فخور بيك يا طه.
 ending	طه	ending_3.ogg	بابا بيحبني أكتر من أي حاجة. وأنا كمان بحبه أكتر من أي حاجة.
+malek_between_cup2	مالك	malek_between2_1.ogg	انت تعبان؟ أنا كمان. بس مش هسيبك تكمل لوحدك، يلا بينا.
+malek_after_final	مالك	malek_end_1.ogg	كنت أحسن مني النهاردة يا طه. وأنا مبسوط إنك صاحبي.
+malek_after_final	مالك	malek_end_2.ogg	يلا نروح نشوف بابا والكأس، أنا عايز أشوفه فرحان!

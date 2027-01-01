@@ -611,20 +611,26 @@ void RaceResultGUI::eventCallback(GUIEngine::Widget* widget,
                 const std::string gp_id = RaceManager::get()->getGrandPrix().getId();
                 const int track_number  = RaceManager::get()->getTrackNumber();
                 const int track_count   = RaceManager::get()->getNumOfTracks();
-                std::string scene;
+                std::vector<std::string> scenes;
                 if (gp_id.size() > 1 && gp_id[0] == '1' && track_number == 0)
-                    scene = "between_overworld_1";
+                    scenes.push_back("between_overworld_1");
+                else if (gp_id.size() > 1 && gp_id[0] == '2' && track_number == 0)
+                    scenes.push_back("malek_between_cup2");
                 else if (gp_id.size() > 1 && gp_id[0] == '3' &&
                          track_number + 1 >= track_count)
-                    scene = "ending";
+                {
+                    // The friend speaks first at the end of the last cup, then the
+                    // father's ending closes the story.
+                    scenes.push_back("malek_after_final");
+                    scenes.push_back("ending");
+                }
 
-                if (scene.empty())
+                if (scenes.empty())
                 {
                     RaceManager::get()->next();
                 }
                 else
                 {
-                    std::vector<std::string> scenes(1, scene);
                     StoryScreen::getInstance()->setScenes(scenes);
                     StoryScreen::getInstance()->setAutoAdvance(true);
                     StoryScreen::getInstance()->setAfterStory(

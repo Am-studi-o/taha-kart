@@ -370,6 +370,15 @@ void RaceManager::computeRandomKartList()
         }
     }
 
+    // Taha's friend Malik races beside him in every race, so the two of them can
+    // pass each other and talk about it. He takes the first computer place and
+    // the rest of the field is as random as it was.
+    if (!m_ai_kart_list.empty() &&
+        kart_properties_manager->getKart("malek") != NULL)
+    {
+        m_ai_kart_list[0] = "malek";
+    }
+
 }   // computeRandomKartList
 
 //---------------------------------------------------------------------------------------------

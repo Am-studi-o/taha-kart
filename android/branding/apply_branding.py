@@ -70,6 +70,38 @@ if os.path.exists(taha):
     entries.append("data/gui/icons/taha.png")
     print("boy's portrait copied")
 
+# Malik, Taha's friend, speaks in the story as well: same treatment, his own face.
+malek = os.path.join(here, "malek.png")
+if os.path.exists(malek):
+    shutil.copy2(malek, os.path.join(assets, "data", "gui", "icons", "malek.png"))
+    entries.append("data/gui/icons/malek.png")
+    print("friend's portrait copied")
+
+# Malik, Taha's friend, races in every cup beside him: a kart of his own, built
+# from the same model, with his own name and (once his picture arrives) his own
+# face on the icon. The directory name is his identity in the race, so the code
+# can find him by it.
+tux_dir = os.path.join(assets, "data", "karts", "tux")
+malek_dir = os.path.join(assets, "data", "karts", "malek")
+if os.path.isdir(tux_dir):
+    if os.path.isdir(malek_dir):
+        shutil.rmtree(malek_dir)
+    shutil.copytree(tux_dir, malek_dir)
+    malek_xml = os.path.join(malek_dir, "kart.xml")
+    text = open(malek_xml, encoding="utf-8").read()
+    renamed = re.sub(r'(<kart\s+name\s*=\s*")[^"]*(")',
+                     lambda m: m.group(1) + "مالك" + m.group(2), text, count=1)
+    if renamed == text:
+        raise SystemExit("could not rename the friend's kart in " + malek_xml)
+    open(malek_xml, "w", encoding="utf-8").write(renamed)
+    print("friend's kart added: malek")
+    for root, _dirs, names in os.walk(malek_dir):
+        for f in sorted(names):
+            path = os.path.join(root, f)
+            entries.append(os.path.relpath(path, assets))
+else:
+    print("no tux kart to build the friend's kart from")
+
 lines = open(files_txt, encoding="utf-8").read().splitlines()
 added = False
 for entry in entries:

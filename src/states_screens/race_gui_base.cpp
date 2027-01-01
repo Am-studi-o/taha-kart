@@ -44,6 +44,8 @@
 #include "modes/capture_the_flag.hpp"
 #include "modes/linear_world.hpp"
 #include "modes/world.hpp"
+#include "race/race_manager.hpp"
+#include "race/race_voices.hpp"
 #include "network/protocols/client_lobby.hpp"
 #include "network/network_config.hpp"
 #include "states_screens/race_gui_multitouch.hpp"
@@ -66,6 +68,13 @@ namespace irr
 
 RaceGUIBase::RaceGUIBase()
 {
+    m_race_voices_started      = false;
+    m_race_voices_taha_passed  = false;
+    m_race_voices_malek_passed = false;
+    m_race_voices_last_lap     = false;
+    m_race_voices_crash        = false;
+    m_race_voices_finished     = false;
+
     m_enabled_network_spectator = false;
     initSize();
     m_ignore_unimportant_messages = false;
@@ -188,6 +197,15 @@ void RaceGUIBase::reset()
     m_plunger_offset    = core::vector2di(0,0);
     m_plunger_speed     = core::vector2df(0,0);
     m_plunger_state     = PLUNGER_STATE_INIT;
+
+    // A new race: the friend and the father have not said anything yet.
+    m_race_voices_started      = false;
+    m_race_voices_taha_passed  = false;
+    m_race_voices_malek_passed = false;
+    m_race_voices_last_lap     = false;
+    m_race_voices_crash        = false;
+    m_race_voices_finished     = false;
+    RaceVoices::get()->reset();
     m_showing_kart_colors = false;
     m_enabled_network_spectator = false;
     clearAllMessages();
@@ -456,6 +474,93 @@ void RaceGUIBase::drawPowerupIcons(const AbstractKart* kart,
 }   // drawPowerupIcons
 
 // ----------------------------------------------------------------------------
+/** The lines said while racing belong to the moment they happen in, not to the
+ *  story, so they are chosen here where the race itself is known: the start, the
+ *  friend ahead or behind, the last lap, a crash and the end. */
+void RaceGUIBase::updateRaceVoices(float dt)
+{
+    RaceVoices *voices = RaceVoices::get();
+    voices->update(dt);
+
+    World *world = World::getWorld();
+    if (world == NULL || world->isGamePaused()) return;
+    if (world->getPhase() != World::RACE_PHASE) return;
+
+    AbstractKart *player = world->getLocalPlayerKart(0);
+    if (player == NULL) return;
+
+    // The start, once the lights have gone out.
+    if (!m_race_voices_started)
+    {
+        m_race_voices_started = true;
+        voices->say("race_start");
+    }
+
+    // Malik, Taha's friend, races in the same race. Who is ahead of whom is read
+    // from the positions the race itself keeps, once each way.
+    AbstractKart *malek = NULL;
+    for (unsigned int i = 0; i < world->getNumKarts(); i++)
+    {
+        AbstractKart *kart = world->getKart(i);
+        if (kart != player && kart->getIdent() == "malek")
+        {
+            malek = kart;
+            break;
+        }
+    }
+    if (malek != NULL && !player->hasFinishedRace())
+    {
+        const int player_pos = player->getPosition();
+        const int malek_pos  = malek->getPosition();
+        if (!m_race_voices_taha_passed && player_pos < malek_pos)
+        {
+            m_race_voices_taha_passed = true;
+            voices->say("taha_passes_malek");
+            voices->say("malek_is_passed");
+        }
+        if (!m_race_voices_malek_passed && malek_pos < player_pos)
+        {
+            m_race_voices_malek_passed = true;
+            voices->say("malek_passes_taha");
+        }
+    }
+
+    // The last lap: the lap the race counts is the one being driven, from zero.
+    LinearWorld *linear_world = dynamic_cast<LinearWorld*>(world);
+    if (linear_world != NULL && !m_race_voices_last_lap)
+    {
+        const int lap  = linear_world->getLapForKart(player->getWorldKartId());
+        const int laps = RaceManager::get()->getNumLaps();
+        if (laps > 0 && lap >= laps - 1)
+        {
+            m_race_voices_last_lap = true;
+            voices->say("last_lap");
+        }
+    }
+
+    // A crash, or being put back on the track. If the friend is right there, the
+    // two of them have something to say about it.
+    if (!m_race_voices_crash && player->getKartAnimation() != NULL)
+    {
+        m_race_voices_crash = true;
+        voices->say("taha_crashes");
+        if (malek != NULL &&
+            (player->getXYZ() - malek->getXYZ()).length2() < 12.0f * 12.0f)
+        {
+            voices->say("after_contact");
+            voices->say("malek_nearly_hit");
+        }
+    }
+
+    // The end of the race, from the player's own result.
+    if (!m_race_voices_finished && player->hasFinishedRace())
+    {
+        m_race_voices_finished = true;
+        if (player->getPosition() == 1) voices->say("taha_wins");
+    }
+}   // updateRaceVoices
+
+// ----------------------------------------------------------------------------
 /** Updates lightning related information.
  */
 void RaceGUIBase::renderGlobal(float dt)
@@ -470,6 +575,8 @@ void RaceGUIBase::renderGlobal(float dt)
  */
 void RaceGUIBase::update(float dt)
 {
+    updateRaceVoices(dt);
+
     // E.g. a race result gui does not have a referee
     if(m_referee)
     {

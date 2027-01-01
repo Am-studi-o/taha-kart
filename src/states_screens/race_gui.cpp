@@ -55,6 +55,7 @@ using namespace irr;
 #include "modes/soccer_world.hpp"
 #include "network/protocols/client_lobby.hpp"
 #include "race/race_manager.hpp"
+#include "race/race_voices.hpp"
 #include "states_screens/race_gui_multitouch.hpp"
 #include "tracks/track.hpp"
 #include "tracks/track_object_manager.hpp"
@@ -275,6 +276,9 @@ void RaceGUI::renderGlobal(float dt)
 #ifndef SERVER_ONLY
     RaceGUIBase::renderGlobal(dt);
     cleanupMessages(dt);
+
+    // The line the friend or the father is saying right now, over the race.
+    RaceVoices::get()->draw();
 
     // Special case : when 3 players play, use 4th window to display such
     // stuff (but we must clear it)

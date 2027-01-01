@@ -233,6 +233,18 @@ protected:
      *  race data information. */
     std::vector<KartIconDisplayInfo> m_kart_display_infos;
 
+    /** What has already been said in this race: the start, the friend ahead or
+     *  behind, the last lap, a crash and the end are each used once. */
+    bool m_race_voices_started;
+    bool m_race_voices_taha_passed;
+    bool m_race_voices_malek_passed;
+    bool m_race_voices_last_lap;
+    bool m_race_voices_crash;
+    bool m_race_voices_finished;
+
+    /** Watches the race and says the line that belongs to the moment. */
+    void updateRaceVoices(float dt);
+
 public:
 
     bool m_enabled;
