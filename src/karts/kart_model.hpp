@@ -25,6 +25,8 @@
 #include <vector>
 
 #include <IAnimatedMeshSceneNode.h>
+#include <IBillboardSceneNode.h>
+#include <ITexture.h>
 namespace irr
 {
     namespace scene { class IAnimatedMesh; class IMesh;
