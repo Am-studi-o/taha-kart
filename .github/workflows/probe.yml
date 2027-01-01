@@ -180,7 +180,9 @@ jobs:
           # pause, then give up the race: the cup carries on from the result screen
           timeout 30 adb shell input keyevent 4
           sleep 6;  shot 07-pause
-          tap 1157 786; sleep 10; shot 08-after-giveup
+          # the give-up icon itself, not the label under it: the icon centre is
+          # (1157, 675) on a 2340x1080 screen
+          tap 1157 675; sleep 10; shot 08-after-giveup
           for i in 1 2 3 4 5 6; do
             shot "08-result-$i"
             sleep 3
