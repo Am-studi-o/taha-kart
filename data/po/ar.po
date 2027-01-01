@@ -5904,7 +5904,7 @@ msgstr "فضلًا انتظر بينما تُحمّل الإضافات"
 
 #: src/states_screens/main_menu_screen.cpp:718
 msgid "Are you sure you want to quit STK?"
-msgstr "أمتأكد أنك تريد الخروج من سوبرتكس‌كارت؟"
+msgstr "أمتأكد أنك تريد الخروج من سباق طاطا؟"
 
 #: src/states_screens/online/create_server_screen.cpp:107
 msgid "Create LAN Server"

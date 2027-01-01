@@ -24,8 +24,6 @@
 
             <spacer proportion="5" />
 
-            <button proportion="2" id="donate" width="fit" align="center" text="Donate"/>
-
         </div>
 
         <box id="animated_area" width="100%" proportion="10" padding="0">
