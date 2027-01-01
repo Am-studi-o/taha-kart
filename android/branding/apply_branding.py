@@ -63,6 +63,13 @@ if os.path.exists(baba):
     entries.append("data/gui/icons/baba.png")
     print("father's portrait copied")
 
+# The boy's face in the story, in the same style as his father's.
+taha = os.path.join(here, "taha.png")
+if os.path.exists(taha):
+    shutil.copy2(taha, os.path.join(assets, "data", "gui", "icons", "taha.png"))
+    entries.append("data/gui/icons/taha.png")
+    print("boy's portrait copied")
+
 lines = open(files_txt, encoding="utf-8").read().splitlines()
 added = False
 for entry in entries:

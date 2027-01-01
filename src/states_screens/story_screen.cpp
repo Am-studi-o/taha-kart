@@ -233,11 +233,11 @@ void StoryScreen::setPortrait(const std::string &speaker)
 
     if (speaker == "\xd8\xb7\xd9\x87")                 // طه
     {
-        const KartProperties *kp = kart_properties_manager->getKart("tux");
-        if (kp == NULL) return;
-        const std::string icon = kp->getAbsoluteIconFile();
-        if (icon.empty()) return;
-        m_portrait = irr_driver->getTexture(icon);
+        // The boy's own face, drawn in the same style as his father's: the penguin's
+        // kart icon is what he drives, not who is speaking.
+        const std::string file = file_manager->getAsset("gui/icons/taha.png");
+        if (file.empty() || !file_manager->fileExists(file)) return;
+        m_portrait = irr_driver->getTexture(file);
         return;
     }
 
