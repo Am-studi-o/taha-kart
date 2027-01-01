@@ -221,7 +221,7 @@ void StoryScreen::setPortrait(const std::string &speaker)
 {
     m_portrait = NULL;
     const char *ident = NULL;
-    if (speaker == "\xd8\xb7\xd9\x87")                 ident = "sara_the_racer";   // طه
+    if (speaker == "\xd8\xb7\xd9\x87")                 ident = "tux";             // طه
     else if (speaker == "\xd8\xb9\xd8\xa8\xd8\xaf\xd8\xa7\xd9\x84\xd8\xb1\xd8\xad\xd9\x85\xd9\x86")
                                                           ident = "sara_the_wizard";  // عبدالرحمن
     if (ident == NULL) return;
