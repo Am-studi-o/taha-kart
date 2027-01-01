@@ -139,14 +139,23 @@ void IntroScreen::onDraw(float dt)
         alpha = 1.0f - std::min(1.0f, std::max(0.0f, t));
     }
 
-    const s32 target = (s32)(std::min(w, h) * 0.55f * scale);
-    const s32 x = (w - target) / 2;
-    const s32 y = (h - target) / 2;
+    // The size the texture really has in memory, not the size of the file it was
+    // loaded from: a gui icon is loaded scaled down, and asking for the original
+    // size made the drawing sample past the edge and tile the mark five times
+    // across the screen.
+    const core::dimension2d<u32> tex = m_logo->getSize();
+    const s32 target_h = (s32)(std::min(w, h) * 0.55f * scale);
+    const s32 target_w = tex.Height > 0
+                       ? (s32)(target_h * (float)tex.Width / (float)tex.Height)
+                       : target_h;
+    const s32 x = (w - target_w) / 2;
+    const s32 y = (h - target_h) / 2;
 
     draw2DImage(m_logo,
-                core::rect<s32>(x, y, x + target, y + target),
+                core::rect<s32>(x, y, x + target_w, y + target_h),
                 core::rect<s32>(core::position2d<s32>(0, 0),
-                                m_logo->getOriginalSize()),
+                                core::dimension2d<s32>((s32)tex.Width,
+                                                       (s32)tex.Height)),
                 NULL,
                 video::SColor((u32)(alpha * 255.0f), 255, 255, 255),
                 true);
