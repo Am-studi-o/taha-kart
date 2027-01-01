@@ -549,6 +549,7 @@ void RaceGUIBase::updateRaceVoices(float dt)
         {
             voices->say("after_contact");
             voices->say("malek_nearly_hit");
+            voices->say("taha_nearly_hit");
         }
     }
 

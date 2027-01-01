@@ -94,6 +94,19 @@ if os.path.isdir(tux_dir):
     if renamed == text:
         raise SystemExit("could not rename the friend's kart in " + malek_xml)
     open(malek_xml, "w", encoding="utf-8").write(renamed)
+    # His own face on the icon the race list shows, once the picture is here: the
+    # kart keeps the model it was built from, the icon file it names is replaced.
+    if os.path.exists(malek):
+        icon = re.search(r'icon-file\s*=\s*"([^"]+)"', renamed)
+        if icon:
+            icon_path = os.path.join(malek_dir, icon.group(1))
+            if os.path.exists(icon_path):
+                shutil.copy2(malek, icon_path)
+                print("friend's face on his race icon:", icon.group(1))
+            else:
+                print("no icon file named in the kart:", icon.group(1))
+        else:
+            print("the kart names no icon file")
     print("friend's kart added: malek")
     for root, _dirs, names in os.walk(malek_dir):
         for f in sorted(names):
