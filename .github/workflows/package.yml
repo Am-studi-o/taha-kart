@@ -1,7 +1,7 @@
 name: package
 
 # The delivery package: the source at the newest commit plus everything of ours,
-# in two 7z parts under 25 MB, with the Arabic build instructions at the archive
+# in two 7z parts of 22 MB, under any reading of 25 MB, with the Arabic build instructions at the archive
 # root. The original SuperTuxKart assets (~1.3 GB) stay out: the build downloads
 # them, and the instructions say exactly how.
 on:
@@ -68,13 +68,13 @@ jobs:
           {
             mkdir -p parts
             cd pack
-            7z a -mx=7 -v24m -bso0 -bsp0 ../parts/taha-kart-source.7z .
+            7z a -mx=7 -v22m -bso0 -bsp0 ../parts/taha-kart-source.7z .
             cd ..
             ls -l parts | tee parts-list.txt
             for f in parts/*; do
               size=$(stat -c %s "$f")
               echo "$f $size"
-              [ "$size" -lt 26214400 ] || { echo "TOO BIG: $f $size"; exit 1; }
+              [ "$size" -lt 24000000 ] || { echo "TOO BIG: $f $size"; exit 1; }
             done
             # They have to come back out whole: extract the parts and compare the tree.
             7z x -y -o/tmp/check parts/taha-kart-source.7z.001
