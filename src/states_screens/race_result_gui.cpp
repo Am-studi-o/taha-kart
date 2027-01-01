@@ -1546,6 +1546,26 @@ void RaceResultGUI::displayOneEntry(unsigned int x, unsigned int y,
         draw2DImage(ri->m_kart_icon, dest_rect,
             source_rect, NULL, NULL,
             true);
+
+        // First row is the winner: his card carries the crown the race list gave
+        // him, so the results page says the same thing the race did.
+        if (n == 0)
+        {
+            video::ITexture *crown = irr_driver->getTexture(FileManager::GUI_ICON,
+                                                            "crown.png");
+            if (crown != NULL)
+            {
+                const int cw = (int)(m_width_icon * 0.62f);
+                const core::dimension2du cs = crown->getSize();
+                const int ch = (int)(cs.Height
+                                     ? cw * (float)cs.Height / (float)cs.Width : cw);
+                const int cx = current_x + (m_width_icon - cw) / 2;
+                const int cy = y - (int)(ch * 0.45f);
+                const core::recti crown_src(core::vector2di(0, 0), cs);
+                draw2DImage(crown, core::recti(cx, cy, cx + cw, cy + ch),
+                            crown_src, NULL, NULL, true);
+            }
+        }
     }
 
     current_x += m_width_icon + m_width_column_space;

@@ -84,7 +84,7 @@ print("studio logo copied")
 # what assets/files.txt lists, and generate_assets.sh wrote that list before they
 # existed. Without the entry the device never gets the file.
 files_txt = os.path.join(assets, "files.txt")
-entries = ["data/gui/icons/am_logo.png"]
+entries = ["data/gui/icons/am_logo.png", "data/gui/icons/crown.png"]
 
 # The father's face in the story. He is not a kart, so nothing else brings it in.
 baba = os.path.join(here, "baba_card.png")

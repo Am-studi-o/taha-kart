@@ -1217,6 +1217,28 @@ void RaceGUIBase::drawPlayerIcon(AbstractKart *kart, int x, int y, int w,
         m_showing_kart_colors = true;
     }
 
+    // The leader wears the crown, on the card itself: who is first reads at a
+    // glance, without counting rows. It sits over the top edge of the frame, so
+    // the picture underneath stays whole.
+    if (kart->getPosition() == 1 && !kart->isEliminated() &&
+        !kart->isSquashed() && !kart->getKartAnimation())
+    {
+        video::ITexture *crown = irr_driver->getTexture(FileManager::GUI_ICON,
+                                                        "crown.png");
+        if (crown != NULL)
+        {
+            const int cw = (int)(w * 0.62f);
+            const core::dimension2du cs = crown->getSize();
+            const int ch = (int)(cs.Height ? cw * (float)cs.Height / (float)cs.Width
+                                           : cw);
+            const int cx = x + (w - cw) / 2;
+            const int cy = y - (int)(ch * 0.45f);
+            const core::rect<s32> crect(core::position2d<s32>(0, 0), cs);
+            draw2DImage(crown, core::rect<s32>(cx, cy, cx + cw, cy + ch),
+                        crect, NULL, NULL, true);
+        }
+    }
+
     // Fixes crash bug, why are certain icons not showing up?
     if (icon  && !kart->getKartAnimation() && !kart->isSquashed())
     {
