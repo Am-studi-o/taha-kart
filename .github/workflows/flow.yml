@@ -1,0 +1,205 @@
+name: flow-check
+
+# Separate from the build on purpose: this takes a published apk and only tries to
+# install and start it, so an attempt costs minutes instead of an hour. Every adb call
+# is wrapped in a timeout: without one, a device that never appears blocks the job.
+on:
+  push:
+    branches: [ flow ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  # The apk comes straight from the build run's artifact: a run whose release upload
+  # failed still has a good apk there, and waiting for the release just to look at the
+  # game costs an hour. The release url stays as the fallback.
+  BUILD_RUN_ID: 53125828174
+  APK_URL: https://github.com/Am-studi-o/taha-kart/releases/download/build-25/android-release.apk
+  PACKAGE: studio.am.tahakart
+
+jobs:
+  emu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm || echo "no /dev/kvm"
+
+      - name: Fetch the apk from the build run
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: apk
+          path: /tmp/art
+          run-id: ${{ env.BUILD_RUN_ID }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Fetch the apk
+        run: |
+          set -uo pipefail
+          mkdir -p /tmp/out /tmp/shots
+          APK=$(find /tmp/art -name "*.apk" 2>/dev/null | head -1)
+          if [ -n "$APK" ]; then
+            cp "$APK" /tmp/out/taha.apk
+            echo "from the build artifact: $APK"
+          else
+            echo "no artifact, falling back to the release url"
+            curl -sSL -o /tmp/out/taha.apk "$APK_URL"
+          fi
+          ls -l /tmp/out
+          unzip -l /tmp/out/taha.apk | grep -E "lib/.*libmain.so" || true
+          # The launcher label and the package, read off the apk rather than the code.
+          AAPT=$(ls ${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools/*/aapt2 2>/dev/null | head -1)
+          if [ -n "$AAPT" ]; then "$AAPT" dump badging /tmp/out/taha.apk > /tmp/shots/badging.txt 2>&1 || true;
+          else aapt dump badging /tmp/out/taha.apk > /tmp/shots/badging.txt 2>&1 || true; fi
+          grep -E "package:|application-label|launchable-activity" /tmp/shots/badging.txt || true
+
+      - name: Emulator and system image
+        run: |
+          set -euo pipefail
+          # qemu-system-x86_64 refused to start: "libpulse.so.0: cannot open shared
+          # object file". The emulator package does not pull its runtime libraries in.
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libpulse0 libgl1 libx11-6 libxcb1 libnss3 libxcomposite1 libxcursor1 \
+            libxi6 libxtst6 libasound2-t64 2>/dev/null || \
+          sudo apt-get install -y --no-install-recommends \
+            libpulse0 libgl1 libx11-6 libxcb1 libnss3 libxcomposite1 libxcursor1 \
+            libxi6 libxtst6 libasound2 || true
+          # avdmanager and the emulator have to agree on where the avd lives, or the
+          # emulator answers "Unknown AVD name [taha]".
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKM" ]; then SDKM=$(find "$SDK" -name sdkmanager -type f | head -1); fi
+          yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+          "$SDKM" "emulator" "platform-tools" "system-images;android-33;google_apis;x86_64"
+          echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd -n taha \
+            -k "system-images;android-33;google_apis;x86_64" -d pixel_5 --force
+          "$SDK/emulator/emulator" -version > /tmp/shots/emulator-version.txt 2>&1 || true
+          cat /tmp/shots/emulator-version.txt
+          ffmpeg -version | head -1 > /tmp/shots/ffmpeg-version.txt 2>&1 || true
+          cat /tmp/shots/ffmpeg-version.txt
+
+      - name: Boot, install, walk the story inside the game
+        run: |
+          set +e
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          export PATH="$SDK/emulator:$SDK/platform-tools:$PATH"
+          emulator -avd taha -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim \
+            -no-snapshot -memory 3072 -partition-size 6144 > /tmp/shots/emu.log 2>&1 &
+          EMU_PID=$!
+          timeout 30 adb start-server
+          DEVICE=""
+          for i in $(seq 1 30); do
+            if ! kill -0 $EMU_PID 2>/dev/null; then echo "emulator died"; break; fi
+            DEVICE=$(timeout 15 adb devices | tr -d '\r' | awk 'NR>1 && $2=="device" {print $1}' | head -1)
+            if [ -n "$DEVICE" ]; then echo "device $DEVICE after ~$((i*5))s"; break; fi
+            sleep 5
+          done
+          BOOTED=0
+          if [ -n "$DEVICE" ]; then
+            for i in $(seq 1 60); do
+              B=$(timeout 15 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+              if [ "$B" = "1" ]; then BOOTED=1; break; fi
+              sleep 5
+            done
+          fi
+          echo "boot_completed=$BOOTED"
+          timeout 600 adb install -r /tmp/out/taha.apk > /tmp/shots/install.txt 2>&1
+          cat /tmp/shots/install.txt
+          timeout 30 adb shell settings put secure immersive_mode_confirmations confirmed
+          timeout 30 adb shell settings put system accelerometer_rotation 0
+          timeout 30 adb shell settings put system user_rotation 1
+          timeout 30 adb shell settings put global window_animation_scale 0
+          timeout 30 adb shell settings put global transition_animation_scale 0
+          timeout 30 adb shell settings put global animator_duration_scale 0
+          timeout 30 adb logcat -c 2>/dev/null
+          shot() { timeout 60 adb exec-out screencap -p > "/tmp/shots/$1.png" 2>/dev/null; \
+                   echo "$1: $(stat -c %s "/tmp/shots/$1.png" 2>/dev/null) bytes"; }
+          tap() { echo "tap $1 $2"; timeout 30 adb shell input tap $1 $2; }
+
+          timeout 60 adb shell am start -W -n "$PACKAGE/.IntroVideoActivity" \
+            > /tmp/shots/launch.txt 2>&1
+          cat /tmp/shots/launch.txt
+
+          # the film, then the game: the intro line has to come up on its own
+          sleep 50
+          shot 20-intro
+          sleep 15
+          shot 21-after-intro
+          sleep 5
+          shot 21b-menu
+
+          # single player, the first cup, start: the father speaks by himself
+          tap 1046 430; sleep 9; shot 22-singleplayer
+          tap 2113 912; sleep 9; shot 23-second
+          tap 300 792;  sleep 9; shot 24-third
+          tap 452 190;  sleep 9; shot 25-fourth
+          tap 1234 943; sleep 6; shot 26-advice-first
+          sleep 10; shot 26b-advice-mid
+          sleep 20; shot 27-race-started
+
+          # let the race run for a while, then give up the race through the pause
+          # dialog, which is how a whole cup can be walked on an emulator this slow
+          sleep 30; shot 27b-race-running
+          timeout 30 adb shell input keyevent 4
+          sleep 5; shot 28-pause
+          tap 2046 820; sleep 6; shot 29-after-giveup
+          tap 2113 912; sleep 8; shot 30-after-continue
+          sleep 15; shot 31-between
+          sleep 12; shot 31b-between-mid
+          sleep 12; shot 32-race2
+
+          timeout 90 adb logcat -d 2>/dev/null > /tmp/shots/logcat.txt
+          grep -E "FATAL|SIGSEGV|ANR" /tmp/shots/logcat.txt | head -20 > /tmp/shots/crashes.txt
+          cat /tmp/shots/crashes.txt
+          ls -l /tmp/shots
+
+
+      - name: Publish the recordings to the ci-video branch
+        if: false
+        run: |
+          set +e
+          git config user.email "ci@taha-kart.local"
+          git config user.name "taha-kart ci"
+          git checkout --orphan ci-flow 2>/dev/null || git checkout ci-flow
+          git rm -rf --cached . > /dev/null 2>&1 || true
+          rm -rf ci-video-out
+          mkdir -p ci-video-out
+          # the files exactly as screenrecord wrote them: no trimming, no re-encode
+          cp /tmp/shots/*.mp4 ci-video-out/ 2>/dev/null || true
+          ls -l ci-video-out
+          echo "run=${GITHUB_RUN_NUMBER}" > ci-video-out/run.txt
+          git add -f ci-video-out
+          git commit -m "recordings run=${GITHUB_RUN_NUMBER}" || true
+          git push --force origin HEAD:refs/heads/ci-flow || true
+
+      - name: Publish results to the ci-shots branch
+        if: always()
+        run: |
+          git config user.email "ci@taha-kart.local"
+          git config user.name "taha-kart ci"
+          # Its own branch: the build job force-pushes its log to ci-logs and would
+          # take these files with it, which is exactly what happened to run 5.
+          git checkout -f flow 2>/dev/null || git checkout -f -B flow origin/flow
+          mkdir -p ci-shots
+          rm -f ci-shots/*
+          cp /tmp/shots/* ci-shots/ 2>/dev/null || true
+          rm -f ci-shots/*.mp4
+          ls -l ci-shots || true
+          git add -f ci-shots || true
+          git commit -m "emulator check run=${GITHUB_RUN_NUMBER}" || true
+          git push --force origin HEAD:refs/heads/ci-flow-shots || true
