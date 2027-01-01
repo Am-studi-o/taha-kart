@@ -2583,12 +2583,9 @@ int main(int argc, char *argv[])
             if(PlayerManager::getCurrentPlayer() && !
                 UserConfigParams::m_always_show_login_screen)
             {
-                // The studio mark first, then the menu. Once per launch: coming back
-                // from a race or from the background goes straight to the menu.
-                if (IntroScreen::hasPlayed())
-                    MainMenuScreen::getInstance()->push();
-                else
-                    IntroScreen::getInstance()->push();
+                // The studio film plays before the engine starts, in
+                // IntroVideoActivity, so the game opens straight on the menu.
+                MainMenuScreen::getInstance()->push();
             }
             else
             {

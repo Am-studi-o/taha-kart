@@ -27,7 +27,7 @@ if [ -z "$STK_NDK_VERSION" ]; then
     export STK_NDK_VERSION="28.1.13356709"
 fi
 
-export APP_NAME_RELEASE="Taha Kart"
+export APP_NAME_RELEASE="سباق طاطا"
 export PACKAGE_NAME_RELEASE="studio.am.tahakart"
 export PACKAGE_CLASS_NAME_RELEASE="studio/am/tahakart"
 export APP_DIR_NAME_RELEASE="tahakart"
@@ -35,7 +35,7 @@ export APP_ICON_RELEASE="$DIRNAME/icon.png"
 export APP_ICON_ADAPTIVE_BG_RELEASE="$DIRNAME/icon_adaptive_bg.png"
 export APP_ICON_ADAPTIVE_FG_RELEASE="$DIRNAME/icon_adaptive_fg.png"
 
-export APP_NAME_BETA="Taha Kart Beta"
+export APP_NAME_BETA="سباق طاطا"
 export PACKAGE_NAME_BETA="studio.am.tahakart_beta"
 export PACKAGE_CLASS_NAME_BETA="studio/am/tahakart_beta"
 export APP_DIR_NAME_BETA="tahakart-beta"
@@ -292,6 +292,11 @@ mkdir -p "$DIRNAME/res/drawable-xxxhdpi/"
 rm -rf "$DIRNAME/res/values*"
 mkdir -p "$DIRNAME/res/values/"
 
+# The studio film, played by IntroVideoActivity before the engine starts. It sits in
+# res/raw so gradle packages it with no extra step.
+mkdir -p "$DIRNAME/res/raw"
+cp "$DIRNAME/branding/am_intro.mp4" "$DIRNAME/res/raw/am_intro.mp4"
+
 STYLES_FILE="$DIRNAME/res/values/styles.xml"
 
 echo "<?xml version=\"1.0\" encoding=\"utf-8\"?>"       >  "$STYLES_FILE"
@@ -420,6 +425,9 @@ sed -i "s/package org.supertuxkart.*/package $PACKAGE_NAME;/g" \
 
 sed -i "s/import org.supertuxkart.*.STKEditText;/import $PACKAGE_NAME.STKEditText;/g" \
        "$DIRNAME/src/main/java/STKInputConnection.java"
+
+sed -i "s/package org.supertuxkart.*/package $PACKAGE_NAME;/g" \
+       "$DIRNAME/src/main/java/IntroVideoActivity.java"
 
 sed -i "s/package org.supertuxkart.*/package $PACKAGE_NAME;/g" \
        "$DIRNAME/src/main/java/SuperTuxKartActivity.java"
