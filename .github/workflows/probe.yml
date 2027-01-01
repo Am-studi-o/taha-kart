@@ -206,6 +206,13 @@ jobs:
             shot "06-race-$i"
             sleep 4
           done
+          # Let the race run to its end. The kart accelerates itself on the touch
+          # controls, so a race left alone finishes on its own: that is the proof
+          # the cup can be completed, not just started.
+          for i in $(seq 1 24); do
+            shot "06b-race-end-$i"
+            sleep 8
+          done
           # pause, then give up the race: the cup carries on from the result screen
           timeout 30 adb shell input keyevent 4
           sleep 6;  shot 07-pause
