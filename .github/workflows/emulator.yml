@@ -58,6 +58,11 @@ jobs:
           fi
           ls -l /tmp/out
           unzip -l /tmp/out/taha.apk | grep -E "lib/.*libmain.so" || true
+          # The launcher label and the package, read off the apk rather than the code.
+          AAPT=$(ls ${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools/*/aapt2 2>/dev/null | head -1)
+          if [ -n "$AAPT" ]; then "$AAPT" dump badging /tmp/out/taha.apk > /tmp/shots/badging.txt 2>&1 || true;
+          else aapt dump badging /tmp/out/taha.apk > /tmp/shots/badging.txt 2>&1 || true; fi
+          grep -E "package:|application-label|launchable-activity" /tmp/shots/badging.txt || true
 
       - name: Emulator and system image
         run: |
@@ -135,13 +140,10 @@ jobs:
             > /tmp/shots/launch.txt 2>&1
           echo "launch exit: $?"
           cat /tmp/shots/launch.txt
-          # The first launch unpacks the game data first, and the AM Studios mark is the
-          # four seconds after that, so the start is photographed blind every two seconds
-          # until well past the unpacking.
-          for t in 8 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40; do
-            sleep 2; shot "00-start-${t}s"
-          done
-          sleep 5
+          # The launcher now opens the studio film, which is seven seconds, so the very
+          # start is photographed every 1.5 s until well past it.
+          for i in $(seq 1 12); do sleep 1.5; shot "00-film-$i"; done
+          sleep 20
           timeout 60 adb exec-out screencap -p > /tmp/shots/01-first-run.png 2>/dev/null
           echo "01-first-run: $(stat -c %s /tmp/shots/01-first-run.png 2>/dev/null) bytes"
           # Android puts its "Viewing full screen" notice over the game and it stays until
@@ -171,19 +173,6 @@ jobs:
           # Screenshots are 1.483x smaller than the screen: a point read off a screenshot
           # has to be multiplied by that to become a device coordinate. The six menu icons
           # sit at screenshot x 270, 490, 705, 930, 1160, 1390, y 450.
-          # The studio mark plays once per launch, after the game has finished loading,
-          # and the first launch is covered by Android's own full screen notice. So the
-          # app is started a second time here and photographed for the first minute: the
-          # mark is the four seconds after the loading screen goes away.
-          timeout 30 adb shell am force-stop "$PACKAGE"
-          sleep 5
-          timeout 60 adb shell monkey -p "$PACKAGE" -c android.intent.category.LAUNCHER 1 \
-            > /tmp/shots/relaunch.txt 2>&1
-          # The second launch stops on the game's own network permission dialog, and the
-          # mark plays once that is answered, so the red cross is tapped first.
-          sleep 70; shot 19-dialog
-          timeout 30 adb shell input tap 853 808
-          for i in $(seq 1 15); do sleep 2; shot "19-intro-$((i*2))s"; done
           timeout 60 adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -i -A3 tahakart \
             > /tmp/shots/activity.txt
           timeout 30 adb shell ps -A 2>/dev/null | tr -d '\r' | grep -i tahakart > /tmp/shots/process.txt
