@@ -97,7 +97,10 @@ if os.path.isdir(tux_dir):
     # His own face on the icon the race list shows, once the picture is here: the
     # kart keeps the model it was built from, the icon file it names is replaced.
     if os.path.exists(malek):
-        icon = re.search(r'icon-file\s*=\s*"([^"]+)"', renamed)
+        # STK writes <icon-file value="tux-icon.png"/>; the attribute form is
+        # accepted too, in case a kart is written the other way.
+        icon = (re.search(r'icon-file\s+value\s*=\s*"([^"]+)"', renamed) or
+                re.search(r'icon-file\s*=\s*"([^"]+)"', renamed))
         if icon:
             icon_path = os.path.join(malek_dir, icon.group(1))
             if os.path.exists(icon_path):
