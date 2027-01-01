@@ -165,10 +165,25 @@ jobs:
 
           if [ "$MODE" = "cup1" ]; then
             sleep 25; shot 07-race-running
+            # control test: does this pause screen take a tap at all? The resume
+            # arrow is the widget that was glowing, so its position is known.
             timeout 30 adb shell input keyevent 4
             sleep 5;  shot 08-pause
+            tap 741 430; sleep 6; shot 08b-after-resume-tap
+            # pause again and try the give up icon itself
+            timeout 30 adb shell input keyevent 4
+            sleep 5;  shot 08c-pause-again
             tap 1157 786; sleep 12; shot 09-results
-            tap 1755 970; sleep 8;  shot 10-after-continue
+            # if the tap did nothing, walk the dialog with the d-pad: down to the
+            # bottom row, right twice to the give up icon, then enter
+            timeout 30 adb shell input keyevent 20
+            sleep 3;  shot 09b-nav-down
+            timeout 30 adb shell input keyevent 22
+            sleep 3;  shot 09c-nav-right1
+            timeout 30 adb shell input keyevent 22
+            sleep 3;  shot 09d-nav-right2
+            timeout 30 adb shell input keyevent 23
+            sleep 10; shot 10-after-continue
             sleep 14; shot 11-between-1
             sleep 12; shot 11b-between-2
             sleep 14; shot 12-race2
