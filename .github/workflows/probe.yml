@@ -161,6 +161,23 @@ jobs:
           done
           shot 01b-menu
 
+          # «قصة طه» from the menu: the dialog scenes, with the speaker's card beside
+          # the line. The lines move on by themselves when the voice ends.
+          tap 756 512; sleep 12; shot 02-story-1
+          sleep 8; shot 02-story-2
+          sleep 8; shot 02-story-3
+          timeout 30 adb shell input keyevent 4; sleep 4
+          timeout 30 adb shell input keyevent 4; sleep 6; shot 02b-back-menu
+
+          # Single player, the way to the kart selection screen, where the card sits
+          # beside the racer's name.
+          tap 1023 445; sleep 10; shot 03-sp-1
+          sleep 4; shot 03-sp-2
+          tap 390 300; sleep 10; shot 03-kartselect-1
+          sleep 4; shot 03-kartselect-2
+          timeout 30 adb shell input keyevent 4; sleep 4
+          timeout 30 adb shell input keyevent 4; sleep 6; shot 03b-back-menu
+
           # Two questions come up over the menu on a first launch, one after the
           # other: the control choice, then the tutorial. The red cross at
           # (946, 716) answers the tutorial, and the control dialog goes with any
