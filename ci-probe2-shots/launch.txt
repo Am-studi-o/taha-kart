@@ -1,0 +1,7 @@
+Starting: Intent { cmp=studio.am.tahakart/.IntroVideoActivity }
+Status: ok
+LaunchState: COLD
+Activity: studio.am.tahakart/.IntroVideoActivity
+TotalTime: 1537
+WaitTime: 1634
+Complete
