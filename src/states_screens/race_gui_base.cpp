@@ -1128,6 +1128,26 @@ void RaceGUIBase::drawGlobalPlayerIcons(int bottom_margin)
 
         int w = is_local ? ICON_PLAYER_WIDTH : ICON_WIDTH;
         drawPlayerIcon(kart, x, y, w, is_local);
+
+        // The racer's name beside his picture: who is who has to be readable while
+        // the race is running, not only on the results page.
+        const core::stringw &racer_name = kart->getName();
+        if (!racer_name.empty())
+        {
+            font->setScale(1.0f);
+            font->setBlackBorder(true);
+            font->setThinBorder(true);
+            const core::dimension2du name_dim = font->getDimension(racer_name.c_str());
+            const int name_x = x + w + 8;
+            const int name_y = y + (ICON_PLAYER_WIDTH - (int)name_dim.Height) / 2;
+            const core::rect<s32> name_pos(name_x, name_y,
+                                           name_x + (int)name_dim.Width,
+                                           name_y + (int)name_dim.Height);
+            font->draw(racer_name, name_pos, video::SColor(255, 255, 255, 255),
+                       false, false, NULL);
+            font->setThinBorder(false);
+            font->setBlackBorder(false);
+        }
     } //next position
 #endif
 }   // drawGlobalPlayerIcons
