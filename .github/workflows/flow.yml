@@ -164,9 +164,11 @@ jobs:
           sleep 30; shot 27b-race-running
           timeout 30 adb shell input keyevent 4
           sleep 5; shot 28-pause
-          tap 2046 820; sleep 6; shot 29-after-giveup
-          tap 2113 912; sleep 8; shot 30-after-continue
-          sleep 15; shot 31-between
+          # «انسحب من السباق» sits in the middle of the pause dialog
+          tap 1157 786; sleep 8; shot 29-after-giveup
+          tap 2113 1000; sleep 6; shot 30-after-continue1
+          tap 2113 1000; sleep 6; shot 30b-after-continue2
+          sleep 14; shot 31-between
           sleep 12; shot 31b-between-mid
           sleep 12; shot 32-race2
 
