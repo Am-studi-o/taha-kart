@@ -31,7 +31,6 @@
 #include "guiengine/widgets/button_widget.hpp"
 #include "guiengine/widgets/label_widget.hpp"
 #include "guiengine/widgets/list_widget.hpp"
-#include "guiengine/widgets/model_view_widget.hpp"
 #include "guiengine/widgets/ribbon_widget.hpp"
 #include "input/device_manager.hpp"
 #include "input/input_manager.hpp"
@@ -87,14 +86,12 @@ using namespace Online;
 
 MainMenuScreen::MainMenuScreen() : Screen("main_menu.stkgui")
 {
-    m_dad_guide_model = NULL;
 }   // MainMenuScreen
 
 // ----------------------------------------------------------------------------
 
 void MainMenuScreen::loadedFromFile()
 {
-    m_dad_guide_model = getWidget<GUIEngine::ModelViewWidget>("dad_guide_model");
     LabelWidget* w = getWidget<LabelWidget>("info_addons");
     w->setScrollSpeed(0.5f);
     
@@ -251,35 +248,6 @@ void MainMenuScreen::init()
     r->setFocusForPlayer(PLAYER_ID_GAME_MASTER);
     DemoWorld::resetIdleTime();
 
-#ifndef SERVER_ONLY
-    // The father stands in the menu and waves: the boy's guide, as a model of his
-    // own. Nothing here is fatal: a missing model leaves the menu as it was.
-    if (m_dad_guide_model != NULL)
-    {
-        m_dad_guide_model->clearModels();
-        const std::string dad_spm =
-            file_manager->getAsset("models/abdulrahman.spm");
-        if (!dad_spm.empty() && file_manager->fileExists(dad_spm))
-        {
-            scene::IAnimatedMesh* dad_mesh = irr_driver->getAnimatedMesh(dad_spm);
-            if (dad_mesh != NULL)
-            {
-                m_dad_guide_model->setRTTSize(512);
-                core::matrix4 mat;
-                mat.setScale(core::vector3df(0.85f, 0.85f, 0.85f));
-                mat.setTranslation(core::vector3df(0.0f, -0.75f, 0.0f));
-                mat.setRotationDegrees(core::vector3df(0.0f, 180.0f, 0.0f));
-                m_dad_guide_model->addModel(dad_mesh, mat, 0, 40, 15.0f);
-                m_dad_guide_model->setRotateOff();
-                m_dad_guide_model->update(0.0f);
-                Log::info("TahaKart", "the father is standing in the menu");
-            }
-            else
-                Log::warn("TahaKart", "the father's model %s did not load.",
-                          dad_spm.c_str());
-        }
-    }
-#endif
 
 #ifdef IOS_STK
     // iOS app doesn't like quit button in UI

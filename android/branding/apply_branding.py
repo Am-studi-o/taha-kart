@@ -94,16 +94,17 @@ if os.path.isdir(tux_dir):
     if renamed == text:
         raise SystemExit("could not rename the friend's kart in " + malek_xml)
     open(malek_xml, "w", encoding="utf-8").write(renamed)
-    # The boy himself sits in the kart, as a driver model of his own.
-    driver = os.path.join(here, "models", "taha.spm")
-    if os.path.exists(driver):
-        driver_xml = ('\n  <driver-model file="taha.spm" '
-                      'position="0 0.24 -0.10" scale="0.72"/>')
+    # The friend's face, on a board that always looks at the camera, sat where a
+    # driver sits. (His own picture is still to come; the boy's stands in for now.)
+    face = os.path.join(here, "taha_face.png")
+    if os.path.exists(face):
+        face_xml = ('\n  <driver-billboard file="taha_face.png" '
+                    'position="0 0.75 -0.05" scale="1.15"/>')
         text = open(malek_xml, encoding="utf-8").read()
-        if "driver-model" not in text:
-            text = text.replace("</kart>", driver_xml + "\n</kart>", 1)
+        if "driver-billboard" not in text:
+            text = text.replace("</kart>", face_xml + "\n</kart>", 1)
             open(malek_xml, "w", encoding="utf-8").write(text)
-            print("friend's driver model added")
+            print("friend's face added to his kart")
 
     # His own face on the icon the race list shows, once the picture is here: the
     # kart keeps the model it was built from, the icon file it names is replaced.
@@ -152,15 +153,26 @@ if os.path.isdir(models_src):
         entries.append("data/models/" + f)
     print("the family's models copied")
 
+# The faces: the two drivers' pictures go with the models, the father's also as a
+# plain icon for the menu.
+for face_name in ("taha_face.png", "baba_face.png"):
+    src = os.path.join(here, face_name)
+    if os.path.exists(src):
+        shutil.copy2(src, os.path.join(assets, "data", "models", face_name))
+        entries.append("data/models/" + face_name)
+        shutil.copy2(src, os.path.join(assets, "data", "gui", "icons", face_name))
+        entries.append("data/gui/icons/" + face_name)
+print("the faces copied")
+
 # And the boy drives his own kart: the same tag, the same model.
 tux_xml = os.path.join(tux_dir, "kart.xml")
-if os.path.exists(tux_xml) and os.path.exists(os.path.join(here, "models", "taha.spm")):
+if os.path.exists(tux_xml) and os.path.exists(os.path.join(here, "taha_face.png")):
     text = open(tux_xml, encoding="utf-8").read()
-    if "driver-model" not in text:
+    if "driver-billboard" not in text:
         text = text.replace("</kart>",
-            '\n  <driver-model file="taha.spm" position="0 0.24 -0.10" scale="0.72"/>\n</kart>', 1)
+            '\n  <driver-billboard file="taha_face.png" position="0 0.75 -0.05" scale="1.15"/>\n</kart>', 1)
         open(tux_xml, "w", encoding="utf-8").write(text)
-        print("the boy's driver model added")
+        print("the boy's face added to his kart")
 
 lines = open(files_txt, encoding="utf-8").read().splitlines()
 added = False

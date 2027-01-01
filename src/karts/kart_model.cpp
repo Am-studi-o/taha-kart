@@ -132,6 +132,9 @@ KartModel::KartModel(bool is_master)
     m_driver_mesh = NULL;
     m_driver_node = NULL;
     m_driver_scale = 1.0f;
+    m_face_texture = NULL;
+    m_face_node = NULL;
+    m_face_scale = 0.8f;
     m_hat_location = NULL;
 
     for(unsigned int i=0; i<4; i++)
@@ -234,6 +237,13 @@ void KartModel::loadInfo(const XMLNode &node)
         {
             std::string kart_dir = StringUtils::getPath(node.getFilename())+"/";
             loadHeadlights(*headlights_node, kart_dir);
+        }
+        if (const XMLNode* face_node = node.getNode("driver-billboard"))
+        {
+            // <driver-billboard file="taha_face.png" position="0 0.9 -0.1" scale="0.9"/>
+            face_node->get("file",     &m_face_file);
+            face_node->get("position", &m_face_position);
+            face_node->get("scale",    &m_face_scale);
         }
         if (const XMLNode* driver_node = node.getNode("driver-model"))
         {
@@ -616,6 +626,38 @@ scene::ISceneNode* KartModel::attachModel(bool animated_models, bool human_playe
     }
 
     return node;
+    if (!m_face_file.empty())
+    {
+        // A billboard turns with the kart but always faces the camera, so the face
+        // is never seen edge on and never squashed.
+        file_manager->pushTextureSearchPath
+            (file_manager->getAsset(FileManager::MODEL, ""), "models");
+        m_face_texture = irr_driver->getTexture
+            (file_manager->getAsset(FileManager::MODEL, m_face_file));
+        file_manager->popTextureSearchPath();
+        if (m_face_texture != NULL)
+        {
+            const f32 size = m_face_scale;
+            m_face_node = irr_driver->getVideoDriver()->addBillboardSceneNode(
+                node, core::dimension2d<f32>(size, size), m_face_position);
+            if (m_face_node != NULL)
+            {
+                m_face_node->setMaterialTexture(0, m_face_texture);
+                m_face_node->setMaterialType(
+                    video::EMT_TRANSPARENT_ALPHA_CHANNEL);
+                m_face_node->setMaterialFlag(video::EMF_LIGHTING, false);
+                m_face_node->setMaterialFlag(video::EMF_ZWRITE_ENABLE, false);
+                Log::info("KartModel", "The driver's face %s is in the kart.",
+                          m_face_file.c_str());
+            }
+        }
+        else
+        {
+            Log::warn("KartModel", "Could not load the driver's face %s.",
+                      m_face_file.c_str());
+        }
+    }
+
     if (!m_driver_file.empty())
     {
         // The driver models live with the game's other models, so the same

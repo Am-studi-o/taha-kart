@@ -22,7 +22,6 @@
 
 namespace GUIEngine { class Widget;       class ListWidget;
                       class ButtonWidget; class IconButtonWidget;
-                      class ModelViewWidget;
                       class STKModifiedSpriteBank; }
 
 /**
@@ -36,9 +35,6 @@ private:
 
     /** Keep the widget to to the user name. */
     GUIEngine::ButtonWidget *m_user_id;
-
-    /** The father, standing in the menu as the boy's guide. */
-    GUIEngine::ModelViewWidget *m_dad_guide_model;
 
     core::stringw m_news_text;
 

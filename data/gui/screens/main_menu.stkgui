@@ -37,7 +37,8 @@
 
                 <spacer width="10" height="10" />
 
-                <model id="dad_guide_model" proportion="1" height="100%" align="left"/>
+                <icon id="dad_guide_model" proportion="1" height="100%" align="left"
+                      icon="gui/icons/baba_face.png"/>
 
                 <label proportion="2" height="100%" id="info_addons"
                     I18N="In the main screen"
