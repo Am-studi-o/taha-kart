@@ -26,6 +26,7 @@
 #include "config/user_config.hpp"
 #include "graphics/irr_driver.hpp"
 #include "guiengine/dialog_queue.hpp"
+#include "guiengine/modaldialog.hpp"
 #include "guiengine/scalable_font.hpp"
 #include "guiengine/widgets/button_widget.hpp"
 #include "guiengine/widgets/label_widget.hpp"
@@ -262,7 +263,7 @@ void MainMenuScreen::onUpdate(float delta)
     // time the menu is reached, right after the studio's film, and the menu is
     // waiting underneath when it is done.
     static bool s_intro_shown = false;
-    if (!s_intro_shown)
+    if (!s_intro_shown && !GUIEngine::ModalDialog::isADialogActive())
     {
         s_intro_shown = true;
         std::vector<std::string> intro(1, "intro");
