@@ -276,17 +276,23 @@ void MainMenuScreen::onUpdate(float delta)
             file_manager->getAsset("story/audio/story_intro_0.ogg");
         s_story_ready = !voice.empty() && file_manager->fileExists(voice);
     }
+    // The menu is on the screen while the game is still drawing its loading
+    // screen, and the line was being said over the clock. So it waits until
+    // either a first-run question has come and gone, or the menu has stood for
+    // twenty seconds without one - whichever comes first.
+    static bool s_saw_dialog = false;
+    if (GUIEngine::ModalDialog::isADialogActive()) s_saw_dialog = true;
     if (!s_intro_shown)
     {
-        // Every second, say what is holding the line back: the data still being
-        // unpacked, a dialog still open, or the menu not being reached at all.
         if (s_intro_waited % 60 == 0)
-            Log::info("TahaKart", "intro: waiting, story_ready=%d, dialog=%d, frames=%d",
+            Log::info("TahaKart", "intro: waiting, story_ready=%d, dialog=%d, saw=%d, frames=%d",
                       (int)s_story_ready,
-                      (int)GUIEngine::ModalDialog::isADialogActive(), s_intro_waited);
+                      (int)GUIEngine::ModalDialog::isADialogActive(),
+                      (int)s_saw_dialog, s_intro_waited);
         s_intro_waited++;
     }
-    if (!s_intro_shown && s_story_ready &&
+    const bool settled = s_saw_dialog || s_intro_waited > 60 * 20;
+    if (!s_intro_shown && s_story_ready && settled &&
         !GUIEngine::ModalDialog::isADialogActive())
     {
         s_intro_shown = true;
