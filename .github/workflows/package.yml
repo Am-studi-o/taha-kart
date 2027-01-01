@@ -22,30 +22,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - name: Stop the earlier packaging run
-        # Never fails the job: an older run left going is housekeeping, not the work.
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -uo pipefail
-          {
-            gh api "repos/${{ github.repository }}/actions/runs?status=in_progress&per_page=50" \
-              --jq '.workflow_runs[] | select(.name == "package" and .id != '"${{ github.run_id }}"') | .id' \
-              2>/dev/null || true
-          } | while read -r id; do
-            [ -n "$id" ] || continue
-            gh api -X POST "repos/${{ github.repository }}/actions/runs/$id/cancel" >/dev/null 2>&1 \
-              && echo "cancelled the earlier run $id" || true
-          done
-          # One source release at a time, and none of the old code+assets plan.
-          gh release list --limit 60 2>/dev/null | awk '$1 ~ /^(full|source)-/ {print $1}' |
-          while read -r t; do
-            [ -n "$t" ] || continue
-            gh release delete "$t" --yes --cleanup-tag >/dev/null 2>&1 && echo "removed old release $t" || true
-          done
-          echo "housekeeping done"
-          exit 0
-
       - name: Tools
         run: |
           set -euo pipefail
@@ -54,6 +30,8 @@ jobs:
             sudo apt-get install -y --no-install-recommends 7zip || \
               sudo apt-get install -y --no-install-recommends p7zip-full || true
             7z | head -3
+            gh --version | head -2
+            gh auth status || true
           } 2>&1 | tee -a /tmp/pkg.log
 
       - name: Source at the newest commit
