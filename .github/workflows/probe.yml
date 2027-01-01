@@ -156,10 +156,14 @@ jobs:
           done
           shot 01b-menu
 
+          # The menu asks about the tutorial once, and that question sits over the
+          # menu until it is answered: the red cross at (946, 716) says no.
+          tap 946 716; sleep 4; shot 01c-after-tutorial
           # single player, a track, the first cup, start
+          tap 946 716; sleep 2
           tap 1046 430; sleep 8; shot 02-singleplayer
-          tap 2113 912; sleep 8; shot 03-gp
-          tap 300 792; sleep 8; shot 03b-track
+          tap 946 716; sleep 2; tap 2113 912; sleep 8; shot 03-gp
+          tap 946 716; sleep 2; tap 300 792; sleep 8; shot 03b-track
           case "$MODE" in
             cup1) CUPX=452 ;;
             cup2) CUPX=1105 ;;
