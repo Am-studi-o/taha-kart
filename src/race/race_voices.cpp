@@ -119,7 +119,13 @@ void RaceVoices::say(const std::string &moment)
     m_said.insert(moment);
 
     MomentMap::const_iterator it = m_moments.find(moment);
-    if (it == m_moments.end()) return;
+    if (it == m_moments.end())
+    {
+        Log::warn("TahaKart", "race talk: no line for the moment %s", moment.c_str());
+        return;
+    }
+    Log::info("TahaKart", "race talk: the moment %s has %d line(s)",
+              moment.c_str(), (int)it->second.size());
     for (unsigned int i = 0; i < it->second.size(); i++)
         m_queue.push_back(it->second[i]);
 }   // say
@@ -157,7 +163,11 @@ void RaceVoices::playNext()
                                            false, 0.0f, 0.0f, 1.0f);
         if (buffer != NULL) m_buffers[line.m_file] = buffer;
     }
-    if (buffer == NULL) return;
+    if (buffer == NULL)
+    {
+        Log::warn("TahaKart", "race talk: no sound buffer for %s", line.m_file.c_str());
+        return;
+    }
 
     if (m_voice != NULL)
     {
@@ -167,6 +177,7 @@ void RaceVoices::playNext()
     m_voice = sfx_manager->createSoundSource(buffer);
     if (m_voice != NULL) m_voice->play();
 
+    Log::info("TahaKart", "race talk: saying %s", line.m_file.c_str());
     m_text      = line.m_text;
     m_speaker   = line.m_speaker;
     m_text_time = TEXT_TIME;
@@ -198,7 +209,17 @@ void RaceVoices::draw()
     if (m_text_time <= 0.0f || m_text.empty()) return;
 
     gui::ScalableFont *font = GUIEngine::getFont();
-    if (font == NULL) return;
+    if (font == NULL)
+    {
+        Log::warn("TahaKart", "race talk: no font to draw the line with");
+        return;
+    }
+    static bool s_drew = false;
+    if (!s_drew)
+    {
+        s_drew = true;
+        Log::info("TahaKart", "race talk: drawing the first line on screen");
+    }
 
     const core::dimension2d<u32> size = irr_driver->getActualScreenSize();
     if (size.Width == 0 || size.Height == 0) return;
