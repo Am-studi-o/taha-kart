@@ -289,13 +289,6 @@ private:
     scene::IAnimatedMesh*          m_driver_mesh;
     scene::IAnimatedMeshSceneNode* m_driver_node;
 
-    /** The driver's face as a picture that always looks at the camera, sat where
-     *  the driver sits. The models above are kept but no kart uses them now. */
-    std::string             m_face_file;
-    core::vector3df         m_face_position;
-    float                   m_face_scale;
-    scene::ISceneNode*      m_face_node;
-
     /** Name of the bone for hat attachment. */
     std::string m_hat_bone;
 

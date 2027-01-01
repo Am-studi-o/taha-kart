@@ -13,6 +13,7 @@ can replace the files in that same directory later without touching any code.
 import os
 import re
 import shutil
+import subprocess
 import sys
 
 assets = sys.argv[1] if len(sys.argv) > 1 else "assets"
@@ -57,25 +58,25 @@ files_txt = os.path.join(assets, "files.txt")
 entries = ["data/gui/icons/am_logo.png"]
 
 # The father's face in the story. He is not a kart, so nothing else brings it in.
-baba = os.path.join(here, "baba.png")
+baba = os.path.join(here, "baba_card.png")
 if os.path.exists(baba):
     shutil.copy2(baba, os.path.join(assets, "data", "gui", "icons", "baba.png"))
     entries.append("data/gui/icons/baba.png")
-    print("father's portrait copied")
+    print("father's card copied")
 
-# The boy's face in the story, in the same style as his father's.
-taha = os.path.join(here, "taha.png")
+# The boy's card in the story, as his father's.
+taha = os.path.join(here, "taha_card.png")
 if os.path.exists(taha):
     shutil.copy2(taha, os.path.join(assets, "data", "gui", "icons", "taha.png"))
     entries.append("data/gui/icons/taha.png")
-    print("boy's portrait copied")
+    print("boy's card copied")
 
 # Malik, Taha's friend, speaks in the story as well: same treatment, his own face.
-malek = os.path.join(here, "malek.png")
+malek = os.path.join(here, "malek_card.png")
 if os.path.exists(malek):
     shutil.copy2(malek, os.path.join(assets, "data", "gui", "icons", "malek.png"))
     entries.append("data/gui/icons/malek.png")
-    print("friend's portrait copied")
+    print("friend's card copied")
 
 # Malik, Taha's friend, races in every cup beside him: a kart of his own, built
 # from the same model, with his own name and (once his picture arrives) his own
@@ -94,20 +95,8 @@ if os.path.isdir(tux_dir):
     if renamed == text:
         raise SystemExit("could not rename the friend's kart in " + malek_xml)
     open(malek_xml, "w", encoding="utf-8").write(renamed)
-    # The friend's face, on a board that always looks at the camera, sat where a
-    # driver sits. (His own picture is still to come; the boy's stands in for now.)
-    face = os.path.join(here, "taha_face.png")
-    if os.path.exists(face):
-        face_xml = ('\n  <driver-billboard file="taha_face.png" '
-                    'position="0 0.75 -0.05" scale="1.15"/>')
-        text = open(malek_xml, encoding="utf-8").read()
-        if "driver-billboard" not in text:
-            text = text.replace("</kart>", face_xml + "\n</kart>", 1)
-            open(malek_xml, "w", encoding="utf-8").write(text)
-            print("friend's face added to his kart")
-
-    # His own face on the icon the race list shows, once the picture is here: the
-    # kart keeps the model it was built from, the icon file it names is replaced.
+    # His card on the icon the race list shows: the kart keeps the model it was
+    # built from, the icon file it names is replaced.
     if os.path.exists(malek):
         # STK writes <icon-file value="tux-icon.png"/>; the attribute form is
         # accepted too, in case a kart is written the other way.
@@ -122,6 +111,16 @@ if os.path.isdir(tux_dir):
                 print("no icon file named in the kart:", icon.group(1))
         else:
             print("the kart names no icon file")
+    # The same penguin in another colour, so the two of them are told apart on the
+    # track: the kart's pictures are turned towards green.
+    if shutil.which("convert"):
+        for root, _dirs, names in os.walk(malek_dir):
+            for f in sorted(names):
+                if f.lower().endswith(".png"):
+                    subprocess.call(["convert", os.path.join(root, f),
+                                     "-modulate", "100,100,167",
+                                     os.path.join(root, f)])
+        print("friend's kart recoloured")
     print("friend's kart added: malek")
     # Every directory has to be in files.txt as well, not only the files: the
     # android extractor creates the folders it is told about and nothing deeper,
@@ -140,39 +139,17 @@ if os.path.isdir(tux_dir):
 else:
     print("no tux kart to build the friend's kart from")
 
-# The three models of the family, in the game's model folder: the two drivers and
-# the father who guides from the menu.
-models_src = os.path.join(here, "models")
-models_dst = os.path.join(assets, "data", "models")
-if os.path.isdir(models_src):
-    if not os.path.isdir(models_dst):
-        os.makedirs(models_dst)
-    entries.append("data/models/")
-    for f in sorted(os.listdir(models_src)):
-        shutil.copy2(os.path.join(models_src, f), os.path.join(models_dst, f))
-        entries.append("data/models/" + f)
-    print("the family's models copied")
-
-# The faces: the two drivers' pictures go with the models, the father's also as a
-# plain icon for the menu.
-for face_name in ("taha_face.png", "baba_face.png"):
-    src = os.path.join(here, face_name)
-    if os.path.exists(src):
-        shutil.copy2(src, os.path.join(assets, "data", "models", face_name))
-        entries.append("data/models/" + face_name)
-        shutil.copy2(src, os.path.join(assets, "data", "gui", "icons", face_name))
-        entries.append("data/gui/icons/" + face_name)
-print("the faces copied")
-
-# And the boy drives his own kart: the same tag, the same model.
-tux_xml = os.path.join(tux_dir, "kart.xml")
-if os.path.exists(tux_xml) and os.path.exists(os.path.join(here, "taha_face.png")):
-    text = open(tux_xml, encoding="utf-8").read()
-    if "driver-billboard" not in text:
-        text = text.replace("</kart>",
-            '\n  <driver-billboard file="taha_face.png" position="0 0.75 -0.05" scale="1.15"/>\n</kart>', 1)
-        open(tux_xml, "w", encoding="utf-8").write(text)
-        print("the boy's face added to his kart")
+# The boy's card on his own kart's icon.
+if os.path.exists(taha) and os.path.isdir(tux_dir):
+    tux_kart_xml = os.path.join(tux_dir, "kart.xml")
+    if os.path.exists(tux_kart_xml):
+        text = open(tux_kart_xml, encoding="utf-8").read()
+        icon = (re.search(r'icon-file\s+value\s*=\s*"([^"]+)"', text) or
+                re.search(r'icon-file\s*=\s*"([^"]+)"', text))
+        if icon:
+            icon_path = os.path.join(tux_dir, icon.group(1))
+            shutil.copy2(taha, icon_path)
+            print("boy's card on his kart icon:", icon.group(1))
 
 lines = open(files_txt, encoding="utf-8").read().splitlines()
 added = False
