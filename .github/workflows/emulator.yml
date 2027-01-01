@@ -178,18 +178,33 @@ jobs:
           sleep 6
           shot 10c-back-on-menu
 
-          # --- p2: the story, three lines, then back out to the menu
-          rec p2
+          # --- p2a and p2b: the whole story, all seventeen lines. The menu's story
+          # button plays every scene in order, so one visit covers the intro, the
+          # father's words before each of the three cups, what he says between the
+          # races and the ending. screenrecord stops itself at 175 s, so the story is
+          # taken in two runs: the recorder is restarted while the story waits on a
+          # line whose voice has already finished, so nothing spoken is lost in the
+          # gap between them.
+          rec p2a
           timeout 30 adb shell input tap 727 430
-          sleep 10
-          for i in 1 2 3; do
+          sleep 12
+          for i in 1 2 3 4 5 6 7 8; do
             timeout 30 adb shell input tap 1234 967
-            sleep 9
+            sleep 12
           done
-          sleep 4
-          timeout 30 adb shell input tap 177 49
-          sleep 6
-          recstop p2
+          recstop p2a
+
+          rec p2b
+          timeout 30 adb shell input tap 1234 967
+          sleep 12
+          for i in 1 2 3 4 5 6 7; do
+            timeout 30 adb shell input tap 1234 967
+            sleep 12
+          done
+          sleep 8
+          timeout 30 adb shell input tap 1234 967
+          sleep 5
+          recstop p2b
           shot 11-after-story
 
           # --- p3: single player, his kart, the race setup, the first cup, the line the
