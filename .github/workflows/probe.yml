@@ -164,8 +164,11 @@ jobs:
           # «قصة طه» from the menu: the dialog scenes, with the speaker's card beside
           # the line. The lines move on by themselves when the voice ends.
           tap 756 512; sleep 12; shot 02-story-1
-          sleep 8; shot 02-story-2
-          sleep 8; shot 02-story-3
+          # «التالي» advances the line, so the next two pictures carry other
+          # speakers: the father, and the rival boy.
+          tap 1231 979; sleep 6; shot 02-story-2
+          tap 1231 979; sleep 6; shot 02-story-3
+          tap 1231 979; sleep 6; shot 02-story-4
           # the arrow in the corner of the screen, not a back key: a second back key
           # on the menu itself opens the "quit the game?" dialog and every tap after
           # it lands on that dialog. On the menu the arrow does nothing.
