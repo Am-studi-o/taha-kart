@@ -137,19 +137,21 @@ jobs:
             > /tmp/shots/launch.txt 2>&1
           cat /tmp/shots/launch.txt
 
-          # the film, then the game. The first launch puts its own setup dialogs over
-          # the menu, so they are cleared one at a time, and the screen is photographed
-          # between them: the intro line comes on by itself the moment no dialog is up.
-          sleep 40
+          # the film, then the game. The intro line comes on by itself the moment
+          # the menu is first reached, so the screen is photographed from the end of
+          # the film onwards, before anything is touched.
+          sleep 15
+          for i in $(seq 1 18); do
+            shot "00-start-$i"
+            sleep 2
+          done
+          # whatever setup dialogs the first launch put over the menu
           for step in "1528 551" "1167 825" "856 811" "949 727"; do
             tap $step
-            for i in 1 2 3; do
-              shot "00-intro-a$i"
-              sleep 2
-            done
+            sleep 6
           done
           for i in 1 2 3 4 5; do
-            shot "00-intro-b$i"
+            shot "00-after-$i"
             sleep 2
           done
           shot 01b-menu
@@ -158,32 +160,39 @@ jobs:
           tap 1046 430; sleep 8; shot 02-singleplayer
           tap 2113 912; sleep 8; shot 03-gp
           tap 300 792; sleep 8; shot 03b-track
-          tap 452 190; sleep 8; shot 04-cupinfo
+          case "$MODE" in
+            cup1) CUPX=452 ;;
+            cup2) CUPX=1105 ;;
+            cup3) CUPX=1616 ;;
+          esac
+          tap $CUPX 190; sleep 8; shot 04-cupinfo
           tap 1234 943; sleep 5;  shot 05-scene-1
           sleep 8;  shot 05b-scene-2
           sleep 8;  shot 05c-scene-3
-          sleep 22; shot 06-race-started
+          sleep 20; shot 06-race-started
 
-          # the pause screen: does it take a tap at all, and where does the keyboard
-          # focus sit? The resume arrow is the widget with the glow.
-          sleep 10
-          timeout 30 adb shell input keyevent 4
-          sleep 8;  shot 07-pause
-          tap 741 430; sleep 8; shot 07b-after-resume-tap
-          timeout 30 adb shell input keyevent 4
-          sleep 8;  shot 07c-pause-again
-          for i in 1 2 3 4 5 6; do
-            timeout 30 adb shell input keyevent 20
-            sleep 4
-            shot "08-nav-$i"
+          # the first seconds of the race, where the two of them say hello
+          for i in 1 2 3 4 5 6 7 8; do
+            shot "06-race-$i"
+            sleep 3
           done
-          timeout 30 adb shell input keyevent 66
-          sleep 10; shot 09-enter
-          timeout 30 adb shell input keyevent 66
-          sleep 10; shot 10-enter2
-          sleep 12; shot 11-between-1
-          sleep 10; shot 11b-between-2
-          sleep 12; shot 12-race2
+
+          # pause, then give up the race: the cup carries on from the result screen
+          timeout 30 adb shell input keyevent 4
+          sleep 6;  shot 07-pause
+          tap 1157 786; sleep 10; shot 08-after-giveup
+          for i in 1 2 3 4 5 6; do
+            shot "08-result-$i"
+            sleep 3
+          done
+          tap 1755 970; sleep 8;  shot 09-after-continue
+          for i in 1 2 3 4 5 6 7 8; do
+            shot "09-between-$i"
+            sleep 3
+          done
+          sleep 10; shot 10-race2
+          sleep 10; shot 10b-race2
+          sleep 10; shot 10c-race2
 
           timeout 90 adb logcat -d 2>/dev/null > /tmp/shots/logcat.txt
           grep -E "FATAL|SIGSEGV|ANR" /tmp/shots/logcat.txt | head -20 > /tmp/shots/crashes.txt
