@@ -34,6 +34,7 @@
 #include "guiengine/scalable_font.hpp"
 #include "karts/kart_properties.hpp"
 #include "karts/kart_properties_manager.hpp"
+#include "guiengine/widgets/button_widget.hpp"
 #include "guiengine/widgets/label_widget.hpp"
 #include "io/file_manager.hpp"
 #include "race/grand_prix_data.hpp"
@@ -65,6 +66,7 @@ StoryScreen::StoryScreen() : Screen("story.stkgui")
     m_index        = 0;
     m_voice        = NULL;
     m_portrait     = NULL;
+    m_next_button  = NULL;
     m_silence      = 0.0f;
     m_had_voice    = false;
 }   // StoryScreen
@@ -150,6 +152,8 @@ void StoryScreen::init()
 {
     Screen::init();
     loadStory();
+    m_next_button = getWidget<GUIEngine::ButtonWidget>("next");
+    if (m_next_button != NULL) m_next_button->setVisible(false);
     if (m_playlist.empty()) m_playlist = getStoryOrder();
     m_playlist_pos = 0;
     playScene(m_playlist[0]);
@@ -191,7 +195,12 @@ void StoryScreen::showLine(unsigned int n)
     // speaker's face, so nothing here sets a widget's text.
 
     setPortrait(lines[n].m_speaker);
+
+    // The words and the voice begin together. The button waits until the voice is
+    // over, so nothing on the screen invites the boy to skip the line he is hearing.
+    if (m_next_button != NULL) m_next_button->setVisible(false);
     playVoice(lines[n].m_audio);
+    if (m_voice == NULL && m_next_button != NULL) m_next_button->setVisible(true);
 }   // showLine
 
 // ----------------------------------------------------------------------------
@@ -292,24 +301,14 @@ void StoryScreen::nextLine()
 void StoryScreen::onUpdate(float dt)
 {
     if (m_playlist.empty() || m_playlist_pos >= m_playlist.size()) return;
+    if (m_voice == NULL) return;
 
-    if (m_voice != NULL)
-    {
-        if (m_voice->getStatus() == SFXBase::SFX_PLAYING)
-        {
-            m_silence = 0.0f;
-            return;
-        }
-        // The line finished: a short pause, then the next one.
-        stopVoice();
-        m_had_voice = true;
-        m_silence   = 0.0f;
-        return;
-    }
+    if (m_voice->getStatus() == SFXBase::SFX_PLAYING) return;
 
-    m_silence += dt;
-    const float wait = m_had_voice ? AFTER_VOICE_PAUSE : TEXT_ONLY_TIME;
-    if (m_silence > wait) nextLine();
+    // The line has been read out in full: now the button that moves on.
+    stopVoice();
+    m_had_voice = true;
+    if (m_next_button != NULL) m_next_button->setVisible(true);
 }   // onUpdate
 
 // ----------------------------------------------------------------------------

@@ -35,15 +35,16 @@ namespace irr { namespace gui { class ScalableFont; } }
 namespace GUIEngine
 {
     class Widget;
+    class ButtonWidget;
 }
 
 /**
   * \brief Shows the story of Taha and his father, one spoken line at a time.
   *
   * The text, the speaker and the name of the voice file for every line are in
-  * data/story/dialog.tsv, which is generated from data/story/story.xml. A line
-  * whose voice file is missing is shown as plain text and the screen moves on
-  * by itself, so the game is complete with or without the recordings.
+  * data/story/dialog.tsv, which is generated from data/story/story.xml. The text
+  * and the voice start in the same frame, and the Next button only appears once
+  * the voice has finished, so the boy reads and hears the same line together.
   * \ingroup states_screens
   */
 class StoryScreen : public GUIEngine::Screen,
@@ -76,6 +77,7 @@ private:
     SFXBase                 *m_voice;
     /** The icon of whoever is speaking, from the kart the game already has. */
     irr::video::ITexture    *m_portrait;
+    GUIEngine::ButtonWidget *m_next_button;
     float                    m_silence;
     /** True once the current line has had a voice, so the pause after it is
      *  short instead of the full text-only time. */
