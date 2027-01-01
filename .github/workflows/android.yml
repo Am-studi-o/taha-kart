@@ -1,0 +1,327 @@
+name: android-apk
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master, build ]
+
+permissions:
+  contents: write
+
+# One build at a time per branch: a new push replaces the run in flight instead of
+# leaving a four-ABI build burning a runner for an hour.
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: JDK 17
+        # The runner's default JDK is too new for the Gradle 8.9 that STK pins:
+        # "Unsupported class file major version 69" kills the build before a single task runs.
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake meson ninja-build autoconf automake libtool libtool-bin \
+            flex bison gettext pkg-config subversion curl unzip \
+            imagemagick pngquant advancecomp libjpeg-turbo-progs optipng vorbis-tools \
+            python3 python3-pip ccache glslang-tools spirv-tools
+          sudo pip3 install --break-system-packages mako packaging || sudo pip3 install mako packaging
+
+      - name: Android SDK and NDK
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=${ANDROID_HOME:-unset} SDK=$SDK"
+          ls "$SDK" || true
+          SDKM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKM" ]; then SDKM=$(find "$SDK" -name sdkmanager -type f | head -1); fi
+          echo "sdkmanager=$SDKM"
+          yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+          "$SDKM" "ndk;28.1.13356709" "platforms;android-35" "build-tools;35.0.0" || \
+            "$SDKM" "ndk;28.1.13356709" "platforms;android-35"
+          ln -sfn "$SDK" android/android-sdk
+          # NDK_PATH points at the directory that HOLDS the version folders: make.sh appends
+          # $STK_NDK_VERSION itself and looked for .../28.1.13356709/28.1.13356709.
+          ln -sfn "$SDK/ndk" android/android-ndk
+          ls -l android/android-sdk android/android-ndk
+          ls "$SDK/ndk"
+
+      - name: Assets (svn)
+        run: |
+          set -euo pipefail
+          cd ..
+          svn checkout --non-interactive --trust-server-cert-failures=unknown-ca,cn-mismatch,expired,not-yet-valid,other \
+            https://svn.code.sf.net/p/supertuxkart/code/stk-assets stk-assets
+          du -sh stk-assets
+
+      - name: Restore built dependencies
+        id: deps-cache
+        uses: actions/cache@v4
+        with:
+          # Bump the version suffix whenever a dependency is added or repinned:
+          # a restored tree is trusted because make_deps.sh only skips what is stamped.
+          key: stk-deps-arm64-v8a-v1
+          path: |
+            android/deps-arm64-v8a
+            android/mesa
+
+      - name: Dependencies sources
+        # Always fetched: the cache holds the compiled trees, not the sources, and a
+        # cache restored from a failed run still needs them for the missing stamps.
+        run: |
+          set -euo pipefail
+          curl -L --retry 3 -o /tmp/deps.tar.xz \
+            https://github.com/supertuxkart/dependencies/releases/download/1.5/dependencies-android-src.tar.xz
+          rm -rf /tmp/depsx && mkdir -p /tmp/depsx
+          tar -xf /tmp/deps.tar.xz -C /tmp/depsx
+          SRC=$(dirname "$(find /tmp/depsx -maxdepth 3 -type d -name zlib | head -1)")
+          echo "deps root: $SRC"
+          mkdir -p lib
+          cp -a "$SRC"/. lib/
+          # The tarball ships libadrenotools as plain files with its submodule directory
+          # empty, and make_deps.sh both clones that directory and needs lib/linkernsbypass
+          # to exist inside it. Take the upstream sources at the commit the dependencies
+          # repository pins, with the submodule filled in.
+          rm -rf lib/libadrenotools
+          git clone -q https://github.com/bylaws/libadrenotools lib/libadrenotools
+          git -C lib/libadrenotools checkout -q 8fae8ce254dfc1344527e05301e43f37dea2df80
+          git -C lib/libadrenotools submodule update --init --recursive
+          # stk-code master calls astcenc_context_alloc with the four-argument signature
+          # from astc-encoder 5.x, but the 1.5 tarball carries the 3.x sources and the
+          # build dies in ge_compressor_astc_4x4.cpp. Use the commit the dependencies
+          # repository's master branch pins.
+          rm -rf lib/astc-encoder
+          git clone -q https://github.com/ARM-software/astc-encoder lib/astc-encoder
+          git -C lib/astc-encoder checkout -q 27270637eb14e997baaa94a82a8839bae6f8f914
+          ls lib | head -30
+          ls lib/libadrenotools/lib/linkernsbypass | head -5
+
+      - name: Start log pusher
+        # A full native build here runs well past half an hour. Push the log to the ci-logs
+        # branch every couple of minutes so progress and the first error can be read with git
+        # instead of waiting for the run to end (and instead of the run page, which times out).
+        run: |
+          git config user.email "ci@taha-kart.local"
+          git config user.name "taha-kart ci"
+          nohup bash -c 'while true; do
+            if [ -f /tmp/build.log ]; then
+              mkdir -p ci-logs
+              tail -c 400000 /tmp/build.log > ci-logs/build.log
+              git add -f ci-logs/build.log
+              git commit -q -m "wip log $(date -u +%H:%M:%S)" || true
+              git push --force origin HEAD:refs/heads/ci-logs || true
+            fi
+            sleep 120
+          done' > /tmp/pusher.log 2>&1 &
+          echo "pusher pid $!"
+
+      - name: Signing key for the release build
+        # Generated per build, never committed. A published game needs one keystore kept
+        # for its whole life (an update signed with a different key is refused), so this
+        # is a test key until the client wants the game on a store.
+        run: |
+          set -euo pipefail
+          PW="$(head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 24)"
+          echo "::add-mask::$PW"
+          keytool -genkeypair -keystore "$GITHUB_WORKSPACE/release.keystore" \
+            -storetype PKCS12 -alias tahakart -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$PW" -keypass "$PW" \
+            -dname "CN=AM Studios, OU=Taha Kart, O=AM Studios, C=EG"
+          {
+            echo "STK_KEYSTORE=$GITHUB_WORKSPACE/release.keystore"
+            echo "STK_STOREPASS=$PW"
+            echo "STK_ALIAS=tahakart"
+          } >> "$GITHUB_ENV"
+
+      - name: Build APK
+        run: |
+          set -uo pipefail
+          cd android
+          export SDK_PATH="$GITHUB_WORKSPACE/android/android-sdk"
+          export NDK_PATH="$GITHUB_WORKSPACE/android/android-ndk"
+          # release: the debug build carried unstripped libraries and -O0 code, and a
+          # game that ships has to be the optimized one.
+          export BUILD_TYPE=release
+          export PROJECT_VERSION=0.1.0
+          export PROJECT_CODE=1
+          # The delivery build: phones only. The emulator check ran on the two-ABI build
+          # (run 50), which is the same code with x86_64 added, and the apk a phone
+          # downloads should not carry a second copy of every library.
+          export COMPILE_ARCH="arm64-v8a,x86_64"
+          # Only the hub track and one kart: the full asset set spends fifteen minutes in
+          # pngquant alone before the compiler starts, and a first working APK does not need
+          # every track. Widen this once the build is green.
+          # The two racers that ship: طه and عبدالرحمن. No penguin.
+          export KARTS="tux"
+          # Every track the three cups need, fifteen of them. The client does not care
+          # about the download size; the fourth cup is not part of this game and its
+          # definition is removed, so its tracks stay out.
+          export TRACKS="overworld \
+            sandtrack scotland abyss volcano_island hacienda \
+            cornfield_crossing snowtuxpeak ravenbridge_mansion zengarden cocoa_temple \
+            olivermath gran_paradiso_island lighthouse candela_city snowmountain"
+          # 442 MB is not a phone download. Resize textures to 256, which is the size
+          # SuperTuxKart's own Android build uses, recompress them, turn the safe ones
+          # into jpeg and squeeze the audio. The separate pngquant/optipng pass stays
+          # off: it costs thirteen minutes and this pass already recompresses.
+          export DECREASE_QUALITY=1
+          export TEXTURE_SIZE=256
+          export PNG_QUALITY=90
+          export CONVERT_TO_JPG=1
+          export SOUND_QUALITY=48
+          export RUN_OPTIMIZE_SCRIPT=0
+          {
+            echo "=== taha-kart android build"
+            echo "run=${GITHUB_RUN_NUMBER} sha=${GITHUB_SHA} arch=${COMPILE_ARCH} karts=${KARTS} tracks=${TRACKS}"
+            echo "started=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "=== end header"
+          } > /tmp/build.log
+          rc=0
+          ./generate_assets.sh >> /tmp/build.log 2>&1 || rc=$?
+          # The project's own mark for the menu, and the two racers' textures and names.
+          # The authors' copyright and the GPL attribution stay where they are, in the
+          # credits screen and the licence files.
+          python3 branding/apply_branding.py assets
+          # make.sh refuses a release build unless this marker matches PROJECT_VERSION,
+          # and the game looks for it in the extracted data on first run. Writing the file
+          # is not enough: the android asset extractor walks assets/files.txt, which
+          # generate_assets.sh has already written by now, so add the entry as well.
+          touch "assets/data/supertuxkart.${PROJECT_VERSION}"
+          printf 'data/supertuxkart.%s\n' "${PROJECT_VERSION}" >> assets/files.txt
+          sort -o assets/files.txt assets/files.txt
+          echo "rc_generate_assets=$rc" >> /tmp/build.log
+          COMPILE_ARCH=aarch64 ./make_deps.sh >> /tmp/build.log 2>&1 || rc=$?
+          COMPILE_ARCH=x86_64 ./make_deps.sh >> /tmp/build.log 2>&1 || rc=$?
+          # check_error in make_deps.sh ends with a bare "exit", which returns the status
+          # of the echo above it, so a failed dependency build still exits 0.
+          if grep -q "^Error ocurred\.$" /tmp/build.log; then rc=1; fi
+          echo "rc_make_deps=$rc" >> /tmp/build.log
+          # make.sh ends with check_error, which reads the status of the "if" statement above
+          # it, not of gradle, so a gradle failure exits 0 with no APK. Read gradle's own
+          # verdict from the log as well.
+          ./make.sh -j"$(nproc)" >> /tmp/build.log 2>&1 || rc=$?
+          echo "rc_make=$rc" >> /tmp/build.log
+          grep -q "^FAILURE: Build failed" /tmp/build.log && rc=1
+          echo "finished=$(date -u +%Y-%m-%dT%H:%M:%SZ) final_rc=$rc" >> /tmp/build.log
+          echo "generate/make_deps/make rc: $rc"
+          echo "--- apk search"
+          find . -name "*.apk" -printf "%p %s\n" || true
+          echo "--- so search"
+          find . -name "*.so" -printf "%p %s\n" | head -20 || true
+          echo "### errors" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          grep -inE "(^|: )(error|fatal error|Error:)|No such file|No rule to make|rc_[a-z_]+=[1-9]|FAILURE:" /tmp/build.log | tail -40 >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "no error lines" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          echo "### raw tail" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          tail -n 150 /tmp/build.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "no build log" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+
+      - name: Collect APK
+        if: always()
+        run: |
+          mkdir -p /tmp/out && find . -name "*.apk" -exec cp {} /tmp/out/ \; || true
+          ls -l /tmp/out || true
+          if [ -z "$(ls -A /tmp/out 2>/dev/null)" ]; then echo "no apk produced"; exit 1; fi
+
+      - name: Publish the build log to the ci-logs branch
+        if: always()
+        run: |
+          git config user.email "ci@taha-kart.local"
+          git config user.name "taha-kart ci"
+          mkdir -p ci-logs
+          tail -c 400000 /tmp/build.log > ci-logs/build.log 2>/dev/null || echo "no log" > ci-logs/build.log
+          git add -f ci-logs/build.log
+          git commit -m "ci log run=${GITHUB_RUN_NUMBER} sha=${GITHUB_SHA} result=${{ job.status }}" || true
+          git push --force origin HEAD:refs/heads/ci-logs || true
+
+      - name: Upload APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: /tmp/out/*.apk
+          if-no-files-found: warn
+
+      - name: Publish the APK as a prerelease asset
+        # A release asset is the only copy of the APK that can be fetched without a
+        # token, which is how it gets checked and handed over. Prerelease: this is a
+        # test build, not the published game.
+        #
+        # Run 35 failed here with nothing readable without a token, so every attempt now
+        # prints its own output and pushes that output to the ci-publish branch, where it
+        # can be read with git alone.
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          TAG="build-${GITHUB_RUN_NUMBER}"
+          {
+            echo "=== publish ${TAG} at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            ls -l /tmp/out
+            echo "--- gh release create"
+            gh release create "$TAG" /tmp/out/*.apk \
+              --target "${GITHUB_SHA}" \
+              --prerelease \
+              --title "Taha Kart build ${GITHUB_RUN_NUMBER}" \
+              --notes "Automatic build from ${GITHUB_SHA:0:7}. A test build, not a release of the game." 2>&1
+            echo "rc_create=$?"
+            ASSETS=$(gh release view "$TAG" --json assets -q '.assets|length' 2>/dev/null || echo 0)
+            echo "assets=${ASSETS:-0}"
+            if [ "${ASSETS:-0}" = "0" ]; then
+              echo "--- api fallback: create the release"
+              curl -sS -X POST \
+                -H "Authorization: Bearer ${GH_TOKEN}" \
+                -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases" \
+                -d "{\"tag_name\":\"${TAG}\",\"target_commitish\":\"${GITHUB_SHA}\",\"name\":\"Taha Kart build ${GITHUB_RUN_NUMBER}\",\"prerelease\":true,\"body\":\"Automatic build from ${GITHUB_SHA:0:7}. A test build.\"}" 2>&1 | head -60
+              echo "--- api fallback: upload the asset"
+              UP=$(curl -sS -H "Authorization: Bearer ${GH_TOKEN}" \
+                    "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" \
+                    | python3 -c 'import json,sys; print(json.load(sys.stdin).get("upload_url",""))' 2>/dev/null)
+              UP=${UP%%\{*}
+              echo "upload_url=${UP}"
+              if [ -n "$UP" ]; then
+                APK=$(ls /tmp/out/*.apk | head -1)
+                curl -sS -X POST -H "Authorization: Bearer ${GH_TOKEN}" \
+                  -H "Content-Type: application/vnd.android.package-archive" \
+                  --data-binary "@${APK}" \
+                  "${UP}?name=$(basename "$APK")" 2>&1 | head -20
+              fi
+              ASSETS=$(gh release view "$TAG" --json assets -q '.assets|length' 2>/dev/null || echo 0)
+              echo "assets after fallback=${ASSETS:-0}"
+            fi
+            echo "--- final state"
+            gh release view "$TAG" --json tagName,assets 2>&1 || true
+          } 2>&1 | tee /tmp/publish.log
+          # Readable without a token, on its own branch so the build log on ci-logs stays.
+          rm -rf /tmp/plog && mkdir -p /tmp/plog && cd /tmp/plog
+          git init -q .
+          cp /tmp/publish.log .
+          git add -A
+          git -c user.email=ci@taha-kart.local -c user.name="taha-kart ci" commit -q -m "publish log run=${GITHUB_RUN_NUMBER}"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/ci-publish 2>&1 | tail -2
+          # The asset count was set inside the pipeline above, which is a subshell, so it
+          # never reached this line and every successful publish still failed the step.
+          FINAL=$(curl -sS -H "Authorization: Bearer ${GH_TOKEN}" \
+                    "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" \
+                  | python3 -c 'import json,sys; print(len(json.load(sys.stdin).get("assets",[])))' 2>/dev/null || echo 0)
+          echo "assets in the published release: ${FINAL:-0}"
+          test "${FINAL:-0}" != "0"

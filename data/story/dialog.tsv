@@ -1,0 +1,19 @@
+# Taha Kart story: scene, speaker, voice file, text - one line per spoken line.
+# Generated from story.xml by tools/story_to_tsv.py; edit story.xml, not this file.
+intro	طه	intro_1.ogg	بابا عبدالرحمن بيحبني أكتر من أي حاجة، وهو اللي علمني أسوق.
+advice_cup1	عبدالرحمن	advice_cup1_1.ogg	خد القفاز ده. ده بتاعي من زمان.
+advice_cup1	طه	advice_cup1_2.ogg	وانت هتكون فين يابابا؟
+advice_cup1	عبدالرحمن	advice_cup1_3.ogg	هقعد هنا وأشجع فيك.
+advice_cup1	طه	advice_cup1_4.ogg	أنا هكسب عشانك يابابا.
+advice_cup1	عبدالرحمن	advice_cup1_5.ogg	اكسب عشان انت، وأنا مبسوط في الحالتين.
+advice_cup2	عبدالرحمن	advice_cup2_1.ogg	لو تعبت، بصلي وأنا هجري وراك.
+advice_cup2	طه	advice_cup2_2.ogg	مش هخيب ظنك يابابا.
+advice_cup2	عبدالرحمن	advice_cup2_3.ogg	انت عمرك ما خيبت ظني. وأنا مبسوط بيك دلوقتي، مش لما تكسب.
+advice_cup3	عبدالرحمن	advice_cup3_1.ogg	أنا مش عايزك تكسب عشاني.
+advice_cup3	طه	advice_cup3_2.ogg	ليه يابابا؟
+advice_cup3	عبدالرحمن	advice_cup3_3.ogg	عشان انت تستاهل. وأنا فخور بيك.
+between_overworld_1	طه	between_overworld_1_1.ogg	شفتك النهاردة يابابا؟
+between_overworld_1	عبدالرحمن	between_overworld_1_2.ogg	شفتك. كنت بطيء في اللفة التانية، بس آخر لفة كانت أحلى لفة شفتها في حياتي.
+ending	طه	ending_1.ogg	كسبت! وطلعت بابا معايا على المنصة، وحطيت الكأس في إيده هو الأول.
+ending	عبدالرحمن	ending_2.ogg	أنا فخور بيك يا طه.
+ending	طه	ending_3.ogg	بابا بيحبني أكتر من أي حاجة. وأنا كمان بحبه أكتر من أي حاجة.

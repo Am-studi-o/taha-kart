@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Puts the project's own branding over the generated android assets.
+
+Usage: python3 apply_branding.py <assets dir>     (the build runs it from android/)
+
+One racer ships: طه, the game's own Tux kart, unchanged. عبدالرحمن, his father, is
+not a kart at all - he only speaks in the story, so his face is a picture in
+data/gui/icons and never appears on the track or in the kart list.
+Renaming them is a change to the kart.xml name attribute only: the directory name is
+the kart's identity in configs and saves, so it stays as it is, and a real 3D model
+can replace the files in that same directory later without touching any code.
+"""
+import os
+import re
+import shutil
+import sys
+
+assets = sys.argv[1] if len(sys.argv) > 1 else "assets"
+here = os.path.dirname(os.path.abspath(__file__))
+
+KARTS = [
+    # directory, source of the textures (None keeps the game's own), name in the game
+    ("tux", None, "طه"),
+]
+
+for directory, texture_dir, name in KARTS:
+    kart_dir = os.path.join(assets, "data", "karts", directory)
+    if not os.path.isdir(kart_dir):
+        raise SystemExit("missing kart directory: " + kart_dir)
+    if texture_dir is not None:
+        for f in sorted(os.listdir(texture_dir)):
+            if not f.endswith(".png"):
+                continue
+            src = os.path.join(texture_dir, f)
+            dst = os.path.join(assets, "data", "textures", f)
+            if f.startswith("icon-"):
+                dst = os.path.join(kart_dir, f)
+            shutil.copy2(src, dst)
+            print("brand texture:", f, "->", os.path.relpath(dst, assets))
+    kart_xml = os.path.join(kart_dir, "kart.xml")
+    text = open(kart_xml, encoding="utf-8").read()
+    renamed = re.sub(r'(<kart\s+name\s*=\s*")[^"]*(")',
+                     lambda m: m.group(1) + name + m.group(2), text, count=1)
+    if renamed == text:
+        raise SystemExit("could not rename kart in " + kart_xml)
+    open(kart_xml, "w", encoding="utf-8").write(renamed)
+    print("named:", directory, "->", name)
+
+shutil.copy2(os.path.join(here, "am_logo.png"),
+             os.path.join(assets, "data", "gui", "icons", "am_logo.png"))
+print("studio logo copied")
+
+# These are new files, not replacements: the android asset extractor only unpacks
+# what assets/files.txt lists, and generate_assets.sh wrote that list before they
+# existed. Without the entry the device never gets the file.
+files_txt = os.path.join(assets, "files.txt")
+entries = ["data/gui/icons/am_logo.png"]
+
+# The father's face in the story. He is not a kart, so nothing else brings it in.
+baba = os.path.join(here, "baba.png")
+if os.path.exists(baba):
+    shutil.copy2(baba, os.path.join(assets, "data", "gui", "icons", "baba.png"))
+    entries.append("data/gui/icons/baba.png")
+    print("father's portrait copied")
+
+# The boy's face in the story, in the same style as his father's.
+taha = os.path.join(here, "taha.png")
+if os.path.exists(taha):
+    shutil.copy2(taha, os.path.join(assets, "data", "gui", "icons", "taha.png"))
+    entries.append("data/gui/icons/taha.png")
+    print("boy's portrait copied")
+
+lines = open(files_txt, encoding="utf-8").read().splitlines()
+added = False
+for entry in entries:
+    if entry not in lines:
+        lines.append(entry)
+        added = True
+        print("registered in files.txt:", entry)
+if added:
+    lines.sort()
+    open(files_txt, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+
+for target in ("logo.png", "logo_slim.png"):
+    shutil.copy2(os.path.join(here, "logo.png"),
+                 os.path.join(assets, "data", "gui", "icons", target))
+print("logo replaced")
