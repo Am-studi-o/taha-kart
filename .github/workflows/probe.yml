@@ -194,6 +194,10 @@ jobs:
           sleep 4; shot 03-sp-2
           tap 390 300; sleep 10; shot 03-kartselect-1
           sleep 4; shot 03-kartselect-2
+          # the «سواق» card is the first in the row: pick it and confirm, so the
+          # race that follows is driven by our own driver_test kart, not by Tux.
+          tap 187 805; sleep 5; shot 03c-driver-pick
+          tap 1890 819; sleep 8; shot 03d-driver-confirmed
           tap 193 52; sleep 6; shot 03b-back-menu
 
           # Two questions come up over the menu on a first launch, one after the
