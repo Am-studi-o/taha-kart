@@ -27,7 +27,7 @@ if [ -z "$STK_NDK_VERSION" ]; then
     export STK_NDK_VERSION="28.1.13356709"
 fi
 
-export APP_NAME_RELEASE="سباق طاطا"
+export APP_NAME_RELEASE="سباق طاطا ومالك"
 export PACKAGE_NAME_RELEASE="studio.am.tahakart"
 export PACKAGE_CLASS_NAME_RELEASE="studio/am/tahakart"
 export APP_DIR_NAME_RELEASE="tahakart"
@@ -35,7 +35,7 @@ export APP_ICON_RELEASE="$DIRNAME/icon.png"
 export APP_ICON_ADAPTIVE_BG_RELEASE="$DIRNAME/icon_adaptive_bg.png"
 export APP_ICON_ADAPTIVE_FG_RELEASE="$DIRNAME/icon_adaptive_fg.png"
 
-export APP_NAME_BETA="سباق طاطا"
+export APP_NAME_BETA="سباق طاطا ومالك"
 export PACKAGE_NAME_BETA="studio.am.tahakart_beta"
 export PACKAGE_CLASS_NAME_BETA="studio/am/tahakart_beta"
 export APP_DIR_NAME_BETA="tahakart-beta"

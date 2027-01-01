@@ -4,8 +4,8 @@ FONT = "/usr/share/fonts/truetype/noto/NotoKufiArabic-Bold.ttf"
 CREAM = (245, 232, 205, 255)
 GOLD  = (212, 168, 83, 255)
 EDGE  = (25, 22, 20, 235)
-# «سباق طاطا» in logical order: the font stack shapes and orders Arabic itself.
-NAME = "\u0633\u0628\u0627\u0642 \u0637\u0627\u0637\u0627"
+# «سباق طاطا ومالك» in logical order: the font stack shapes and orders Arabic itself.
+NAME = "\u0633\u0628\u0627\u0642 \u0637\u0627\u0637\u0627 \u0648\u0645\u0627\u0644\u0643"
 
 # A wide banner, not a square: the menu gives this image the width of the screen and
 # scales it to fit, so a square mark stayed small in the middle. A banner fills the

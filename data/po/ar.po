@@ -19,7 +19,7 @@
 # Hasan Nahleh <hasanznahleh@mailfence.com>, 2019,2022
 msgid ""
 msgstr ""
-"Project-Id-Version: سباق طاطا\n"
+"Project-Id-Version: سباق طاطا ومالك\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-16 18:58+0200\n"
 "PO-Revision-Date: 2015-02-15 01:58+0000\n"
@@ -41,7 +41,7 @@ msgstr "خطأ في استخراج بيانات اللعبة"
 
 #. I18N: In Android UI, po_extract_error_msg
 msgid "Check remaining device space or reinstall SuperTuxKart."
-msgstr "تحقق من المساحة المتبقية على الجهاز أو أعد تثبيت سباق طاطا."
+msgstr "تحقق من المساحة المتبقية على الجهاز أو أعد تثبيت سباق طاطا ومالك."
 
 #. I18N: In Android UI, po_quit
 #. I18N: ./data/gui/screens/main_menu.stkgui
@@ -836,7 +836,7 @@ msgstr "متمرّس"
 #. I18N: Difficulty
 #: src/race/race_manager.cpp:1319
 msgid "SuperTux"
-msgstr "سباق طاطا‌"
+msgstr "سباق طاطا ومالك‌"
 
 #. I18N: ./data/gui/dialogs/online/server_configuration_dialog.stkgui
 #. I18N: In the server configuration screen
@@ -855,7 +855,7 @@ msgstr "وضع اللعب"
 #. I18N: Multiplayer game mode
 #. I18N: Game mode
 #: src/network/server_config.cpp:265 src/race/race_manager.cpp:1289
-#: net.supertuxkart.سباق طاطا.metainfo.xml:38
+#: net.supertuxkart.سباق طاطا ومالك.metainfo.xml:38
 msgid "Normal Race"
 msgstr "سباق عاديّ"
 
@@ -877,7 +877,7 @@ msgstr "ضدّ الوقت"
 #. I18N: ./data/gui/screens/online/create_server.stkgui
 #. I18N: Multiplayer game mode
 #: src/states_screens/race_setup_screen.cpp:113
-#: net.supertuxkart.سباق طاطا.metainfo.xml:42
+#: net.supertuxkart.سباق طاطا ومالك.metainfo.xml:42
 msgid "Battle"
 msgstr "معركة"
 
@@ -887,7 +887,7 @@ msgstr "معركة"
 #. I18N: Multiplayer game mode
 #. I18N: Game mode
 #: src/network/server_config.cpp:269 src/race/race_manager.cpp:1305
-#: net.supertuxkart.سباق طاطا.metainfo.xml:46
+#: net.supertuxkart.سباق طاطا ومالك.metainfo.xml:46
 msgid "Soccer"
 msgstr "كرة قدم"
 
@@ -1060,7 +1060,7 @@ msgstr "أعدّ سباقًا"
 
 #. I18N: ./data/gui/screens/addons_screen.stkgui
 msgid "SuperTuxKart Addons"
-msgstr "إضافات سباق طاطا"
+msgstr "إضافات سباق طاطا ومالك"
 
 #. I18N: ./data/gui/screens/addons_screen.stkgui
 #. I18N: In addons screen, in the filtering bar, to enable a filter that will
@@ -1369,7 +1369,7 @@ msgstr "احفظ سباق الجائزة الكبرى"
 #. I18N: ./data/gui/screens/help/help6.stkgui
 #. I18N: ./data/gui/screens/help/help7.stkgui
 msgid "SuperTuxKart Help"
-msgstr "مساعدة سباق طاطا"
+msgstr "مساعدة سباق طاطا ومالك"
 
 #. I18N: ./data/gui/screens/help/help1.stkgui
 #. I18N: Tab in help menu
@@ -1529,7 +1529,7 @@ msgstr "* روابط المفاتيح الحالية يمكن رؤيتها/تغ�
 
 #. I18N: ./data/gui/screens/help/help2.stkgui
 msgid "SuperTuxKart features several game modes:"
-msgstr "تدعم سباق طاطا عدة أوضاع للعبة:"
+msgstr "تدعم سباق طاطا ومالك عدة أوضاع للعبة:"
 
 #. I18N: ./data/gui/screens/help/help2.stkgui
 #. I18N: In the help menu
@@ -1750,7 +1750,7 @@ msgstr "إذا تَبِعت عربة أخرى عن قرب لبضع ثوانٍ، 
 #. I18N: ./data/gui/screens/help/help7.stkgui
 #. I18N: In the help menu
 msgid "SuperTuxKart can be played in multiplayer mode online...:"
-msgstr "يمكن تشغيل سباق طاطا في وضع متعدّد اللاعبين عبر الإنترنت...:"
+msgstr "يمكن تشغيل سباق طاطا ومالك في وضع متعدّد اللاعبين عبر الإنترنت...:"
 
 #. I18N: ./data/gui/screens/help/help7.stkgui
 #. I18N: In the help menu
@@ -2111,7 +2111,7 @@ msgstr "بحث المستخدم"
 #. I18N: ./data/gui/screens/options/options_video.stkgui
 #. I18N: ./data/gui/screens/options/user_screen_tab.stkgui
 msgid "SuperTuxKart Options"
-msgstr "خيارات سباق طاطا"
+msgstr "خيارات سباق طاطا ومالك"
 
 #. I18N: ./data/gui/screens/options/options_audio.stkgui
 #. I18N: Section in the settings menu
@@ -2973,7 +2973,7 @@ msgstr "أكملت الإنجاز \"%s\"."
 
 #: src/addons/addons_manager.cpp:113 src/addons/news_manager.cpp:353
 msgid "Failed to connect to the SuperTuxKart add-ons server."
-msgstr "فشل الاتصال بخادوم إضافات سباق طاطا."
+msgstr "فشل الاتصال بخادوم إضافات سباق طاطا ومالك."
 
 #: src/addons/news_manager.cpp:184
 #, c-format
@@ -3833,7 +3833,7 @@ msgstr "%s خرج من اللعبة."
 msgid ""
 "SuperTuxKart may connect to a server to download add-ons and notify you of "
 "updates."
-msgstr "قد يتصل سباق طاطا بخادم لتنزيل الإضافات وإبلاغك بالتحديثات."
+msgstr "قد يتصل سباق طاطا ومالك بخادم لتنزيل الإضافات وإبلاغك بالتحديثات."
 
 #: src/main.cpp:2144
 #, c-format
@@ -3849,7 +3849,7 @@ msgstr "هل تريد تفعيل هذه الميزة؟ (لتغيير هذا ال
 
 #: src/main.cpp:2459
 msgid "Your screen resolution is too low to run STK."
-msgstr "دقة الشاشة منخفضة جدا لتشغيل سباق طاطا."
+msgstr "دقة الشاشة منخفضة جدا لتشغيل سباق طاطا ومالك."
 
 #: src/main.cpp:2510
 msgid ""
@@ -3862,7 +3862,7 @@ msgid ""
 "Your graphics driver appears to be very old. Please check if an update is "
 "available. SuperTuxKart recommends a driver supporting %s or better. The "
 "game will likely still run, but in a reduced-graphics mode."
-msgstr "يبدو أن برنامج تشغيل الرسوميات الخاص بك قديم جدًا. يرجى التحقق مما إذا كان هناك تحديث متاح. توصي سباق طاطا بتعريف يدعم %s أو أفضل. من المحتمل أن تظل اللعبة قيد التشغيل، ولكن في وضع رسوميات منخفضة."
+msgstr "يبدو أن برنامج تشغيل الرسوميات الخاص بك قديم جدًا. يرجى التحقق مما إذا كان هناك تحديث متاح. توصي سباق طاطا ومالك بتعريف يدعم %s أو أفضل. من المحتمل أن تظل اللعبة قيد التشغيل، ولكن في وضع رسوميات منخفضة."
 
 #: src/main_loop.cpp:480 src/network/protocols/client_lobby.cpp:132
 msgid "Server connection timed out."
@@ -4589,7 +4589,7 @@ msgid ""
 "Sorry, an error occurred while contacting the add-ons website. Make sure you"
 " are connected to the Internet and that SuperTuxKart is not blocked by a "
 "firewall"
-msgstr "آسفون، حدث خطأ أثناء الاتّصال بموقع وِبّ الإضافات. تأكّد من اتّصالك بالشّابكة وأن سباق طاطا لا يمنعها جدار نار"
+msgstr "آسفون، حدث خطأ أثناء الاتّصال بموقع وِبّ الإضافات. تأكّد من اتّصالك بالشّابكة وأن سباق طاطا ومالك لا يمنعها جدار نار"
 
 #. I18N: track group name
 #: src/states_screens/arenas_screen.cpp:89
@@ -5231,14 +5231,14 @@ msgid ""
 "SuperTuxKart will download full assets (including high quality textures and "
 "music) for better gaming experience, this will use your mobile data if you "
 "don't have a wifi connection."
-msgstr "ستقوم سباق طاطا بتنزيل الأصول الكاملة (بما في ذلك القوام والموسيقى عالية الجودة) للحصول على تجربة لعب أفضل، وهذا سيستخدم بيانات هاتفك المحمول إذا لم يكن لديك اتصال لاسلكي."
+msgstr "ستقوم سباق طاطا ومالك بتنزيل الأصول الكاملة (بما في ذلك القوام والموسيقى عالية الجودة) للحصول على تجربة لعب أفضل، وهذا سيستخدم بيانات هاتفك المحمول إذا لم يكن لديك اتصال لاسلكي."
 
 #. I18N: In download assets dialog
 #: src/states_screens/dialogs/download_assets.cpp:121
 msgid ""
 "SuperTuxKart will download full assets (including high quality textures and "
 "music) for better gaming experience."
-msgstr "ستنزل سباق طاطا الملفات كاملة (بما في ذلك الشخصيات والمسارات والموسيقى عالية الجودة) للحصول على تجربة لعب أفضل."
+msgstr "ستنزل سباق طاطا ومالك الملفات كاملة (بما في ذلك الشخصيات والمسارات والموسيقى عالية الجودة) للحصول على تجربة لعب أفضل."
 
 #: src/states_screens/dialogs/enter_address_dialog.cpp:42
 msgid ""
@@ -5503,7 +5503,7 @@ msgid ""
 "agree to these terms in order to register an account for STK. If you have "
 "any questions or comments regarding these terms, one of the members of the "
 "development team would gladly assist you."
-msgstr "يرجى قراءة شروط وأحكام سباق طاطا على '%s'. يجب أن توافق على هذه الشروط من أجل تسجيل حساب في سباق طاطا. إذا كانت لديك أي أسئلة أو تعليقات بخصوص هذه الشروط، فسيكون من دواعي سرور أحد أعضاء فريق التطوير مساعدتك."
+msgstr "يرجى قراءة شروط وأحكام سباق طاطا ومالك على '%s'. يجب أن توافق على هذه الشروط من أجل تسجيل حساب في سباق طاطا ومالك. إذا كانت لديك أي أسئلة أو تعليقات بخصوص هذه الشروط، فسيكون من دواعي سرور أحد أعضاء فريق التطوير مساعدتك."
 
 #. I18N: In the Select challenge dialog
 #: src/states_screens/dialogs/select_challenge.cpp:60
@@ -5904,7 +5904,7 @@ msgstr "فضلًا انتظر بينما تُحمّل الإضافات"
 
 #: src/states_screens/main_menu_screen.cpp:718
 msgid "Are you sure you want to quit STK?"
-msgstr "أمتأكد أنك تريد الخروج من سباق طاطا؟"
+msgstr "أمتأكد أنك تريد الخروج من سباق طاطا ومالك؟"
 
 #: src/states_screens/online/create_server_screen.cpp:107
 msgid "Create LAN Server"
@@ -7168,7 +7168,7 @@ msgstr "أنت جاهز لتتسابق! حظًّا موفّقًا!"
 
 #. I18N: Generic name in desktop file entry, summary in AppData and short
 #. description in Google Play
-#: supertuxkart.desktop:3 net.supertuxkart.سباق طاطا.metainfo.xml:7
+#: supertuxkart.desktop:3 net.supertuxkart.سباق طاطا ومالك.metainfo.xml:7
 msgid "A 3D open-source kart racing game"
 msgstr "لعبة سباق سيارات ثلاثية الأبعاد مفتوحة المصدر"
 
@@ -7178,15 +7178,15 @@ msgstr "لعبة سباق سيارات ثلاثية الأبعاد مفتوحة 
 msgid "tux;game;race;"
 msgstr "بطريق؛لعبة؛سباق؛"
 
-#: net.supertuxkart.سباق طاطا.metainfo.xml:9
+#: net.supertuxkart.سباق طاطا ومالك.metainfo.xml:9
 msgid ""
 "Karts. Nitro. Action! SuperTuxKart is a 3D open-source arcade racer with a "
 "variety of characters, tracks, and modes to play. Our aim is to create a "
 "game that is more fun than realistic, and provide an enjoyable experience "
 "for all ages."
-msgstr "شغل العربة. جهز النيترو. انطلق! لعبة سباق طاطا هي لعبة سباق ثلاثية الأبعاد ومفتوحة المصدر، وفيها مجموعة متنوعة من الشخصيات والمسارات وأنماط اللعب. هدفنا ابتكار لعبة ممتعة أكثر من كونها واقعية، وتوفر تجربة ممتعة لجميع الأعمار."
+msgstr "شغل العربة. جهز النيترو. انطلق! لعبة سباق طاطا ومالك هي لعبة سباق ثلاثية الأبعاد ومفتوحة المصدر، وفيها مجموعة متنوعة من الشخصيات والمسارات وأنماط اللعب. هدفنا ابتكار لعبة ممتعة أكثر من كونها واقعية، وتوفر تجربة ممتعة لجميع الأعمار."
 
-#: net.supertuxkart.سباق طاطا.metainfo.xml:12
+#: net.supertuxkart.سباق طاطا ومالك.metainfo.xml:12
 msgid ""
 "We have several tracks with various themes for players to enjoy, from "
 "driving underwater, rural farmlands, jungles or even in space! Try your best"
@@ -7195,7 +7195,7 @@ msgid ""
 "your opponents."
 msgstr "لدينا العديد من المسارات بمواضيع مختلفة ليستمتع بها اللاعبون، من القيادة تحت الماء أو الأراضي الزراعية الريفية أو الأدغال أو حتى في الفضاء! ابذل قصارى جهدك وتجنب العربات الأخرى لأنها قد تتفوق عليك، ولا تأكل الموز! انتبه لكرات البولينج والمكابس وعلكة الفقاعات والكعك التي يريميها خصومك."
 
-#: net.supertuxkart.سباق طاطا.metainfo.xml:15
+#: net.supertuxkart.سباق طاطا ومالك.metainfo.xml:15
 msgid ""
 "You can do a single race against other karts, compete in one of several "
 "Grand Prix, try to beat the high score in time trials on your own, play "
@@ -7204,30 +7204,30 @@ msgid ""
 "your racing skills!"
 msgstr "يمكنك لعب سباق واحد ضد عربات أخرى، أو التنافس في واحدة من العديد من سباقات الجائرة الكبرى، أو محاولة الحصول على وقت سريع في وضع التجربة الزمنية، أو اللعب في وضع المعركة ضد الكمبيوتر أو أصدقائك، والمزيد! لتحدي أكبر، انضم عبر الإنترنت وقابل لاعبين من جميع أنحاء العالم وأثبت مهاراتك في السباق!"
 
-#: net.supertuxkart.سباق طاطا.metainfo.xml:18
+#: net.supertuxkart.سباق طاطا ومالك.metainfo.xml:18
 msgid "This game has no ads."
 msgstr "لا يوجد إعلانات في هذه اللعبة."
 
-#: net.supertuxkart.سباق طاطا.metainfo.xml:21
+#: net.supertuxkart.سباق طاطا ومالك.metainfo.xml:21
 msgid ""
 "This is an unstable version of SuperTuxKart that contains latest "
 "improvements. It is released mainly for testing, to make stable STK as good "
 "as possible."
-msgstr "هذه نسخة غير مستقرة من لعبة سباق طاطا، و تحتوي على أحدث الإضافات. تصدر بشكل أساسي للاختبار، لجعل اللعبة المستقرة جيدة قدر الإمكان."
+msgstr "هذه نسخة غير مستقرة من لعبة سباق طاطا ومالك، و تحتوي على أحدث الإضافات. تصدر بشكل أساسي للاختبار، لجعل اللعبة المستقرة جيدة قدر الإمكان."
 
-#: net.supertuxkart.سباق طاطا.metainfo.xml:24
+#: net.supertuxkart.سباق طاطا ومالك.metainfo.xml:24
 msgid ""
 "This version can be installed in parallel with the stable version on the "
 "device."
 msgstr "يمكن تثبيت هذا الإصدار بالتوازي مع الإصدار الثابت على الجهاز."
 
-#: net.supertuxkart.سباق طاطا.metainfo.xml:27
+#: net.supertuxkart.سباق طاطا ومالك.metainfo.xml:27
 msgid "If you need more stability, consider using the stable version: %s"
 msgstr "إذا كنت بحاجة إلى مزيد من الاستقرار، فكر في استخدام الإصدار الثابت: %s"
 
-#: net.supertuxkart.سباق طاطا.metainfo.xml:49
+#: net.supertuxkart.سباق طاطا ومالك.metainfo.xml:49
 msgid "SuperTuxKart Team"
-msgstr "فريق سباق طاطا"
+msgstr "فريق سباق طاطا ومالك"
 
 #: data/gui/screens/main_menu.stkgui:12
 msgid "Taha's story"
