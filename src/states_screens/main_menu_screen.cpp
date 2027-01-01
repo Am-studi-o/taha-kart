@@ -269,6 +269,9 @@ void MainMenuScreen::onUpdate(float delta)
         StoryScreen::getInstance()->setScenes(intro);
         StoryScreen::getInstance()->setAutoAdvance(true);
         StoryScreen::getInstance()->push();
+        // The menu is no longer the screen being drawn: touching its widgets after
+        // this point is what crashed the game inside LabelWidget::setText.
+        return;
     }
 
 #ifndef SERVER_ONLY
