@@ -177,6 +177,12 @@ jobs:
           # menu icon at screenshot x 490, device x 727.
           timeout 30 adb shell input tap 727 667
           for i in $(seq 1 10); do sleep 6; shot "20-story-$i"; done
+          # The Next button only appears once the line has been read out, so the story
+          # waits for a tap now: press it to reach the father's line.
+          for i in $(seq 1 5); do
+            timeout 30 adb shell input tap 1234 967
+            sleep 7; shot "21-next-$i"
+          done
           timeout 60 adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -i -A3 tahakart \
             > /tmp/shots/activity.txt
           timeout 30 adb shell ps -A 2>/dev/null | tr -d '\r' | grep -i tahakart > /tmp/shots/process.txt
