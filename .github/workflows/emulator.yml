@@ -132,11 +132,9 @@ jobs:
           # acknowledged, and it kept coming back over the game. This setting stops it
           # being shown at all.
           timeout 30 adb shell settings put secure immersive_mode_confirmations confirmed
-          # The picture is recorded, so the software renderer has to keep up: a third of
-          # the pixels the pixel_5 skin has means the film and the menus come out smooth.
-          # Every tap below is the old device point multiplied by 1560/2340 = 0.6667.
-          timeout 30 adb shell wm size 1560x720
-          timeout 30 adb shell wm density 320
+          # The screen keeps the size the skin gives it: every tap point below was
+          # proven on this resolution, and the smaller one moved the buttons enough
+          # that a tap landed beside them.
           timeout 30 adb shell settings put global window_animation_scale 0
           timeout 30 adb shell settings put global transition_animation_scale 0
           timeout 30 adb shell settings put global animator_duration_scale 0
@@ -161,7 +159,7 @@ jobs:
           echo "launch exit: $?"
           cat /tmp/shots/launch.txt
           sleep 45
-          for step in "1019 367" "778 550" "571 541" "633 485"; do
+          for step in "1528 551" "1167 825" "856 811" "949 727"; do
             echo "tap $step"
             timeout 30 adb shell input tap $step
             sleep 18
@@ -172,10 +170,10 @@ jobs:
 
           # --- p2: the story, three lines, then back out to the menu
           rec p2
-          timeout 30 adb shell input tap 485 445
+          timeout 30 adb shell input tap 727 667
           sleep 10
           for i in 1 2 3; do
-            timeout 30 adb shell input tap 822 644
+            timeout 30 adb shell input tap 1234 967
             sleep 9
           done
           sleep 4
@@ -187,18 +185,18 @@ jobs:
           # --- p3: single player, his kart, the race setup, the first cup, the line the
           # father says before it, and the track itself
           rec p3
-          timeout 30 adb shell input tap 697 445
+          timeout 30 adb shell input tap 1046 667
           sleep 9
-          timeout 30 adb shell input tap 1409 608
+          timeout 30 adb shell input tap 2113 912
           sleep 9
-          timeout 30 adb shell input tap 200 528
+          timeout 30 adb shell input tap 300 792
           sleep 9
-          timeout 30 adb shell input tap 301 127
+          timeout 30 adb shell input tap 452 190
           sleep 9
-          timeout 30 adb shell input tap 823 629
+          timeout 30 adb shell input tap 1234 943
           sleep 8
           for i in 1 2 3 4 5; do
-            timeout 30 adb shell input tap 822 644
+            timeout 30 adb shell input tap 1234 967
             sleep 9
           done
           sleep 45
@@ -222,24 +220,15 @@ jobs:
         if: always()
         run: |
           set +e
-          mkdir -p /tmp/vid
-          for f in p1 p2 p3; do
-            [ -s /tmp/shots/$f.mp4 ] || continue
-            ffmpeg -y -loglevel error -i /tmp/shots/$f.mp4 \
-              -vf scale=1280:-2 -c:v libx264 -crf 22 -preset veryfast -pix_fmt yuv420p \
-              -an /tmp/vid/$f.mp4
-            ffmpeg -y -loglevel error -i /tmp/shots/$f.mp4 \
-              -vf "fps=1/2,scale=260:-1,tile=6x6" /tmp/vid/$f-sheet.png 2>/dev/null
-          done
-          ls -l /tmp/vid
           git config user.email "ci@taha-kart.local"
           git config user.name "taha-kart ci"
           git checkout --orphan ci-video 2>/dev/null || git checkout ci-video
           git rm -rf --cached . > /dev/null 2>&1 || true
           rm -rf ci-video-out
           mkdir -p ci-video-out
-          cp /tmp/vid/* ci-video-out/ 2>/dev/null || true
-          cat /tmp/shots/*-duration.txt > ci-video-out/durations.txt 2>/dev/null || true
+          # the files exactly as screenrecord wrote them: no trimming, no re-encode
+          cp /tmp/shots/p1.mp4 /tmp/shots/p2.mp4 /tmp/shots/p3.mp4 ci-video-out/ 2>/dev/null || true
+          ls -l ci-video-out
           echo "run=${GITHUB_RUN_NUMBER}" > ci-video-out/run.txt
           git add -f ci-video-out
           git commit -m "recordings run=${GITHUB_RUN_NUMBER}" || true
