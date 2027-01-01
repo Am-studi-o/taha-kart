@@ -236,7 +236,7 @@ jobs:
           timeout 90 adb logcat -d 2>/dev/null > /tmp/shots/logcat.txt
           grep -E "FATAL|SIGSEGV|ANR" /tmp/shots/logcat.txt | head -20 > /tmp/shots/crashes.txt
           cat /tmp/shots/crashes.txt
-          for f in p1 p2 p3; do
+          for f in p1 p2a p2b p3; do
             ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 \
               /tmp/shots/$f.mp4 > /tmp/shots/$f-duration.txt 2>&1 || true
             echo "$f duration: $(cat /tmp/shots/$f-duration.txt 2>/dev/null)"
@@ -254,7 +254,7 @@ jobs:
           rm -rf ci-video-out
           mkdir -p ci-video-out
           # the files exactly as screenrecord wrote them: no trimming, no re-encode
-          cp /tmp/shots/p1.mp4 /tmp/shots/p2.mp4 /tmp/shots/p3.mp4 ci-video-out/ 2>/dev/null || true
+          cp /tmp/shots/*.mp4 ci-video-out/ 2>/dev/null || true
           ls -l ci-video-out
           echo "run=${GITHUB_RUN_NUMBER}" > ci-video-out/run.txt
           git add -f ci-video-out
