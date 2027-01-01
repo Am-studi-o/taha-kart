@@ -100,7 +100,7 @@ jobs:
           SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           export PATH="$SDK/emulator:$SDK/platform-tools:$PATH"
           emulator -avd taha -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim \
-            -no-snapshot -memory 3072 -partition-size 6144 -skin 1560x720 -cores 4 \
+            -no-snapshot -memory 3072 -partition-size 6144 -cores 4 \
             > /tmp/shots/emu.log 2>&1 &
           EMU_PID=$!
           timeout 30 adb start-server
@@ -138,78 +138,52 @@ jobs:
           cat /tmp/shots/launch.txt
 
           # the film, then the game. The first launch puts its own setup dialogs over
-          # the menu, so they are cleared first; the intro line waits underneath them.
+          # the menu, so they are cleared one at a time, and the screen is photographed
+          # between them: the intro line comes on by itself the moment no dialog is up.
           sleep 40
-          for step in "1019 367" "778 550" "571 541" "633 485"; do
+          for step in "1528 551" "1167 825" "856 811" "949 727"; do
             tap $step
-            sleep 8
+            for i in 1 2 3; do
+              shot "00-intro-a$i"
+              sleep 2
+            done
           done
-          for i in 1 2 3 4 5 6 7; do
-            shot "00-intro-$i"
+          for i in 1 2 3 4 5; do
+            shot "00-intro-b$i"
             sleep 2
           done
           shot 01b-menu
 
           # single player, a track, the first cup, start
-          tap 697 287; sleep 7; shot 02-singleplayer
-          tap 1409 608; sleep 7; shot 03-gp
-          tap 200 528; sleep 7; shot 03b-track
-          case "$MODE" in
-            cup1) CUPX=301 ;;
-            cup2) CUPX=737 ;;
-            cup3) CUPX=1078 ;;
-          esac
-          tap $CUPX 127; sleep 7; shot 04-cupinfo
-          tap 823 629; sleep 5;  shot 05-scene-1
-          sleep 7;  shot 05b-scene-2
-          sleep 7;  shot 05c-scene-3
-          sleep 18; shot 06-race-started
+          tap 1046 430; sleep 8; shot 02-singleplayer
+          tap 2113 912; sleep 8; shot 03-gp
+          tap 300 792; sleep 8; shot 03b-track
+          tap 452 190; sleep 8; shot 04-cupinfo
+          tap 1234 943; sleep 5;  shot 05-scene-1
+          sleep 8;  shot 05b-scene-2
+          sleep 8;  shot 05c-scene-3
+          sleep 22; shot 06-race-started
 
-          # does this pause screen take a tap at all? The resume arrow was the widget
-          # with the glow, so its position is known.
-          sleep 8
+          # the pause screen: does it take a tap at all, and where does the keyboard
+          # focus sit? The resume arrow is the widget with the glow.
+          sleep 10
           timeout 30 adb shell input keyevent 4
-          sleep 6;  shot 07-pause
-          tap 494 287; sleep 6; shot 07b-after-resume-tap
+          sleep 8;  shot 07-pause
+          tap 741 430; sleep 8; shot 07b-after-resume-tap
           timeout 30 adb shell input keyevent 4
-          sleep 6;  shot 07c-pause-again
-          tap 771 524; sleep 10; shot 08-after-giveup-tap
-          timeout 30 adb shell input keyevent 20; sleep 3; shot 08b-nav-down
-          timeout 30 adb shell input keyevent 22; sleep 3; shot 08c-nav-right1
-          timeout 30 adb shell input keyevent 22; sleep 3; shot 08d-nav-right2
-          timeout 30 adb shell input keyevent 23; sleep 8; shot 09-results
-
-          if [ "$MODE" = "cup1" ]; then
-            tap 1170 647; sleep 8;  shot 10-after-continue
-            sleep 12; shot 11-between-1
-            sleep 10; shot 11b-between-2
-            sleep 12; shot 12-race2
-          fi
-
-          if [ "$MODE" = "cup3" ]; then
-            for i in 1 2 3 4 5; do
-              sleep 30; shot "c3-race$i"
-              timeout 30 adb shell input keyevent 4; sleep 6
-              tap 771 524; sleep 10; shot "c3-results$i"
-              tap 1170 647; sleep 8;  shot "c3-next$i"
-            done
-            sleep 16; shot c3-ending-1
-            sleep 10; shot c3-ending-2
-            sleep 10; shot c3-ending-3
-            sleep 12; shot c3-after-ending
-          fi
-
-          # a second launch, with no first-run dialogs in the way: this is where the
-          # intro line is supposed to greet the player before the menu
-          timeout 30 adb shell am force-stop "$PACKAGE"
-          sleep 3
-          timeout 60 adb shell am start -W -n "$PACKAGE/.IntroVideoActivity" \
-            > /tmp/shots/launch2.txt 2>&1
-          for i in 1 2 3 4 5 6 7 8; do
-            sleep 3
-            shot "20-intro2-$i"
+          sleep 8;  shot 07c-pause-again
+          for i in 1 2 3 4 5 6; do
+            timeout 30 adb shell input keyevent 20
+            sleep 4
+            shot "08-nav-$i"
           done
-          sleep 4; shot 21-menu2
+          timeout 30 adb shell input keyevent 66
+          sleep 10; shot 09-enter
+          timeout 30 adb shell input keyevent 66
+          sleep 10; shot 10-enter2
+          sleep 12; shot 11-between-1
+          sleep 10; shot 11b-between-2
+          sleep 12; shot 12-race2
 
           timeout 90 adb logcat -d 2>/dev/null > /tmp/shots/logcat.txt
           grep -E "FATAL|SIGSEGV|ANR" /tmp/shots/logcat.txt | head -20 > /tmp/shots/crashes.txt
