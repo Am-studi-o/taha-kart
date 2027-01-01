@@ -181,6 +181,20 @@ if os.path.exists(taha) and os.path.isdir(tux_dir):
             shutil.copy2(taha, icon_path)
             print("boy's card on his kart icon:", icon.group(1))
 
+# A kart of our own, made in Blender and exported with the official STK add-on.
+# It is the proof that the pipeline works end to end: a human driver in the kart,
+# built here, loaded by the game. The folder comes out of the exporter as it is.
+own_kart = os.path.join(here, "driver", "driver_test")
+if os.path.isdir(own_kart):
+    dest = os.path.join(assets, "data", "karts", "driver_test")
+    if os.path.isdir(dest):
+        shutil.rmtree(dest)
+    shutil.copytree(own_kart, dest)
+    entries.append("data/karts/driver_test/")
+    for f in sorted(os.listdir(own_kart)):
+        entries.append("data/karts/driver_test/" + f)
+    print("own kart added: driver_test")
+
 lines = open(files_txt, encoding="utf-8").read().splitlines()
 added = False
 for entry in entries:
