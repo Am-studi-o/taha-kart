@@ -36,6 +36,9 @@ jobs:
       - name: The archive, from its two parts
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # No checkout here, so gh cannot work out the repository from a git
+          # remote: name it.
+          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           exec > >(tee -a /tmp/build.log) 2>&1
