@@ -545,7 +545,7 @@ void RaceGUIBase::updateRaceVoices(float dt)
         m_race_voices_crash = true;
         voices->say("taha_crashes");
         if (malek != NULL &&
-            (player->getXYZ() - malek->getXYZ()).length2() < 144.0f)
+            (player->getXYZ() - malek->getXYZ()).length2_2d() < 144.0f)
         {
             voices->say("after_contact");
             voices->say("malek_nearly_hit");
