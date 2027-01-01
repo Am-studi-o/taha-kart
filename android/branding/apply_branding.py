@@ -108,7 +108,14 @@ if os.path.isdir(tux_dir):
         else:
             print("the kart names no icon file")
     print("friend's kart added: malek")
-    for root, _dirs, names in os.walk(malek_dir):
+    # Every directory has to be in files.txt as well, not only the files: the
+    # android extractor creates the folders it is told about and nothing deeper,
+    # so a kart folder missing from the list stops the game at startup with
+    # "Couldn't create a file: .../data/karts/malek/engine.png".
+    entries.append(os.path.relpath(malek_dir, assets))
+    for root, dirs, names in os.walk(malek_dir):
+        for d in sorted(dirs):
+            entries.append(os.path.relpath(os.path.join(root, d), assets))
         for f in sorted(names):
             path = os.path.join(root, f)
             entries.append(os.path.relpath(path, assets))
