@@ -610,8 +610,7 @@ void RaceResultGUI::eventCallback(GUIEngine::Widget* widget,
                 // is done, and so does the last race.
                 const std::string gp_id = RaceManager::get()->getGrandPrix().getId();
                 const int track_number  = RaceManager::get()->getTrackNumber();
-                const int track_count   =
-                    (int)RaceManager::get()->getGrandPrix().getTrackCount();
+                const int track_count   = RaceManager::get()->getNumOfTracks();
                 std::string scene;
                 if (gp_id.size() > 1 && gp_id[0] == '1' && track_number == 0)
                     scene = "between_overworld_1";
