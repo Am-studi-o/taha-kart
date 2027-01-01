@@ -474,13 +474,17 @@ void StoryScreen::onDraw(float dt)
     title_font->setBlackBorder(true);
     title_font->setScale(1.45f);
 
-    // The speaker, larger than the line, above it.
+    // The speaker, larger than the line, above it. Set in the same face as the line:
+    // the title face is heavier than it is clear, and a short name in it reads badly at
+    // the size of a phone screen.
     const core::stringw speaker = StringUtils::utf8ToWide(lines[m_index].m_speaker);
-    const s32 speaker_h = (s32)title_font->getDimension(speaker.c_str()).Height;
-    title_font->draw(speaker,
+    text_font->setScale(body_scale * 1.15f);
+    const s32 speaker_h = (s32)text_font->getDimension(speaker.c_str()).Height;
+    text_font->draw(speaker,
                      core::rect<s32>(text_left, panel_top + (s32)(h * 0.012f),
                                      text_right, panel_top + (s32)(h * 0.012f) + speaker_h),
                      white, true, false, NULL);
+    text_font->setScale(body_scale);
 
     // The line, wrapped to the space beside the face.
     // A dark halo drawn round every letter, then the letter on top: the font has no bold
