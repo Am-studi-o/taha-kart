@@ -47,6 +47,43 @@ for directory, texture_dir, name in KARTS:
     open(kart_xml, "w", encoding="utf-8").write(renamed)
     print("named:", directory, "->", name)
 
+# The rest of the field, each with the boy's own name for him and his card on the
+# icon the race list and the kart picker show. Nothing here is recoloured: a card
+# is a picture of a character, not a texture of a kart, and tinting it turns the
+# face green. A kart the assets do not carry is skipped with a line in the log
+# rather than failing the build, because the roster is the assets' business.
+OTHERS = [
+    ("wilber",  "card_semsem.png", "سيد لحمه"),
+    ("gnu",     "card_jenno.png",  "شيكا"),
+    ("konqi",   "card_konki.png",  "زعبول"),
+    ("beastie", "card_beasty.png", "زغلول"),
+]
+
+for directory, card, name in OTHERS:
+    kart_dir = os.path.join(assets, "data", "karts", directory)
+    if not os.path.isdir(kart_dir):
+        print("no kart directory, skipped:", directory)
+        continue
+    kart_xml = os.path.join(kart_dir, "kart.xml")
+    text = open(kart_xml, encoding="utf-8").read()
+    renamed = re.sub(r'(<kart\s+name\s*=\s*")[^"]*(")',
+                     lambda m: m.group(1) + name + m.group(2), text, count=1)
+    if renamed == text:
+        print("could not rename kart, skipped:", directory)
+        continue
+    open(kart_xml, "w", encoding="utf-8").write(renamed)
+    icon = (re.search(r'icon-file\s+value\s*=\s*"([^"]+)"', renamed) or
+            re.search(r'icon-file\s*=\s*"([^"]+)"', renamed))
+    card_path = os.path.join(here, card)
+    if icon and os.path.exists(card_path):
+        icon_path = os.path.join(kart_dir, icon.group(1))
+        if os.path.exists(icon_path):
+            shutil.copy2(card_path, icon_path)
+            print("card on the race icon:", directory, icon.group(1), "->", name)
+        else:
+            print("icon file not found for", directory, icon.group(1))
+    print("named:", directory, "->", name)
+
 shutil.copy2(os.path.join(here, "am_logo.png"),
              os.path.join(assets, "data", "gui", "icons", "am_logo.png"))
 print("studio logo copied")
