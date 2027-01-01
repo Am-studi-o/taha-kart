@@ -215,22 +215,29 @@ void StoryScreen::playVoice(const std::string &audio)
 }   // playVoice
 
 // ----------------------------------------------------------------------------
-/** The speaker's face is the icon of the kart that racer drives, so the screen
- *  needs no new art and the characters stay exactly the game's own. */
+/** Taha's face is the face of the kart he drives, so the two can never disagree.
+ *  His father does not race at all, so his face is a picture of its own that lives
+ *  beside the game's icons; with no picture the line is simply read as text. */
 void StoryScreen::setPortrait(const std::string &speaker)
 {
     m_portrait = NULL;
-    const char *ident = NULL;
-    if (speaker == "\xd8\xb7\xd9\x87")                 ident = "tux";             // طه
-    else if (speaker == "\xd8\xb9\xd8\xa8\xd8\xaf\xd8\xa7\xd9\x84\xd8\xb1\xd8\xad\xd9\x85\xd9\x86")
-                                                          ident = "sara_the_wizard";  // عبدالرحمن
-    if (ident == NULL) return;
 
-    const KartProperties *kp = kart_properties_manager->getKart(ident);
-    if (kp == NULL) return;
-    const std::string icon = kp->getAbsoluteIconFile();
-    if (icon.empty()) return;
-    m_portrait = irr_driver->getTexture(icon);
+    if (speaker == "\xd8\xb7\xd9\x87")                 // طه
+    {
+        const KartProperties *kp = kart_properties_manager->getKart("tux");
+        if (kp == NULL) return;
+        const std::string icon = kp->getAbsoluteIconFile();
+        if (icon.empty()) return;
+        m_portrait = irr_driver->getTexture(icon);
+        return;
+    }
+
+    if (speaker == "\xd8\xb9\xd8\xa8\xd8\xaf\xd8\xa7\xd9\x84\xd8\xb1\xd8\xad\xd9\x85\xd9\x86")
+    {                                                    // عبدالرحمن
+        const std::string file = file_manager->getAsset("gui/icons/baba.png");
+        if (file.empty() || !file_manager->fileExists(file)) return;
+        m_portrait = irr_driver->getTexture(file);
+    }
 }   // setPortrait
 
 // ----------------------------------------------------------------------------
