@@ -129,6 +129,9 @@ KartModel::KartModel(bool is_master)
     m_kart       = NULL;
     m_mesh       = NULL;
     m_hat_mesh   = NULL;
+    m_driver_mesh = NULL;
+    m_driver_node = NULL;
+    m_driver_scale = 1.0f;
     m_hat_location = NULL;
 
     for(unsigned int i=0; i<4; i++)
@@ -232,6 +235,14 @@ void KartModel::loadInfo(const XMLNode &node)
             std::string kart_dir = StringUtils::getPath(node.getFilename())+"/";
             loadHeadlights(*headlights_node, kart_dir);
         }
+        if (const XMLNode* driver_node = node.getNode("driver-model"))
+        {
+            // <driver-model file="taha.spm" position="0 0.24 -0.10" scale="0.72"/>
+            driver_node->get("file",     &m_driver_file);
+            driver_node->get("position", &m_driver_position);
+            driver_node->get("rotation", &m_driver_rotation);
+            driver_node->get("scale",    &m_driver_scale);
+        }
         if (const XMLNode* hat_node = node.getNode("hat"))
         {
             core::vector3df position, rotation, scale;
@@ -261,6 +272,11 @@ KartModel::~KartModel()
     // We clean up the entry from irrlicht's mesh cache.
     // There are 2 references when only one hat mesh associated with
     // a kart remains, it will be cleaned up and should not be dropped here.
+    if (m_driver_mesh && m_driver_mesh->getReferenceCount() == 2)
+    {
+        irr_driver->dropAllTextures(m_driver_mesh);
+        irr_driver->removeMeshFromCache(m_driver_mesh);
+    }
     if (m_hat_mesh && m_hat_mesh->getReferenceCount() == 2)
     {
         irr_driver->dropAllTextures(m_hat_mesh);
@@ -600,6 +616,39 @@ scene::ISceneNode* KartModel::attachModel(bool animated_models, bool human_playe
     }
 
     return node;
+    if (!m_driver_file.empty())
+    {
+        // The driver models live with the game's other models, so the same
+        // lookup the hat uses finds them and their texture.
+        file_manager->pushTextureSearchPath
+            (file_manager->getAsset(FileManager::MODEL, ""), "models");
+        m_driver_mesh = irr_driver->getAnimatedMesh
+            (file_manager->getAsset(FileManager::MODEL, m_driver_file));
+        if (m_driver_mesh != NULL)
+        {
+            m_driver_node = irr_driver->addAnimatedMesh(m_driver_mesh, "driver",
+                node, getRenderInfo());
+            if (m_driver_node != NULL)
+            {
+                m_driver_node->setPosition(m_driver_position);
+                m_driver_node->setRotation(m_driver_rotation);
+                m_driver_node->setScale(core::vector3df(m_driver_scale));
+                // Frame 10 of the driver's own animation is the straight,
+                // driving pose: the rest is steering, winning, losing and a crash.
+                m_driver_node->setFrameLoop(10, 10);
+                m_driver_node->setAnimationSpeed(0.0f);
+                m_driver_node->setLoopMode(false);
+                Log::info("KartModel", "Driver model %s is in the kart.",
+                          m_driver_file.c_str());
+            }
+        }
+        else
+        {
+            Log::warn("KartModel", "Could not load the driver model %s.",
+                      m_driver_file.c_str());
+        }
+        file_manager->popTextureSearchPath();
+    }
 }   // attachModel
 
 // ----------------------------------------------------------------------------
@@ -1263,6 +1312,30 @@ void KartModel::setDefaultSuspension()
 void KartModel::update(float dt, float distance, float steer, float speed,
                        float current_lean_angle, int gt_replay_index)
 {
+    // The boy in the kart turns with the steering, throws his hands up when the
+    // race is won, slumps when it is lost and shakes when the kart is hit.
+    if (m_driver_node != NULL)
+    {
+        int frame = 10;
+        if (m_kart != NULL)
+        {
+            if (m_kart->getKartAnimation() != NULL)
+                frame = 70;                       // 65..75: the hit
+            else if (m_kart->hasFinishedRace())
+                frame = m_kart->getPosition() == 1 ? 30 : 50;   // win / lose
+        }
+        if (frame == 10)
+        {
+            if (steer < -0.15f)      frame = 0;   // turning left
+            else if (steer > 0.15f)  frame = 20;  // turning right
+        }
+        if (m_driver_node->getEndFrame() != (irr::u32)frame)
+        {
+            m_driver_node->setFrameLoop(frame, frame);
+            m_driver_node->setAnimationSpeed(0.0f);
+        }
+    }
+
     core::vector3df wheel_steer(0, steer*30.0f, 0);
 
     for(unsigned int i=0; i<4; i++)

@@ -94,6 +94,17 @@ if os.path.isdir(tux_dir):
     if renamed == text:
         raise SystemExit("could not rename the friend's kart in " + malek_xml)
     open(malek_xml, "w", encoding="utf-8").write(renamed)
+    # The boy himself sits in the kart, as a driver model of his own.
+    driver = os.path.join(here, "models", "taha.spm")
+    if os.path.exists(driver):
+        driver_xml = ('\n  <driver-model file="taha.spm" '
+                      'position="0 0.24 -0.10" scale="0.72"/>')
+        text = open(malek_xml, encoding="utf-8").read()
+        if "driver-model" not in text:
+            text = text.replace("</kart>", driver_xml + "\n</kart>", 1)
+            open(malek_xml, "w", encoding="utf-8").write(text)
+            print("friend's driver model added")
+
     # His own face on the icon the race list shows, once the picture is here: the
     # kart keeps the model it was built from, the icon file it names is replaced.
     if os.path.exists(malek):
@@ -127,6 +138,29 @@ if os.path.isdir(tux_dir):
             entries.append(os.path.relpath(path, assets))
 else:
     print("no tux kart to build the friend's kart from")
+
+# The three models of the family, in the game's model folder: the two drivers and
+# the father who guides from the menu.
+models_src = os.path.join(here, "models")
+models_dst = os.path.join(assets, "data", "models")
+if os.path.isdir(models_src):
+    if not os.path.isdir(models_dst):
+        os.makedirs(models_dst)
+    entries.append("data/models/")
+    for f in sorted(os.listdir(models_src)):
+        shutil.copy2(os.path.join(models_src, f), os.path.join(models_dst, f))
+        entries.append("data/models/" + f)
+    print("the family's models copied")
+
+# And the boy drives his own kart: the same tag, the same model.
+tux_xml = os.path.join(tux_dir, "kart.xml")
+if os.path.exists(tux_xml) and os.path.exists(os.path.join(here, "models", "taha.spm")):
+    text = open(tux_xml, encoding="utf-8").read()
+    if "driver-model" not in text:
+        text = text.replace("</kart>",
+            '\n  <driver-model file="taha.spm" position="0 0.24 -0.10" scale="0.72"/>\n</kart>', 1)
+        open(tux_xml, "w", encoding="utf-8").write(text)
+        print("the boy's driver model added")
 
 lines = open(files_txt, encoding="utf-8").read().splitlines()
 added = False

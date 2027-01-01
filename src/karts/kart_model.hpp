@@ -280,6 +280,15 @@ private:
     /** The mesh for the seasonal hat. */
     scene::IAnimatedMesh* m_hat_mesh;
 
+    /** The driver that sits in the kart, if the kart names one in its xml: a
+     *  model of the boy himself rather than the character built into the kart. */
+    std::string                    m_driver_file;
+    core::vector3df                m_driver_position;
+    core::vector3df                m_driver_rotation;
+    float                          m_driver_scale;
+    scene::IAnimatedMesh*          m_driver_mesh;
+    scene::IAnimatedMeshSceneNode* m_driver_node;
+
     /** Name of the bone for hat attachment. */
     std::string m_hat_bone;
 
