@@ -268,6 +268,10 @@ void RaceVoices::draw()
                   (int)dim.Width, (int)dim.Height, left, top);
     }
 
+    // A little larger than the race HUD's own text: this is the line the boy is
+    // meant to read, and the panel behind it is big enough to hold it.
+    font->setScale(1.2f);
+
     if (!speaker.empty())
     {
         font->draw(speaker,
@@ -279,5 +283,6 @@ void RaceVoices::draw()
                                top + height * 3),
                video::SColor(255, 255, 255, 255), true, false, NULL);
 
+    font->setScale(1.0f);
     font->setBlackBorder(false);
 }   // draw
