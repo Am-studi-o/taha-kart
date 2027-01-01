@@ -1,6 +1,6 @@
 name: probe
 
-# Separate from the build on purpose: this takes a published apk and only tries to
+# build-98 (5736c66): the client's own cards, the penguins, the racer names.
 # install and start it, so an attempt costs minutes instead of an hour. Every adb call
 # is wrapped in a timeout: without one, a device that never appears blocks the job.
 on:
@@ -15,8 +15,8 @@ env:
   # The apk comes straight from the build run's artifact: a run whose release upload
   # failed still has a good apk there, and waiting for the release just to look at the
   # game costs an hour. The release url stays as the fallback.
-  BUILD_RUN_ID: 53172904033
-  APK_URL: https://github.com/Am-studi-o/taha-kart/releases/download/build-25/android-release.apk
+  BUILD_RUN_ID: 53186272671
+  APK_URL: https://github.com/Am-studi-o/taha-kart/releases/download/build-98/android-release.apk
   PACKAGE: studio.am.tahakart
   MODE: cup1
 
