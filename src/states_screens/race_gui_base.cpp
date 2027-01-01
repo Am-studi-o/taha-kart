@@ -483,7 +483,7 @@ void RaceGUIBase::updateRaceVoices(float dt)
     voices->update(dt);
 
     World *world = World::getWorld();
-    if (world == NULL || world->isGamePaused()) return;
+    if (world == NULL) return;
     if (world->getPhase() != World::RACE_PHASE) return;
 
     AbstractKart *player = world->getLocalPlayerKart(0);
@@ -545,7 +545,7 @@ void RaceGUIBase::updateRaceVoices(float dt)
         m_race_voices_crash = true;
         voices->say("taha_crashes");
         if (malek != NULL &&
-            (player->getXYZ() - malek->getXYZ()).length2() < 12.0f * 12.0f)
+            (player->getXYZ() - malek->getXYZ()).length2() < 144.0f)
         {
             voices->say("after_contact");
             voices->say("malek_nearly_hit");
