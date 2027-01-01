@@ -10,7 +10,7 @@ NAME = "\u0633\u0628\u0627\u0642 \u0637\u0627\u0637\u0627"
 # A wide banner, not a square: the menu gives this image the width of the screen and
 # scales it to fit, so a square mark stayed small in the middle. A banner fills the
 # width and the name reads across the top the way the client asked for.
-W, H = 1600, 420
+W, H = 2000, 400
 img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 d = ImageDraw.Draw(img)
 
@@ -18,14 +18,14 @@ size = 40
 while True:
     font = ImageFont.truetype(FONT, size)
     box = d.textbbox((0, 0), NAME, font=font)
-    if box[2] - box[0] > W * 0.94 or box[3] - box[1] > H * 0.62:
+    if box[2] - box[0] > W * 0.92 or box[3] - box[1] > H * 0.66:
         break
     size += 4
 font = ImageFont.truetype(FONT, size - 4)
 box = d.textbbox((0, 0), NAME, font=font)
 w, h = box[2] - box[0], box[3] - box[1]
 x = (W - w) / 2 - box[0]
-y = H * 0.34 - h / 2 - box[1]
+y = (H - h) / 2 - box[1]
 
 # a dark edge under the letters, so the name holds up on the pale squares of the
 # chequered background as well as the dark ones
