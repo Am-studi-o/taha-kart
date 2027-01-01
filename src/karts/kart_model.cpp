@@ -132,7 +132,6 @@ KartModel::KartModel(bool is_master)
     m_driver_mesh = NULL;
     m_driver_node = NULL;
     m_driver_scale = 1.0f;
-    m_face_texture = NULL;
     m_face_node = NULL;
     m_face_scale = 0.8f;
     m_hat_location = NULL;
@@ -629,31 +628,24 @@ scene::ISceneNode* KartModel::attachModel(bool animated_models, bool human_playe
     if (!m_face_file.empty())
     {
         // A billboard turns with the kart but always faces the camera, so the face
-        // is never seen edge on and never squashed.
-        file_manager->pushTextureSearchPath
-            (file_manager->getAsset(FileManager::MODEL, ""), "models");
-        m_face_texture = irr_driver->getTexture
-            (file_manager->getAsset(FileManager::MODEL, m_face_file));
-        file_manager->popTextureSearchPath();
-        if (m_face_texture != NULL)
+        // is never seen edge on and never squashed. addBillboard is the game's own
+        // way of making one, material and all.
+        const std::string face_path =
+            file_manager->getAsset(FileManager::MODEL, m_face_file);
+        if (!face_path.empty() && file_manager->fileExists(face_path))
         {
-            const f32 size = m_face_scale;
-            m_face_node = irr_driver->getVideoDriver()->addBillboardSceneNode(
-                node, core::dimension2d<f32>(size, size), m_face_position);
+            m_face_node = irr_driver->addBillboard(
+                core::dimension2df(m_face_scale, m_face_scale), face_path, node);
             if (m_face_node != NULL)
             {
-                m_face_node->setMaterialTexture(0, m_face_texture);
-                m_face_node->setMaterialType(
-                    video::EMT_TRANSPARENT_ALPHA_CHANNEL);
-                m_face_node->setMaterialFlag(video::EMF_LIGHTING, false);
-                m_face_node->setMaterialFlag(video::EMF_ZWRITE_ENABLE, false);
+                m_face_node->setPosition(m_face_position);
                 Log::info("KartModel", "The driver's face %s is in the kart.",
                           m_face_file.c_str());
             }
         }
         else
         {
-            Log::warn("KartModel", "Could not load the driver's face %s.",
+            Log::warn("KartModel", "Could not find the driver's face %s.",
                       m_face_file.c_str());
         }
     }

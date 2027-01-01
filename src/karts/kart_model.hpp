@@ -25,8 +25,6 @@
 #include <vector>
 
 #include <IAnimatedMeshSceneNode.h>
-#include <IBillboardSceneNode.h>
-#include <ITexture.h>
 namespace irr
 {
     namespace scene { class IAnimatedMesh; class IMesh;
@@ -296,8 +294,7 @@ private:
     std::string             m_face_file;
     core::vector3df         m_face_position;
     float                   m_face_scale;
-    video::ITexture*        m_face_texture;
-    scene::IBillboardSceneNode* m_face_node;
+    scene::ISceneNode*      m_face_node;
 
     /** Name of the bone for hat attachment. */
     std::string m_hat_bone;
