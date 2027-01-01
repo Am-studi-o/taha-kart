@@ -162,7 +162,7 @@ jobs:
           # The delivery build: phones only. The emulator check ran on the two-ABI build
           # (run 50), which is the same code with x86_64 added, and the apk a phone
           # downloads should not carry a second copy of every library.
-          export COMPILE_ARCH="arm64-v8a"
+          export COMPILE_ARCH="arm64-v8a,x86_64"
           # Only the hub track and one kart: the full asset set spends fifteen minutes in
           # pngquant alone before the compiler starts, and a first working APK does not need
           # every track. Widen this once the build is green.

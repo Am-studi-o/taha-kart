@@ -366,9 +366,12 @@ void StoryScreen::onDraw(float dt)
     const s32 w = (s32)size.Width;
     const s32 h = (s32)size.Height;
 
-    // The panel sits low, wide, and dark enough for white words on any track.
-    const s32 panel_top = (s32)(h * 0.58f);
-    const s32 panel_bottom = (s32)(h * 0.95f);
+    // The panel sits low, wide, and dark enough for white words on any track. It stops
+    // above the Next button: everything drawn here lands on top of the widgets, so a
+    // panel that reached the bottom of the screen painted over the button and left it
+    // looking washed out.
+    const s32 panel_top = (s32)(h * 0.56f);
+    const s32 panel_bottom = (s32)(h * 0.84f);
     GL32_draw2DRectangle(video::SColor(180, 8, 8, 10),
                          core::rect<s32>((s32)(w * 0.03f), panel_top,
                                          (s32)(w * 0.97f), panel_bottom));
