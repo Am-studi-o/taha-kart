@@ -17,7 +17,7 @@
   <scene id="advice_cup2" when="before_cup" cup="cup2">
     <line speaker="عبدالرحمن" audio="advice_cup2_1.ogg">لو تعبت، بصلي وأنا هجري وراك.</line>
     <line speaker="طه" audio="advice_cup2_2.ogg">مش هخيب ظنك يابابا.</line>
-    <line speaker="عبدالرحمن" audio="advice_cup2_3.ogg">انت عمرك ما خيبتني. وأنا مبسوط بيك دلوقتي، مش لما تكسب.</line>
+    <line speaker="عبدالرحمن" audio="advice_cup2_3.ogg">انت عمرك ما خيبت ظني. وأنا مبسوط بيك دلوقتي، مش لما تكسب.</line>
   </scene>
   <scene id="advice_cup3" when="before_cup" cup="cup3">
     <line speaker="عبدالرحمن" audio="advice_cup3_1.ogg">أنا مش عايزك تكسب عشاني.</line>
