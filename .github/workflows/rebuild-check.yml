@@ -38,6 +38,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          exec > >(tee -a /tmp/build.log) 2>&1
+          set -x
           TAG=$(gh release list --limit 60 --json tagName --jq '[.[]|select(.tagName|startswith("source-"))][0].tagName')
           echo "release: $TAG"
           mkdir -p /tmp/dl
