@@ -19,7 +19,7 @@
 # Hasan Nahleh <hasanznahleh@mailfence.com>, 2019,2022
 msgid ""
 msgstr ""
-"Project-Id-Version: SuperTuxKart\n"
+"Project-Id-Version: سباق طاطا\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-16 18:58+0200\n"
 "PO-Revision-Date: 2015-02-15 01:58+0000\n"
@@ -855,7 +855,7 @@ msgstr "وضع اللعب"
 #. I18N: Multiplayer game mode
 #. I18N: Game mode
 #: src/network/server_config.cpp:265 src/race/race_manager.cpp:1289
-#: net.supertuxkart.SuperTuxKart.metainfo.xml:38
+#: net.supertuxkart.سباق طاطا.metainfo.xml:38
 msgid "Normal Race"
 msgstr "سباق عاديّ"
 
@@ -877,7 +877,7 @@ msgstr "ضدّ الوقت"
 #. I18N: ./data/gui/screens/online/create_server.stkgui
 #. I18N: Multiplayer game mode
 #: src/states_screens/race_setup_screen.cpp:113
-#: net.supertuxkart.SuperTuxKart.metainfo.xml:42
+#: net.supertuxkart.سباق طاطا.metainfo.xml:42
 msgid "Battle"
 msgstr "معركة"
 
@@ -887,7 +887,7 @@ msgstr "معركة"
 #. I18N: Multiplayer game mode
 #. I18N: Game mode
 #: src/network/server_config.cpp:269 src/race/race_manager.cpp:1305
-#: net.supertuxkart.SuperTuxKart.metainfo.xml:46
+#: net.supertuxkart.سباق طاطا.metainfo.xml:46
 msgid "Soccer"
 msgstr "كرة قدم"
 
@@ -7168,7 +7168,7 @@ msgstr "أنت جاهز لتتسابق! حظًّا موفّقًا!"
 
 #. I18N: Generic name in desktop file entry, summary in AppData and short
 #. description in Google Play
-#: supertuxkart.desktop:3 net.supertuxkart.SuperTuxKart.metainfo.xml:7
+#: supertuxkart.desktop:3 net.supertuxkart.سباق طاطا.metainfo.xml:7
 msgid "A 3D open-source kart racing game"
 msgstr "لعبة سباق سيارات ثلاثية الأبعاد مفتوحة المصدر"
 
@@ -7178,7 +7178,7 @@ msgstr "لعبة سباق سيارات ثلاثية الأبعاد مفتوحة 
 msgid "tux;game;race;"
 msgstr "بطريق؛لعبة؛سباق؛"
 
-#: net.supertuxkart.SuperTuxKart.metainfo.xml:9
+#: net.supertuxkart.سباق طاطا.metainfo.xml:9
 msgid ""
 "Karts. Nitro. Action! SuperTuxKart is a 3D open-source arcade racer with a "
 "variety of characters, tracks, and modes to play. Our aim is to create a "
@@ -7186,7 +7186,7 @@ msgid ""
 "for all ages."
 msgstr "شغل العربة. جهز النيترو. انطلق! لعبة سوبرتكس‌كارت هي لعبة سباق ثلاثية الأبعاد ومفتوحة المصدر، وفيها مجموعة متنوعة من الشخصيات والمسارات وأنماط اللعب. هدفنا ابتكار لعبة ممتعة أكثر من كونها واقعية، وتوفر تجربة ممتعة لجميع الأعمار."
 
-#: net.supertuxkart.SuperTuxKart.metainfo.xml:12
+#: net.supertuxkart.سباق طاطا.metainfo.xml:12
 msgid ""
 "We have several tracks with various themes for players to enjoy, from "
 "driving underwater, rural farmlands, jungles or even in space! Try your best"
@@ -7195,7 +7195,7 @@ msgid ""
 "your opponents."
 msgstr "لدينا العديد من المسارات بمواضيع مختلفة ليستمتع بها اللاعبون، من القيادة تحت الماء أو الأراضي الزراعية الريفية أو الأدغال أو حتى في الفضاء! ابذل قصارى جهدك وتجنب العربات الأخرى لأنها قد تتفوق عليك، ولا تأكل الموز! انتبه لكرات البولينج والمكابس وعلكة الفقاعات والكعك التي يريميها خصومك."
 
-#: net.supertuxkart.SuperTuxKart.metainfo.xml:15
+#: net.supertuxkart.سباق طاطا.metainfo.xml:15
 msgid ""
 "You can do a single race against other karts, compete in one of several "
 "Grand Prix, try to beat the high score in time trials on your own, play "
@@ -7204,28 +7204,28 @@ msgid ""
 "your racing skills!"
 msgstr "يمكنك لعب سباق واحد ضد عربات أخرى، أو التنافس في واحدة من العديد من سباقات الجائرة الكبرى، أو محاولة الحصول على وقت سريع في وضع التجربة الزمنية، أو اللعب في وضع المعركة ضد الكمبيوتر أو أصدقائك، والمزيد! لتحدي أكبر، انضم عبر الإنترنت وقابل لاعبين من جميع أنحاء العالم وأثبت مهاراتك في السباق!"
 
-#: net.supertuxkart.SuperTuxKart.metainfo.xml:18
+#: net.supertuxkart.سباق طاطا.metainfo.xml:18
 msgid "This game has no ads."
 msgstr "لا يوجد إعلانات في هذه اللعبة."
 
-#: net.supertuxkart.SuperTuxKart.metainfo.xml:21
+#: net.supertuxkart.سباق طاطا.metainfo.xml:21
 msgid ""
 "This is an unstable version of SuperTuxKart that contains latest "
 "improvements. It is released mainly for testing, to make stable STK as good "
 "as possible."
 msgstr "هذه نسخة غير مستقرة من لعبة سوبرتكس‌كارت، و تحتوي على أحدث الإضافات. تصدر بشكل أساسي للاختبار، لجعل اللعبة المستقرة جيدة قدر الإمكان."
 
-#: net.supertuxkart.SuperTuxKart.metainfo.xml:24
+#: net.supertuxkart.سباق طاطا.metainfo.xml:24
 msgid ""
 "This version can be installed in parallel with the stable version on the "
 "device."
 msgstr "يمكن تثبيت هذا الإصدار بالتوازي مع الإصدار الثابت على الجهاز."
 
-#: net.supertuxkart.SuperTuxKart.metainfo.xml:27
+#: net.supertuxkart.سباق طاطا.metainfo.xml:27
 msgid "If you need more stability, consider using the stable version: %s"
 msgstr "إذا كنت بحاجة إلى مزيد من الاستقرار، فكر في استخدام الإصدار الثابت: %s"
 
-#: net.supertuxkart.SuperTuxKart.metainfo.xml:49
+#: net.supertuxkart.سباق طاطا.metainfo.xml:49
 msgid "SuperTuxKart Team"
 msgstr "فريق سوبرتكس‌كارت"
 

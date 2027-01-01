@@ -19,6 +19,7 @@
 
 #include <fstream>
 #include <algorithm>
+#include <string>
 
 #include "irrString.h"
 using irr::core::stringw;
@@ -38,6 +39,34 @@ using irr::core::stringc;
 #include "utils/translation.hpp"
 
 using namespace GUIEngine;
+// The studio's two WhatsApp numbers, in one place: the buttons in credits.stkgui are
+// wa-1 and wa-2, in this order. Change a number here and nowhere else.
+struct StudioNumber
+{
+    const char *shown;    // what the button says, as the client writes it
+    const char *dial;     // the same number in the form wa.me wants
+};
+
+static const StudioNumber STUDIO_NUMBERS[] =
+{
+    { "01156609045", "201156609045" },
+    { "01215063245", "201215063245" },
+};
+static const int STUDIO_NUMBER_COUNT =
+    (int)(sizeof(STUDIO_NUMBERS) / sizeof(STUDIO_NUMBERS[0]));
+
+// «عايز أستفسر عن لعبة سباق طاطا», already percent-encoded so the message is waiting
+// in the chat when WhatsApp opens.
+static const char *STUDIO_QUESTION =
+    "%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%2"
+    "0%D9%84%D8%B9%D8%A8%D8%A9%20%D8%B3%D8%A8%D8%A7%D9%82%20%D8%B7%D8%A7%D8%B7%D8%A7";
+
+static std::string studioWhatsappURL(int index)
+{
+    return std::string("https://wa.me/") + STUDIO_NUMBERS[index].dial +
+           "?text=" + STUDIO_QUESTION;
+}
+
 const float TIME_SECTION_FADE     = 0.8f;
 const float TIME_PER_ENTRY        = 2.4f;
 const float TIME_BETWEEN_SECTIONS = 0.3f;
@@ -418,6 +447,12 @@ void CreditsScreen::eventCallback(GUIEngine::Widget* widget,
         // Open stk website main page
         Online::LinkHelper::openURL(stk_config->m_stk_website_url);
     }
+    // A player who taps the studio's name lands here: two numbers, one tap each, with
+    // the question already written in the chat.
+    if (name == "wa-1" && STUDIO_NUMBER_COUNT > 0)
+        Online::LinkHelper::openURL(studioWhatsappURL(0));
+    if (name == "wa-2" && STUDIO_NUMBER_COUNT > 1)
+        Online::LinkHelper::openURL(studioWhatsappURL(1));
 }
 
 // ----------------------------------------------------------------------------
