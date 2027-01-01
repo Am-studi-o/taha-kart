@@ -95,6 +95,17 @@ if os.path.isdir(tux_dir):
     if renamed == text:
         raise SystemExit("could not rename the friend's kart in " + malek_xml)
     open(malek_xml, "w", encoding="utf-8").write(renamed)
+    # The same penguin in another colour, so the two of them are told apart on the
+    # track: the kart's own pictures are turned towards green. The icon is left out:
+    # it is his card, and a card is not recoloured.
+    if shutil.which("convert"):
+        for root, _dirs, names in os.walk(malek_dir):
+            for f in sorted(names):
+                if f.lower().endswith(".png") and "icon" not in f.lower():
+                    subprocess.call(["convert", os.path.join(root, f),
+                                     "-modulate", "100,100,167",
+                                     os.path.join(root, f)])
+        print("friend's kart recoloured")
     # His card on the icon the race list shows: the kart keeps the model it was
     # built from, the icon file it names is replaced.
     if os.path.exists(malek):
@@ -111,16 +122,6 @@ if os.path.isdir(tux_dir):
                 print("no icon file named in the kart:", icon.group(1))
         else:
             print("the kart names no icon file")
-    # The same penguin in another colour, so the two of them are told apart on the
-    # track: the kart's pictures are turned towards green.
-    if shutil.which("convert"):
-        for root, _dirs, names in os.walk(malek_dir):
-            for f in sorted(names):
-                if f.lower().endswith(".png"):
-                    subprocess.call(["convert", os.path.join(root, f),
-                                     "-modulate", "100,100,167",
-                                     os.path.join(root, f)])
-        print("friend's kart recoloured")
     print("friend's kart added: malek")
     # Every directory has to be in files.txt as well, not only the files: the
     # android extractor creates the folders it is told about and nothing deeper,
