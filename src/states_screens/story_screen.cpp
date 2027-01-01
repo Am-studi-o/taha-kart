@@ -85,7 +85,6 @@ std::vector<std::string> StoryScreen::getStoryOrder()
     order.push_back("advice_cup3");
     order.push_back("between_overworld_1");
     order.push_back("malek_between_cup2");
-    order.push_back("malek_after_final");
     order.push_back("ending");
     return order;
 }   // getStoryOrder

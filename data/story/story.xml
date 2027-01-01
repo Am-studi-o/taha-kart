@@ -5,19 +5,25 @@
      tools/story_to_tsv.py, which is what the game reads. -->
 <story>
   <scene id="intro" when="intro">
-    <line speaker="طه" audio="intro_1.ogg">بابا عبدالرحمن بيحبني أكتر من أي حاجة، وهو اللي علمني أسوق.</line>
+    <line speaker="طه" audio="story_intro_0.ogg">بابا عبدالرحمن بيحبني أكتر من أي حاجة، وهو اللي علمني أسوق.</line>
+    <line speaker="طه" audio="story_intro_1.ogg">بابا حمّلي لعبة! خلصت التحميل.</line>
+    <line speaker="عبدالرحمن" audio="story_intro_2.ogg">افتحها يا طه، واقرا اللي مكتوب.</line>
+    <line speaker="مالك" audio="story_intro_3.ogg">مكتوب سباق طاطا ومالك! شكلها لعبة جامدة.</line>
+    <line speaker="عبدالرحمن" audio="story_intro_4.ogg">أهي لعبتكم. بس اللعب مش بالسرعة بس، اللعب بالتركيز.</line>
+    <line speaker="طه" audio="story_intro_5.ogg">أحنا هنتعلم بسرعة، شوفنا.</line>
   </scene>
   <scene id="advice_cup1" when="before_cup" cup="overworld">
+    <line speaker="مالك" audio="malek_cup1_0.ogg">وأنا معاك! أنا مالك، صاحب طه.</line>
     <line speaker="عبدالرحمن" audio="advice_cup1_1.ogg">خد القفاز ده. ده بتاعي من زمان.</line>
     <line speaker="طه" audio="advice_cup1_2.ogg">وانت هتكون فين يابابا؟</line>
     <line speaker="عبدالرحمن" audio="advice_cup1_3.ogg">هقعد هنا وأشجع فيك.</line>
     <line speaker="طه" audio="advice_cup1_4.ogg">أنا هكسب عشانك يابابا.</line>
-    <line speaker="عبدالرحمن" audio="advice_cup1_5.ogg">اكسب عشان انت، وأنا مبسوط في الحالتين.</line>
-    <line speaker="مالك" audio="malek_cup1_1.ogg">أنا مالك، صاحب طه! أنا كمان بسابق معاك النهاردة.</line>
+    <line speaker="عبدالرحمن" audio="dad_cup1_6.ogg">اكسب عشانك انت، وأنا مبسوط في الحالتين.</line>
+    <line speaker="مالك" audio="malek_cup1_1.ogg">أنا كمان بسابق معاك النهاردة!</line>
     <line speaker="مالك" audio="malek_cup1_2.ogg">هتسبقني؟ ما تيجي نشوف... بس متزعلش لو أنا كسبت.</line>
   </scene>
   <scene id="advice_cup2" when="before_cup" cup="cup2">
-    <line speaker="عبدالرحمن" audio="advice_cup2_1.ogg">لو تعبت، بصلي وأنا هجري وراك.</line>
+    <line speaker="عبدالرحمن" audio="dad_cup2_care.ogg">لو تعبت، بصلي وأنا هبقي معاك.</line>
     <line speaker="طه" audio="advice_cup2_2.ogg">مش هخيب ظنك يابابا.</line>
     <line speaker="عبدالرحمن" audio="advice_cup2_3.ogg">انت عمرك ما خيبت ظني. وأنا مبسوط بيك دلوقتي، مش لما تكسب.</line>
     <line speaker="مالك" audio="malek_cup2_1.ogg">الكأس ده صعب، وأنا خايف شوية... بس مش هسيبك تسبقني.</line>
@@ -26,6 +32,7 @@
     <line speaker="عبدالرحمن" audio="advice_cup3_1.ogg">أنا مش عايزك تكسب عشاني.</line>
     <line speaker="طه" audio="advice_cup3_2.ogg">ليه يابابا؟</line>
     <line speaker="عبدالرحمن" audio="advice_cup3_3.ogg">عشان انت تستاهل. وأنا فخور بيك.</line>
+    <line speaker="طه" audio="taha_cup3_answer.ogg">عشان انت تستاهل؟ لا يابابا... أنا هكسب عشانك انت.</line>
     <line speaker="مالك" audio="malek_cup3_1.ogg">آخر كأس. أنا هديك كل اللي عندي... وانت هات كل اللي عندك.</line>
   </scene>
   <scene id="between_overworld_1" when="between_races" cup="overworld" after="1">
@@ -34,17 +41,15 @@
     <line speaker="مالك" audio="malek_between1_1.ogg">شفتك في اللفة الأخيرة، كنت طاير! أنا هجري وراك على طول.</line>
   </scene>
   <scene id="ending" when="ending" cup="overworld">
+    <line speaker="مالك" audio="malek_end_1.ogg">كنت أحسن مني النهاردة يا طه. وأنا مبسوط إنك صاحبي.</line>
     <line speaker="طه" audio="ending_1.ogg">كسبت! وطلعت بابا معايا على المنصة، وحطيت الكأس في إيده هو الأول.</line>
     <line speaker="عبدالرحمن" audio="ending_2.ogg">أنا فخور بيك يا طه.</line>
     <line speaker="طه" audio="ending_3.ogg">بابا بيحبني أكتر من أي حاجة. وأنا كمان بحبه أكتر من أي حاجة.</line>
+    <line speaker="مالك" audio="malek_end_2.ogg">يلا نروح نشوف بابا والكأس، أنا عايز أشوفه فرحان!</line>
   </scene>
-  <!-- Malik, Taha's friend: he races in the same cups. He speaks between the
-       races of cup 2 and right after the last race, before the father's ending. -->
   <scene id="malek_between_cup2" when="between_races" cup="cup2" after="1">
     <line speaker="مالك" audio="malek_between2_1.ogg">انت تعبان؟ أنا كمان. بس مش هسيبك تكمل لوحدك، يلا بينا.</line>
   </scene>
-  <scene id="malek_after_final" when="after_last_race" cup="cup3">
-    <line speaker="مالك" audio="malek_end_1.ogg">كنت أحسن مني النهاردة يا طه. وأنا مبسوط إنك صاحبي.</line>
-    <line speaker="مالك" audio="malek_end_2.ogg">يلا نروح نشوف بابا والكأس، أنا عايز أشوفه فرحان!</line>
-  </scene>
-</story>
+  <!-- Malik, Taha's friend: he races in the same cups. He speaks between the
+       races of cup 2 and right after the last race, before the father's ending. -->
+  </story>

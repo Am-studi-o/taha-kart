@@ -619,9 +619,8 @@ void RaceResultGUI::eventCallback(GUIEngine::Widget* widget,
                 else if (gp_id.size() > 1 && gp_id[0] == '3' &&
                          track_number + 1 >= track_count)
                 {
-                    // The friend speaks first at the end of the last cup, then the
-                    // father's ending closes the story.
-                    scenes.push_back("malek_after_final");
+                    // The ending closes the story, and the friend's own two lines
+                    // are inside it, so nothing is said twice.
                     scenes.push_back("ending");
                 }
 
