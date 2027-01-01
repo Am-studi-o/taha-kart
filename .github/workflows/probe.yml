@@ -15,7 +15,7 @@ env:
   # The apk comes straight from the build run's artifact: a run whose release upload
   # failed still has a good apk there, and waiting for the release just to look at the
   # game costs an hour. The release url stays as the fallback.
-  BUILD_RUN_ID: 53132423896
+  BUILD_RUN_ID: 53135832287
   APK_URL: https://github.com/Am-studi-o/taha-kart/releases/download/build-25/android-release.apk
   PACKAGE: studio.am.tahakart
   MODE: cup1
@@ -151,12 +151,13 @@ jobs:
           tap 1046 430; sleep 9; shot 02-singleplayer
           tap 2113 912; sleep 9; shot 03-gp
 
+          tap 300 792; sleep 9; shot 03b-track
           case "$MODE" in
             cup1) CUPX=452 ;;
             cup2) CUPX=1105 ;;
             cup3) CUPX=1616 ;;
           esac
-          tap $CUPX 165; sleep 9; shot 04-cupinfo
+          tap $CUPX 190; sleep 9; shot 04-cupinfo
           tap 1234 943; sleep 6;  shot 05-scene-1
           sleep 9;  shot 05b-scene-2
           sleep 9;  shot 05c-scene-3
