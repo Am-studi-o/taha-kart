@@ -57,6 +57,7 @@
 #include "states_screens/options/options_screen_general.hpp"
 #include "states_screens/state_manager.hpp"
 #include "states_screens/story_screen.hpp"
+#include "utils/log.hpp"
 #include "states_screens/options/user_screen.hpp"
 #if DEBUG_MENU_ITEM
 #include "states_screens/feature_unlocked.hpp"
@@ -263,13 +264,26 @@ void MainMenuScreen::onUpdate(float delta)
     // time the menu is reached, right after the studio's film, and the menu is
     // waiting underneath when it is done.
     static bool s_intro_shown = false;
+    static int  s_intro_waited = 0;
+    if (!s_intro_shown)
+    {
+        // Every second, say what is holding the line back: a dialog still open, or
+        // the menu not being reached at all. Three test runs showed no line and no
+        // way to tell which of the two it was.
+        if (s_intro_waited % 60 == 0)
+            Log::info("TahaKart", "intro: waiting, dialog=%d, frames=%d",
+                      (int)GUIEngine::ModalDialog::isADialogActive(), s_intro_waited);
+        s_intro_waited++;
+    }
     if (!s_intro_shown && !GUIEngine::ModalDialog::isADialogActive())
     {
         s_intro_shown = true;
+        Log::info("TahaKart", "intro: pushing the story screen");
         std::vector<std::string> intro(1, "intro");
         StoryScreen::getInstance()->setScenes(intro);
         StoryScreen::getInstance()->setAutoAdvance(true);
         StoryScreen::getInstance()->push();
+        Log::info("TahaKart", "intro: pushed");
         // The menu is no longer the screen being drawn: touching its widgets after
         // this point is what crashed the game inside LabelWidget::setText.
         return;
