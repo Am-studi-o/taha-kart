@@ -180,22 +180,24 @@ jobs:
 
           # --- p2: the story, three lines, then back out to the menu
           rec p2
-          timeout 30 adb shell input tap 727 667
+          timeout 30 adb shell input tap 727 430
           sleep 10
           for i in 1 2 3; do
             timeout 30 adb shell input tap 1234 967
             sleep 9
           done
           sleep 4
-          timeout 30 adb shell input keyevent 4
-          sleep 5
+          timeout 30 adb shell input tap 177 49
+          sleep 6
           recstop p2
           shot 11-after-story
 
           # --- p3: single player, his kart, the race setup, the first cup, the line the
           # father says before it, and the track itself
           rec p3
-          timeout 30 adb shell input tap 1046 667
+          timeout 30 adb shell input tap 956 717
+          sleep 3
+          timeout 30 adb shell input tap 1046 430
           sleep 9
           timeout 30 adb shell input tap 2113 912
           sleep 9
