@@ -382,13 +382,20 @@ void StoryScreen::onDraw(float dt)
     s32 text_right = w - (s32)(w * 0.05f);
     if (m_portrait != NULL)
     {
-        portrait_size = (s32)((panel_bottom - panel_top) * 0.78f);
-        const s32 px = w - (s32)(w * 0.06f) - portrait_size;
-        const s32 py = panel_top + (s32)((panel_bottom - panel_top - portrait_size) * 0.5f);
+        // The size the texture really has in memory, not the size of the file it came
+        // from: a picture larger than the size the engine keeps is stored scaled down,
+        // and asking for the original size made the drawing sample past the edge and
+        // tile the face instead of showing it once.
+        const core::dimension2d<u32> tex = m_portrait->getSize();
+        const s32 ph = (s32)((panel_bottom - panel_top) * 0.78f);
+        const s32 pw = tex.Height > 0 ? (s32)(ph * (float)tex.Width / (float)tex.Height) : ph;
+        const s32 px = w - (s32)(w * 0.06f) - pw;
+        const s32 py = panel_top + (s32)((panel_bottom - panel_top - ph) * 0.5f);
         draw2DImage(m_portrait,
-                    core::rect<s32>(px, py, px + portrait_size, py + portrait_size),
+                    core::rect<s32>(px, py, px + pw, py + ph),
                     core::rect<s32>(core::position2d<s32>(0, 0),
-                                    m_portrait->getOriginalSize()),
+                                    core::dimension2d<s32>((s32)tex.Width,
+                                                           (s32)tex.Height)),
                     NULL, white, true);
         text_right = px - (s32)(w * 0.02f);
     }
