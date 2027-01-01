@@ -135,10 +135,17 @@ jobs:
             > /tmp/shots/launch.txt 2>&1
           cat /tmp/shots/launch.txt
 
-          # the film, then the game: the intro line has to come up on its own
-          sleep 50
+          # the film, then the game. The first launch puts its own setup dialogs
+          # (control type, and the notes after it) over the menu, so they are
+          # cleared first; the intro line is waiting underneath them.
+          sleep 45
+          for step in "1528 551" "1167 825" "856 811" "949 727"; do
+            tap $step
+            sleep 12
+          done
+          sleep 5
           shot 20-intro
-          sleep 15
+          sleep 12
           shot 21-after-intro
           sleep 5
           shot 21b-menu
