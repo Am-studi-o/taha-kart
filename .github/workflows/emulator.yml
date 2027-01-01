@@ -15,7 +15,7 @@ env:
   # The apk comes straight from the build run's artifact: a run whose release upload
   # failed still has a good apk there, and waiting for the release just to look at the
   # game costs an hour. The release url stays as the fallback.
-  BUILD_RUN_ID: 53103892738
+  BUILD_RUN_ID: 53110223452
   APK_URL: https://github.com/Am-studi-o/taha-kart/releases/download/build-25/android-release.apk
   PACKAGE: studio.am.tahakart
 
