@@ -84,6 +84,7 @@ std::vector<std::string> StoryScreen::getStoryOrder()
     order.push_back("advice_cup2");
     order.push_back("advice_cup3");
     order.push_back("between_overworld_1");
+    order.push_back("malek_between_cup2");
     order.push_back("ending");
     return order;
 }   // getStoryOrder
@@ -249,6 +250,17 @@ void StoryScreen::setPortrait(const std::string &speaker)
     if (speaker == "\xd8\xb9\xd8\xa8\xd8\xaf\xd8\xa7\xd9\x84\xd8\xb1\xd8\xad\xd9\x85\xd9\x86")
     {                                                    // عبدالرحمن
         const std::string file = file_manager->getAsset("gui/icons/baba.png");
+        if (file.empty() || !file_manager->fileExists(file)) return;
+        m_portrait = irr_driver->getTexture(file);
+        return;
+    }
+
+    // Taha's friend Malik races beside him, so he needs a face of his own in the
+    // same style: the boy's own picture lives beside the game's icons like his
+    // father's, and a line with no picture is simply read as text.
+    if (speaker == "\xd9\x85\xd8\xa7\xd9\x84\xd9\x83")   // مالك
+    {
+        const std::string file = file_manager->getAsset("gui/icons/malek.png");
         if (file.empty() || !file_manager->fileExists(file)) return;
         m_portrait = irr_driver->getTexture(file);
     }

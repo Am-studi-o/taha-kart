@@ -1,0 +1,19 @@
+# Taha Kart race voices: file, speaker, the moment in the race it belongs to, text.
+# Short lines said while racing, not story scenes. Every file is ogg vorbis, mono,
+# 22050 Hz, the same format as data/story/audio. Nothing reads this file yet.
+file	speaker	moment	text
+race_taha_start.ogg	طه	race_start	يلا بينا!
+race_malek_start.ogg	مالك	race_start	أنا وراك يا طه!
+race_taha_overtake.ogg	طه	taha_passes_malek	شفت؟ قلتلك هجيبك.
+race_malek_overtaken.ogg	مالك	malek_is_passed	عديتني؟ هجيبك تاني!
+race_malek_overtake.ogg	مالك	malek_passes_taha	هعديك من هنا!
+race_dad_lastlap.ogg	عبدالرحمن	last_lap	آخر لفة يا طه، هات كل اللي عندك!
+race_malek_lastlap.ogg	مالك	last_lap	آخر لفة... يلا نشوف!
+race_taha_crash.ogg	طه	taha_crashes	آه! مش مشكلة، أكمل.
+race_malek_almost_hit.ogg	مالك	malek_nearly_hit	كنت هتخبطني!
+race_taha_watchout.ogg	طه	malek_nearly_hit	حاسب يا مالك!
+race_malek_watchout.ogg	مالك	taha_nearly_hit	حاسب انت!
+race_taha_sorry.ogg	طه	after_contact	معلش، مش قصدي.
+race_dad_careful.ogg	عبدالرحمن	taha_crashes	خد بالك من نفسك يا طه!
+race_taha_win.ogg	طه	taha_wins	كسبت! شفتني يابابا؟
+race_malek_lose.ogg	مالك	taha_wins	المرة الجاية هكسبك يا طه.

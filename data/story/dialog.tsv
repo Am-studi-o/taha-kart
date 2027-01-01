@@ -1,19 +1,34 @@
 # Taha Kart story: scene, speaker, voice file, text - one line per spoken line.
 # Generated from story.xml by tools/story_to_tsv.py; edit story.xml, not this file.
-intro	طه	intro_1.ogg	بابا عبدالرحمن بيحبني أكتر من أي حاجة، وهو اللي علمني أسوق.
+intro	طه	story_intro_0.ogg	بابا عبدالرحمن بيحبني أكتر من أي حاجة، وهو اللي علمني أسوق.
+intro	طه	story_intro_1.ogg	بابا حمّلي لعبة! خلصت التحميل.
+intro	عبدالرحمن	story_intro_2.ogg	افتحها يا طه، واقرا اللي مكتوب.
+intro	مالك	story_intro_3.ogg	مكتوب سباق طاطا ومالك! شكلها لعبة جامدة.
+intro	عبدالرحمن	story_intro_4.ogg	أهي لعبتكم. بس اللعب مش بالسرعة بس، اللعب بالتركيز.
+intro	طه	story_intro_5.ogg	أحنا هنتعلم بسرعة، شوفنا.
+advice_cup1	مالك	malek_cup1_0.ogg	وأنا معاك! أنا مالك، صاحب طه.
 advice_cup1	عبدالرحمن	advice_cup1_1.ogg	خد القفاز ده. ده بتاعي من زمان.
 advice_cup1	طه	advice_cup1_2.ogg	وانت هتكون فين يابابا؟
 advice_cup1	عبدالرحمن	advice_cup1_3.ogg	هقعد هنا وأشجع فيك.
 advice_cup1	طه	advice_cup1_4.ogg	أنا هكسب عشانك يابابا.
-advice_cup1	عبدالرحمن	advice_cup1_5.ogg	اكسب عشان انت، وأنا مبسوط في الحالتين.
-advice_cup2	عبدالرحمن	advice_cup2_1.ogg	لو تعبت، بصلي وأنا هجري وراك.
+advice_cup1	عبدالرحمن	dad_cup1_6.ogg	اكسب عشانك انت، وأنا مبسوط في الحالتين.
+advice_cup1	مالك	malek_cup1_1.ogg	أنا كمان بسابق معاك النهاردة!
+advice_cup1	مالك	malek_cup1_2.ogg	هتسبقني؟ ما تيجي نشوف... بس متزعلش لو أنا كسبت.
+advice_cup2	عبدالرحمن	dad_cup2_care.ogg	لو تعبت، بصلي وأنا هبقي معاك.
 advice_cup2	طه	advice_cup2_2.ogg	مش هخيب ظنك يابابا.
 advice_cup2	عبدالرحمن	advice_cup2_3.ogg	انت عمرك ما خيبت ظني. وأنا مبسوط بيك دلوقتي، مش لما تكسب.
+advice_cup2	مالك	malek_cup2_1.ogg	الكأس ده صعب، وأنا خايف شوية... بس مش هسيبك تسبقني.
 advice_cup3	عبدالرحمن	advice_cup3_1.ogg	أنا مش عايزك تكسب عشاني.
 advice_cup3	طه	advice_cup3_2.ogg	ليه يابابا؟
 advice_cup3	عبدالرحمن	advice_cup3_3.ogg	عشان انت تستاهل. وأنا فخور بيك.
+advice_cup3	طه	taha_cup3_answer.ogg	عشان انت تستاهل؟ لا يابابا... أنا هكسب عشانك انت.
+advice_cup3	مالك	malek_cup3_1.ogg	آخر كأس. أنا هديك كل اللي عندي... وانت هات كل اللي عندك.
 between_overworld_1	طه	between_overworld_1_1.ogg	شفتك النهاردة يابابا؟
 between_overworld_1	عبدالرحمن	between_overworld_1_2.ogg	شفتك. كنت بطيء في اللفة التانية، بس آخر لفة كانت أحلى لفة شفتها في حياتي.
+between_overworld_1	مالك	malek_between1_1.ogg	شفتك في اللفة الأخيرة، كنت طاير! أنا هجري وراك على طول.
+ending	مالك	malek_end_1.ogg	كنت أحسن مني النهاردة يا طه. وأنا مبسوط إنك صاحبي.
 ending	طه	ending_1.ogg	كسبت! وطلعت بابا معايا على المنصة، وحطيت الكأس في إيده هو الأول.
 ending	عبدالرحمن	ending_2.ogg	أنا فخور بيك يا طه.
 ending	طه	ending_3.ogg	بابا بيحبني أكتر من أي حاجة. وأنا كمان بحبه أكتر من أي حاجة.
+ending	مالك	malek_end_2.ogg	يلا نروح نشوف بابا والكأس، أنا عايز أشوفه فرحان!
+malek_between_cup2	مالك	malek_between2_1.ogg	انت تعبان؟ أنا كمان. بس مش هسيبك تكمل لوحدك، يلا بينا.

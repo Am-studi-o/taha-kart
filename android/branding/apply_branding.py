@@ -70,6 +70,13 @@ if os.path.exists(taha):
     entries.append("data/gui/icons/taha.png")
     print("boy's portrait copied")
 
+# Malik, Taha's friend, speaks in the story as well: same treatment, his own face.
+malek = os.path.join(here, "malek.png")
+if os.path.exists(malek):
+    shutil.copy2(malek, os.path.join(assets, "data", "gui", "icons", "malek.png"))
+    entries.append("data/gui/icons/malek.png")
+    print("friend's portrait copied")
+
 lines = open(files_txt, encoding="utf-8").read().splitlines()
 added = False
 for entry in entries:
