@@ -1,6 +1,6 @@
 name: probe
 
-# build-101 (7ef697b): the title reads right to left, the corner name button is gone.
+# build-103 (196644c): Arabic stat words, Arabic digits, one name per racer.
 # install and start it, so an attempt costs minutes instead of an hour. Every adb call
 # is wrapped in a timeout: without one, a device that never appears blocks the job.
 on:
@@ -15,8 +15,8 @@ env:
   # The apk comes straight from the build run's artifact: a run whose release upload
   # failed still has a good apk there, and waiting for the release just to look at the
   # game costs an hour. The release url stays as the fallback.
-  BUILD_RUN_ID: 53199640645
-  APK_URL: https://github.com/Am-studi-o/taha-kart/releases/download/build-101/android-release.apk
+  BUILD_RUN_ID: 53209125432
+  APK_URL: https://github.com/Am-studi-o/taha-kart/releases/download/build-103/android-release.apk
   PACKAGE: studio.am.tahakart
   MODE: cup1
 
