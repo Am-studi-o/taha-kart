@@ -1,0 +1,111 @@
+سباق طاطا — حزمة السورس لإعادة البناء
+=====================================
+
+الحزمة دي فيها السورس كامل + كل اللي إحنا ضفناه. مافيهاش أصول SuperTuxKart الأصلية
+(المسارات والكارتات والتكستشرات، حوالي 1.3 جيجا) لأنها بتتنزّل وقت البناء.
+الكوميت اللي الحزمة مأخوذة منه مكتوب في وصف الـRelease وفي ملف git-commit.txt جوه.
+
+١) اللي جوه
+-----------
+taha-kart/            السورس كامل (سورس SuperTuxKart المعدّل + ملفات الأندرويد + الوركفلو)
+
+وكل اللي إحنا ضفناه أو عدّلناه، وكل واحد في مكانه جوه taha-kart/:
+  data/story/story.xml             مشاهد القصة + مشاهد مالك
+  data/story/dialog.tsv            نص كل سطر: مين بيقول إيه وفي أي مشهد
+  data/story/audio/*.ogg           أصوات القصة (17 سطر لطه وبابا + 8 لمالك)
+  data/race_voices/voices.tsv      كلام السباق: الملف، المتحدث، اللحظة، النص (15 سطر)
+  data/race_voices/*.ogg           أصوات كلام السباق
+  data/gui/icons/taha.png          صورة طه
+  data/gui/icons/baba.png          صورة عبدالرحمن
+  data/gui/icons/malek.png         صورة مالك
+  data/gui/                        أيقونات وشاشات الواجهة (الاسم العربي، اللوجو)
+  android/branding/                الصور + apply_branding.py (اسم اللعبة، كارت مالك، صورة مالك على أيقونته)
+  android/src/...                  IntroVideoActivity (فيلم AM Studios) وتعديلات الأندرويد
+  src/states_screens/story_screen* شاشة القصة
+  src/race/race_voices*            نظام كلام السباق
+  src/states_screens/race_gui*     ربط الكلام بلحظات السباق + رسمه فوق الشاشة
+  src/states_screens/gp_info_screen.cpp     سطر بابا قبل كل كأس
+  src/states_screens/race_result_gui.cpp    الكلام بين السباقات والنهاية
+  src/race/race_manager.cpp        مالك كمتسابق في كل سباق
+  .github/workflows/android.yml    البيلد الكامل زي ما بيشتغل عندنا بالظبط
+
+٢) اللي مش جوه (وبيتنزّل وقت البناء)
+-----------------------------------
+أ) أصول SuperTuxKart الأصلية (حوالي 1.3 جيجا): تتجاب مرة واحدة بـ
+   svn export --non-interactive https://svn.code.sf.net/p/supertuxkart/code/stk-assets stk-assets
+   ولازم تكون في مجلد جنب مجلد taha-kart، يعني المسار ../stk-assets.
+ب) Android SDK + NDK 28.1.13356709 + platform 35 + build-tools 35.
+ج) مصادر الاعتماديات (dependencies-android-src.tar.xz من ريبو supertuxkart/dependencies) —
+   سكربت android/make_deps.sh بينزّلها ويبنيها.
+د) الـkeystore: بيتولد لكل بيلد ومش بيتخزن (لو هتنشر على متجر لازم واحد ثابت).
+هـ) مجلد assets/ المولّد: بيتولد في الخطوة ٤ تحت من الأصول.
+
+٣) طريقة الفك
+-------------
+نزّل الجزئين في نفس المجلد وبعدين:
+   7z x taha-kart-source.7z.001
+(بيتكمل الجزء التاني لوحده). هتلاقي مجلد pack/ فيه taha-kart/ والملف ده.
+
+٤) خطوات البناء بالظبط
+----------------------
+أسهل وأضمن طريقة: ارفع المجلد على GitHub وشغّل وركفلو android-apk (push على فرع build)
+— هو ده اللي بيطلع الـAPK اللي بنسلّمه، وبيعمل كل الخطوات تحت لوحده.
+
+ولو عايز تبني على جهاز:
+
+  # المتطلبات (أوبونتو)
+  sudo apt-get install -y build-essential cmake meson ninja-build autoconf automake libtool \
+    libtool-bin flex bison gettext pkg-config subversion curl unzip imagemagick pngquant \
+    advancecomp libjpeg-turbo-progs optipng vorbis-tools python3 openjdk-17-jdk
+  sudo pip3 install mako packaging
+
+  # الأصول الأصلية جنب الكود
+  cd ..                      # يبقى عندك: stk-assets/  و  taha-kart/
+  svn export --non-interactive https://svn.code.sf.net/p/supertuxkart/code/stk-assets stk-assets
+
+  # SDK + NDK
+  sdkmanager "ndk;28.1.13356709" "platforms;android-35" "build-tools;35.0.0"
+  ln -sfn "$ANDROID_HOME" taha-kart/android/android-sdk
+  ln -sfn "$ANDROID_HOME/ndk" taha-kart/android/android-ndk
+
+  # الاعتماديات المترجمة (نفس خطوات الوركفلو)
+  cd taha-kart
+  curl -L -o /tmp/deps.tar.xz https://github.com/supertuxkart/dependencies/releases/download/1.5/dependencies-android-src.tar.xz
+  mkdir -p /tmp/depsx && tar -xf /tmp/deps.tar.xz -C /tmp/depsx
+  SRC=$(dirname "$(find /tmp/depsx -maxdepth 3 -type d -name zlib | head -1)")
+  mkdir -p lib && cp -a "$SRC"/. lib/
+  rm -rf lib/libadrenotools && git clone -q https://github.com/bylaws/libadrenotools lib/libadrenotools
+  git -C lib/libadrenotools checkout -q 8fae8ce254dfc1344527e05301e43f37dea2df80
+  git -C lib/libadrenotools submodule update --init --recursive
+  rm -rf lib/astc-encoder && git clone -q https://github.com/ARM-software/astc-encoder lib/astc-encoder
+  git -C lib/astc-encoder checkout -q 27270637eb14e997baaa94a82a8839bae6f8f914
+  cd android && COMPILE_ARCH=aarch64 ./make_deps.sh && cd ..
+
+  # الأصول + البراندنج (نفس متغيّرات الوركفلو)
+  cd android
+  export DECREASE_QUALITY=1 TEXTURE_SIZE=256 PNG_QUALITY=90 CONVERT_TO_JPG=1 SOUND_QUALITY=48 RUN_OPTIMIZE_SCRIPT=0
+  export KARTS="tux"
+  export TRACKS="overworld sandtrack scotland abyss volcano_island hacienda cornfield_crossing \
+    snowtuxpeak ravenbridge_mansion zengarden cocoa_temple olivermath gran_paraiso_island \
+    lighthouse candela_city snowmountain"
+  ./generate_assets.sh
+  python3 branding/apply_branding.py assets
+  touch assets/data/supertuxkart.0.1.0
+  echo "data/supertuxkart.0.1.0" >> assets/files.txt
+  sort -o assets/files.txt assets/files.txt
+
+  # الـAPK
+  export BUILD_TYPE=release PROJECT_VERSION=0.1.0 PROJECT_CODE=1 COMPILE_ARCH="arm64-v8a,x86_64"
+  export SDK_PATH="$(cd android-sdk && pwd)" NDK_PATH="$(cd android-ndk && pwd)"
+  ./make.sh -j"$(nproc)"
+  find .. -name "*.apk" -printf "%p %s\n"
+
+ملاحظتين مهمتين:
+- الوركفلو بيكتب في ملف assets/files.txt كل ملف بيتحط على الجهاز. أي ملف جديد تضيفه لازم
+  يتسجّل هناك، وإلا بيتحط في الـAPK ومش بيوصل للجهاز.
+- make.sh بينتهي بـcheck_error بيقرأ نتيجته بنفسه، فممكن يخرج بنجاح والفشل حاصل.
+  دوّر على "FAILURE: Build failed" في اللوج.
+
+٥) نسخة الـAPK الجاهزة
+----------------------
+أحدث نسخة مبنية بتنزل من صفحة الـReleases في ريبو taha-kart (tag زي build-77).

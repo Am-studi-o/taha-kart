@@ -1,8 +1,9 @@
 name: package
 
-# One complete copy of the game: the code at the newest commit, the SuperTuxKart
-# assets the build downloads, the built APK and the build log, in one archive split
-# into parts of 380 MB (under the 400 MB asked for) and published as a release.
+# The delivery package: the source at the newest commit plus everything of ours,
+# in two 7z parts under 25 MB, with the Arabic build instructions at the archive
+# root. The original SuperTuxKart assets (~1.3 GB) stay out: the build downloads
+# them, and the instructions say exactly how.
 on:
   push:
     branches: [ package ]
@@ -10,109 +11,103 @@ on:
 
 permissions:
   contents: write
+  actions: write
+
+concurrency:
+  group: package
+  cancel-in-progress: true
 
 jobs:
   pack:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 60
     steps:
-      - name: Disk before
-        run: df -h / /mnt 2>/dev/null | head -5; free -g | head -2
+      - name: Stop the earlier packaging run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          gh api "repos/${{ github.repository }}/actions/workflows/package.yml/runs?status=in_progress" \
+            --jq '.workflow_runs[] | select(.id != '"${{ github.run_id }}"') | .id' 2>/dev/null |
+          while read -r id; do
+            [ -n "$id" ] || continue
+            gh api -X POST "repos/${{ github.repository }}/actions/runs/$id/cancel" >/dev/null 2>&1 \
+              && echo "cancelled the earlier run $id" || true
+          done
+          # The earlier plan (the code plus 1.3 GB of original assets) is not what was
+          # asked for in the end: take its release out if it ever landed.
+          gh release list --limit 60 2>/dev/null | awk '$1 ~ /^full-/ {print $1}' |
+          while read -r t; do
+            [ -n "$t" ] || continue
+            gh release delete "$t" --yes --cleanup-tag >/dev/null 2>&1 && echo "removed old release $t" || true
+          done
 
       - name: Tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends subversion zip curl
-          svn --version --quiet; zip --version | head -2
+          sudo apt-get install -y --no-install-recommends p7zip-full
+          7z | head -3
 
-      - name: Code at the newest commit
+      - name: Source at the newest commit
         run: |
           set -euo pipefail
-          mkdir -p full
-          git clone -q --depth 1 --branch build https://github.com/Am-studi-o/taha-kart full/taha-kart
-          git -C full/taha-kart log -1 --format='%H %ci %s' | tee full/taha-kart-commit.txt
-          du -sh full/taha-kart
+          mkdir -p pack
+          git clone -q --depth 1 --branch build https://github.com/Am-studi-o/taha-kart pack/taha-kart
+          git -C pack/taha-kart log -1 --format='%H' > /tmp/sha.txt
+          git -C pack/taha-kart log -1 --format='%H%n%ci%n%s' | tee pack/git-commit.txt
+          rm -rf pack/taha-kart/.git
+          du -sh pack/taha-kart
+          echo "source files: $(find pack/taha-kart -type f | wc -l)"
 
-      - name: Assets the build downloads
+      - name: The Arabic instructions at the archive root
         run: |
           set -euo pipefail
-          svn export --non-interactive --trust-server-cert-failures=unknown-ca,cn-mismatch,expired,not-yet-valid,other \
-            https://svn.code.sf.net/p/supertuxkart/code/stk-assets full/stk-assets | tail -3
-          du -sh full/stk-assets
+          cp "doc/اقرأني-البناء.txt" "pack/اقرأني - إزاي تبني اللعبة.txt"
+          ls -l pack/
+          head -6 "pack/اقرأني - إزاي تبني اللعبة.txt"
 
-      - name: Built APK
-        run: |
-          set -euo pipefail
-          mkdir -p full/apk
-          curl -fL --retry 3 -o full/apk/taha-kart-build-77.apk \
-            https://github.com/Am-studi-o/taha-kart/releases/download/build-77/android-release.apk
-          ls -l full/apk
-          sha256sum full/apk/*.apk | tee full/apk/SHA256SUMS.txt
-
-      - name: Build log
-        run: |
-          set -euo pipefail
-          mkdir -p full/logs
-          git clone -q --depth 1 --branch ci-logs https://github.com/Am-studi-o/taha-kart full/logs/ci 2>/dev/null || true
-          if [ -f full/logs/ci/build.log ]; then mv full/logs/ci/build.log full/logs/build.log; fi
-          rm -rf full/logs/ci
-          ls -l full/logs || true
-
-      - name: What is inside
-        run: |
-          set -euo pipefail
-          {
-            echo "حزمة لعبة سباق طاطا الكاملة"
-            echo "اتعملت: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            echo "الكود: $(cat full/taha-kart-commit.txt)"
-            echo
-            echo "اللي جوه:"
-            echo "  full/taha-kart      الكود كامل عند آخر كوميت على فرع build (سورس SuperTuxKart المعدّل + data/ بتاع القصة والأصوات + android/ + ملفات البيلد)"
-            echo "  full/stk-assets     أصول SuperTuxKart اللي البيلد بينزّلها (مسارات وكارتات وتكستشرات وصوت) زي ما هي من مستودعها الرسمي"
-            echo "  full/apk            الـAPK المبني build-77 + بصمة SHA256"
-            echo "  full/logs           سجل آخر بيلد"
-            echo
-            echo "اللي مش جوه:"
-            echo "  - أدوات البيلد نفسها (Android SDK/NDK والـdependencies المترجمة): بتتنزّل وقت البيلد، وحجمها أكبر من اللعبة"
-            echo "  - مجلد assets/ المولّد: بيتولد في البيلد من stk-assets، ومحتواه النهائي موجود جوه الـAPK"
-            echo "  - الـkeystore: بيتولد لكل بيلد ومش بيتخزن"
-            echo
-            echo "الأحجام:"
-            du -sh full/taha-kart full/stk-assets full/apk full/logs
-            du -sh full
-          } | tee full/اقرأني-المحتوى.txt
-
-      - name: Archive in parts of 380 MB
+      - name: Two parts, each under 25 MB
         run: |
           set -euo pipefail
           mkdir -p parts
-          cd full
-          zip -q -r -s 380m ../parts/taha-kart-full.zip .
+          cd pack
+          7z a -mx=7 -v24m -bso0 -bsp0 ../parts/taha-kart-source.7z .
           cd ..
           ls -l parts | tee parts-list.txt
-          du -sh parts
+          for f in parts/*; do
+            size=$(stat -c %s "$f")
+            echo "$f $size"
+            [ "$size" -lt 26214400 ] || { echo "TOO BIG: $f $size"; exit 1; }
+          done
+          # They have to come back out whole: extract the parts and compare the tree.
+          7z x -y -o/tmp/check parts/taha-kart-source.7z.001 > /tmp/check.log 2>&1
+          echo "extracted files: $(find /tmp/check/taha-kart -type f | wc -l)"
+          echo "source files:    $(find pack/taha-kart -type f | wc -l)"
+          diff <(cd /tmp/check/taha-kart && find . -type f | sort) \
+               <(cd pack/taha-kart && find . -type f | sort) && echo "the parts extract to the same tree"
+          du -sh /tmp/check
 
-      - name: Publish as a release
+      - name: Publish the two parts as a release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          TAG="full-$(date -u +%Y%m%d-%H%M)"
-          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          TAG="source-$(date -u +%Y%m%d-%H%M)"
+          SHA=$(cat /tmp/sha.txt)
           {
-            echo "لعبة سباق طاطا كاملة: الكود عند آخر كوميت + أصول SuperTuxKart + الـAPK + سجل البيلد."
+            echo "حزمة سورس لعبة سباق طاطا — قابلة لإعادة البناء."
             echo
-            echo "الكود: $(cat full/taha-kart-commit.txt)"
+            echo "الكوميت: ${SHA} (فرع build)"
             echo
-            echo "الأجزاء:"
+            echo "الأجزاء (نزّلهم كلهم في مجلد واحد وبعدين 7z x taha-kart-source.7z.001):"
             echo '```'
             cat parts-list.txt
             echo '```'
             echo
-            echo "طريقة الفك: نزّل كل الأجزاء في مجلد واحد، وبعدين \`unzip taha-kart-full.zip\` (بقية الأجزاء .z01 .z02 ... بتتكمل لوحدها)."
+            echo "جوه: السورس كامل + كل أصولنا (القصة وأصواتها، كلام السباق وأصواته، صور طه وبابا ومالك، البراندنج، الوركفلو) + ملف تعليمات بالعربي في جذر الأرشيف."
             echo
-            cat full/اقرأني-المحتوى.txt
+            echo "مش جوه: أصول SuperTuxKart الأصلية (حوالي 1.3 جيجا، بتتنزّل بـsvn وقت البناء)، Android SDK/NDK، مصادر الاعتماديات، الـkeystore، ومجلد assets/ المولّد."
           } > notes.md
-          gh release create "$TAG" --title "سباق طاطا - الحزمة الكاملة ($TAG)" --notes-file notes.md
+          gh release create "$TAG" --target "$SHA" --title "سباق طاطا - سورس لإعادة البناء ($TAG)" --notes-file notes.md
           gh release upload "$TAG" parts/* parts-list.txt --clobber
           gh release view "$TAG" --json assets --jq '.assets[] | "\(.name) \(.size)"' | tee assets-final.txt
