@@ -1,0 +1,5 @@
+rebuild from the archive: rc=0
+commit: 47bf46df534d61861ac56c296cabe2c4a544ef68
+--- apk
+--- errors
+609630:Error: STK_KEYSTORE variable is empty.
