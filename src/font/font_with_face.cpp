@@ -727,16 +727,22 @@ void FontWithFace::render(const std::vector<gui::GlyphLayout>& gl,
         }
 
         indices.emplace_back(area->spriteno, glyph_layout.flags);
+        // A glyph taken from the fallback face is drawn at the fallback scale, so it
+        // has to move on at that scale too: the bold face's fallback is the regular
+        // face at another size, and using the drawing scale for the advance packed
+        // Arabic letters of a bold label on top of each other.
+        const float advance_scale =
+            (fallback[i] ? m_fallback_font_scale : scale);
         if ((glyph_layout.flags & gui::GLF_QUICK_DRAW) != 0)
         {
-            offset.X += glyph_layout.x_advance * scale;
+            offset.X += glyph_layout.x_advance * advance_scale;
         }
         else
         {
             int width = (int)(glyph_layout.x_advance * m_inverse_shaping);
             if (char_collector == NULL)
             {
-                float each_size = width * scale /
+                float each_size = width * advance_scale /
                     (float)glyph_layout.cluster.size();
                 float start = offset.X;
                 for (unsigned df = 0; df < glyph_layout.draw_flags.size();
@@ -758,7 +764,7 @@ void FontWithFace::render(const std::vector<gui::GlyphLayout>& gl,
                     start += each_size;
                 }
             }
-            offset.X += width * scale;
+            offset.X += width * advance_scale;
         }
     }   // for i < text_size
 
