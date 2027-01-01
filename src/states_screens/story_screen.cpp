@@ -405,26 +405,65 @@ void StoryScreen::onDraw(float dt)
     const s32 text_left = (s32)(w * 0.06f);
     const s32 text_width = text_right - text_left;
 
+    // The client asked for words that read at arm's length: a bigger body, a heavier
+    // stroke and a dark edge behind every letter, on the speaker's name as well. The
+    // size comes from the panel itself, so the longest line still fits in two or three
+    // rows and nothing runs out under the panel. Both fonts are shared with the rest
+    // of the game, so their scale and border go back the way they were before this
+    // frame ends.
+    const float text_scale_was  = text_font->getScale();
+    const float title_scale_was = title_font->getScale();
+
+    const s32 panel_height = panel_bottom - panel_top;
+    const s32 name_band    = (s32)(panel_height * 0.22f);
+    const s32 text_space   = panel_height - name_band - (s32)(h * 0.02f);
+
+    const core::stringw text = StringUtils::utf8ToWide(lines[m_index].m_text);
+    std::vector<core::stringw> rows;
+    float body_scale = 1.55f;
+    for (int attempt = 0; attempt < 5; attempt++)
+    {
+        text_font->setScale(body_scale);
+        rows = wrapText(text_font, text, text_width);
+        s32 total = 0;
+        for (u32 i = 0; i < rows.size(); i++)
+            total += (s32)text_font->getDimension(rows[i].c_str()).Height +
+                     (s32)(h * 0.010f);
+        if (rows.size() <= 3 && total <= text_space) break;
+        body_scale -= 0.15f;
+    }
+    if (body_scale < 1.0f) body_scale = 1.0f;
+    text_font->setScale(body_scale);
+
+    // A black edge behind the letters is what makes them read over a bright track, and
+    // it thickens a thin face that has no bold variant to switch to.
+    text_font->setBlackBorder(true);
+    title_font->setBlackBorder(true);
+    title_font->setScale(1.15f);
+
     // The speaker, larger than the line, above it.
     const core::stringw speaker = StringUtils::utf8ToWide(lines[m_index].m_speaker);
     const s32 speaker_h = (s32)title_font->getDimension(speaker.c_str()).Height;
     title_font->draw(speaker,
-                     core::rect<s32>(text_left, panel_top + (s32)(h * 0.02f),
-                                     text_right, panel_top + (s32)(h * 0.02f) + speaker_h),
+                     core::rect<s32>(text_left, panel_top + (s32)(h * 0.012f),
+                                     text_right, panel_top + (s32)(h * 0.012f) + speaker_h),
                      white, true, false, NULL);
 
     // The line, wrapped to the space beside the face.
-    const core::stringw text = StringUtils::utf8ToWide(lines[m_index].m_text);
-    std::vector<core::stringw> rows = wrapText(text_font, text, text_width);
-    s32 y = panel_top + (s32)(h * 0.02f) + speaker_h + (s32)(h * 0.015f);
+    s32 y = panel_top + (s32)(h * 0.012f) + speaker_h + (s32)(h * 0.012f);
     for (u32 i = 0; i < rows.size(); i++)
     {
         const s32 row_h = (s32)text_font->getDimension(rows[i].c_str()).Height;
         text_font->draw(rows[i],
                         core::rect<s32>(text_left, y, text_right, y + row_h),
                         white, true, false, NULL);
-        y += row_h + (s32)(h * 0.008f);
+        y += row_h + (s32)(h * 0.010f);
     }
+
+    text_font->setBlackBorder(false);
+    title_font->setBlackBorder(false);
+    text_font->setScale(text_scale_was);
+    title_font->setScale(title_scale_was);
 }   // onDraw
 
 // ----------------------------------------------------------------------------
