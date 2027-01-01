@@ -265,17 +265,29 @@ void MainMenuScreen::onUpdate(float delta)
     // waiting underneath when it is done.
     static bool s_intro_shown = false;
     static int  s_intro_waited = 0;
+    // On the very first launch the game unpacks its data behind a progress dialog,
+    // and the line was being said underneath it: the boy saw the bar and missed the
+    // story. The first line's own voice file is the sign that the unpacking has
+    // reached the story, so the line waits for it.
+    static bool s_story_ready = false;
+    if (!s_story_ready)
+    {
+        const std::string voice =
+            file_manager->getAsset("story/audio/story_intro_0.ogg");
+        s_story_ready = !voice.empty() && file_manager->fileExists(voice);
+    }
     if (!s_intro_shown)
     {
-        // Every second, say what is holding the line back: a dialog still open, or
-        // the menu not being reached at all. Three test runs showed no line and no
-        // way to tell which of the two it was.
+        // Every second, say what is holding the line back: the data still being
+        // unpacked, a dialog still open, or the menu not being reached at all.
         if (s_intro_waited % 60 == 0)
-            Log::info("TahaKart", "intro: waiting, dialog=%d, frames=%d",
+            Log::info("TahaKart", "intro: waiting, story_ready=%d, dialog=%d, frames=%d",
+                      (int)s_story_ready,
                       (int)GUIEngine::ModalDialog::isADialogActive(), s_intro_waited);
         s_intro_waited++;
     }
-    if (!s_intro_shown && !GUIEngine::ModalDialog::isADialogActive())
+    if (!s_intro_shown && s_story_ready &&
+        !GUIEngine::ModalDialog::isADialogActive())
     {
         s_intro_shown = true;
         Log::info("TahaKart", "intro: pushing the story screen");
