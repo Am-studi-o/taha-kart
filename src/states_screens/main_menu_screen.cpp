@@ -145,6 +145,11 @@ void MainMenuScreen::init()
 
     m_user_id = getWidget<ButtonWidget>("user-id");
     assert(m_user_id);
+    // The profile shortcut in the corner draws its Arabic name twice, one copy over
+    // the other, and no amount of font work changed that. The menu is the first
+    // thing the boy sees, so the button stays out of sight; the profile is still
+    // reachable from the options screen.
+    m_user_id->setVisible(false);
 
     // reset in case we're coming back from a race
     NetworkConfig::get()->cleanNetworkPlayers();
