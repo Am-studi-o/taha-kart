@@ -15,14 +15,14 @@ env:
   # The apk comes straight from the build run's artifact: a run whose release upload
   # failed still has a good apk there, and waiting for the release just to look at the
   # game costs an hour. The release url stays as the fallback.
-  BUILD_RUN_ID: "53076367890"
+  BUILD_RUN_ID: "53090410474"
   APK_URL: https://github.com/Am-studi-o/taha-kart/releases/download/build-25/android-release.apk
   PACKAGE: studio.am.tahakart
 
 jobs:
   emu:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -72,9 +72,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             libpulse0 libgl1 libx11-6 libxcb1 libnss3 libxcomposite1 libxcursor1 \
-            libxi6 libxtst6 libasound2t64 || sudo apt-get install -y --no-install-recommends \
+            libxi6 libxtst6 libasound2-t64 2>/dev/null || \
+          sudo apt-get install -y --no-install-recommends \
             libpulse0 libgl1 libx11-6 libxcb1 libnss3 libxcomposite1 libxcursor1 \
-            libxi6 libxtst6 libasound2
+            libxi6 libxtst6 libasound2 || true
           # avdmanager and the emulator have to agree on where the avd lives, or the
           # emulator answers "Unknown AVD name [taha]".
           export ANDROID_AVD_HOME="$HOME/.android/avd"
@@ -88,11 +89,10 @@ jobs:
             -k "system-images;android-33;google_apis;x86_64" -d pixel_5 --force
           "$SDK/emulator/emulator" -version > /tmp/shots/emulator-version.txt 2>&1 || true
           cat /tmp/shots/emulator-version.txt
-          "$SDK/emulator/emulator" -list-avds > /tmp/shots/avd-list.txt 2>&1 || true
-          cat /tmp/shots/avd-list.txt
-          ls -l "$ANDROID_AVD_HOME" >> /tmp/shots/avd-list.txt 2>&1 || true
+          ffmpeg -version | head -1 > /tmp/shots/ffmpeg-version.txt 2>&1 || true
+          cat /tmp/shots/ffmpeg-version.txt
 
-      - name: Boot, install, start, screenshot
+      - name: Boot, install, record the game from launch to the race
         run: |
           set +e
           export ANDROID_AVD_HOME="$HOME/.android/avd"
@@ -121,7 +121,6 @@ jobs:
             done
           fi
           echo "boot_completed=$BOOTED"
-          timeout 60 adb shell getprop > /tmp/shots/props.txt 2>&1
           timeout 60 adb exec-out screencap -p > /tmp/shots/00-home.png 2>/dev/null
           echo "--- installing"
           timeout 600 adb install -r /tmp/out/taha.apk > /tmp/shots/install.txt 2>&1
@@ -133,72 +132,131 @@ jobs:
           # acknowledged, and it kept coming back over the game. This setting stops it
           # being shown at all.
           timeout 30 adb shell settings put secure immersive_mode_confirmations confirmed
+          # The picture is recorded, so the software renderer has to keep up: a third of
+          # the pixels the pixel_5 skin has means the film and the menus come out smooth.
+          # Every tap below is the old device point multiplied by 1560/2340 = 0.6667.
+          timeout 30 adb shell wm size 1560x720
+          timeout 30 adb shell wm density 320
+          timeout 30 adb shell settings put global window_animation_scale 0
+          timeout 30 adb shell settings put global transition_animation_scale 0
+          timeout 30 adb shell settings put global animator_duration_scale 0
           timeout 30 adb logcat -c 2>/dev/null
           shot() { timeout 60 adb exec-out screencap -p > "/tmp/shots/$1.png" 2>/dev/null; \
                    echo "$1: $(stat -c %s "/tmp/shots/$1.png" 2>/dev/null) bytes"; }
+          # screenrecord runs on the device; killing it with SIGINT is what writes the
+          # moov atom, so the file is playable. --time-limit is the safety net.
+          rec() { timeout 300 adb shell screenrecord --bit-rate 4000000 --time-limit 175 \
+                    /sdcard/"$1".mp4 & REC=$!; sleep 2; echo "recording $1"; }
+          recstop() { timeout 20 adb shell "kill -2 \$(pidof screenrecord)" 2>/dev/null; \
+                      sleep 3; wait $REC 2>/dev/null; \
+                      timeout 90 adb pull /sdcard/"$1".mp4 /tmp/shots/"$1".mp4 2>/dev/null; \
+                      ls -l /tmp/shots/"$1".mp4 2>/dev/null; }
+
+          # --- p1: the launch, the studio film, and the screens the first run puts in
+          # the way, up to the menu. One continuous take: the flow is what is being
+          # shown, so nothing here is cut. screenrecord stops itself at 175 s.
+          rec p1
           timeout 60 adb shell monkey -p "$PACKAGE" -c android.intent.category.LAUNCHER 1 \
             > /tmp/shots/launch.txt 2>&1
           echo "launch exit: $?"
           cat /tmp/shots/launch.txt
-          # The launcher now opens the studio film, which is seven seconds, so the very
-          # start is photographed every 1.5 s until well past it.
-          for i in $(seq 1 12); do sleep 1.5; shot "00-film-$i"; done
-          sleep 20
-          timeout 60 adb exec-out screencap -p > /tmp/shots/01-first-run.png 2>/dev/null
-          echo "01-first-run: $(stat -c %s /tmp/shots/01-first-run.png 2>/dev/null) bytes"
-          # Android puts its "Viewing full screen" notice over the game and it stays until
-          # it is acknowledged. Tap it, then the game's own Apply button on the touch
-          # device screen, so the next shot is the game and not the system dialog.
-          timeout 30 adb shell input tap 1528 551
+          sleep 45
+          for step in "1019 367" "778 550" "571 541" "633 485"; do
+            echo "tap $step"
+            timeout 30 adb shell input tap $step
+            sleep 18
+          done
+          sleep 6
+          recstop p1
+          shot 10-menu
+
+          # --- p2: the story, three lines, then back out to the menu
+          rec p2
+          timeout 30 adb shell input tap 485 445
+          sleep 10
+          for i in 1 2 3; do
+            timeout 30 adb shell input tap 822 644
+            sleep 9
+          done
+          sleep 4
+          timeout 30 adb shell input keyevent 4
+          sleep 5
+          recstop p2
+          shot 11-after-story
+
+          # --- p3: single player, his kart, the race setup, the first cup, the line the
+          # father says before it, and the track itself
+          rec p3
+          timeout 30 adb shell input tap 697 445
+          sleep 9
+          timeout 30 adb shell input tap 1409 608
+          sleep 9
+          timeout 30 adb shell input tap 200 528
+          sleep 9
+          timeout 30 adb shell input tap 301 127
+          sleep 9
+          timeout 30 adb shell input tap 823 629
           sleep 8
-          timeout 60 adb exec-out screencap -p > /tmp/shots/02-after-got-it.png 2>/dev/null
-          echo "02-after-got-it: $(stat -c %s /tmp/shots/02-after-got-it.png 2>/dev/null) bytes"
-          timeout 30 adb shell input tap 1167 825
-          sleep 20
-          timeout 60 adb exec-out screencap -p > /tmp/shots/03-touch-settings.png 2>/dev/null
-          # The game then asks whether it may use the network. Answer no with the red
-          # cross so the run does not sit waiting on a connection, and the main menu is
-          # what the remaining shots show.
-          timeout 30 adb shell input tap 856 811
-          sleep 15
-          timeout 60 adb exec-out screencap -p > /tmp/shots/04-network-answer.png 2>/dev/null
-          # The game then offers its tutorial. Decline it, so the shot is the menu itself.
-          timeout 30 adb shell input tap 949 727
-          sleep 12
-          for i in 5 15 30 45; do
-            sleep 15
-            timeout 60 adb exec-out screencap -p > /tmp/shots/05-menu-${i}s.png 2>/dev/null
-            echo "05-menu-${i}s: $(stat -c %s /tmp/shots/05-menu-${i}s.png 2>/dev/null) bytes"
+          for i in 1 2 3 4 5; do
+            timeout 30 adb shell input tap 822 644
+            sleep 9
           done
-          # Screenshots are 1.483x smaller than the screen: a point read off a screenshot
-          # has to be multiplied by that to become a device coordinate. The six menu icons
-          # sit at screenshot x 270, 490, 705, 930, 1160, 1390, y 450.
-          # The story, to see both faces on the dialogue screen: «قصة طه» is the second
-          # menu icon at screenshot x 490, device x 727.
-          timeout 30 adb shell input tap 727 667
-          for i in $(seq 1 10); do sleep 6; shot "20-story-$i"; done
-          # The Next button only appears once the line has been read out, so the story
-          # waits for a tap now: press it to reach the father's line.
-          for i in $(seq 1 5); do
-            timeout 30 adb shell input tap 1234 967
-            sleep 7; shot "21-next-$i"
-          done
+          sleep 45
+          recstop p3
+          shot 12-race
+
           timeout 60 adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -i -A3 tahakart \
             > /tmp/shots/activity.txt
           timeout 30 adb shell ps -A 2>/dev/null | tr -d '\r' | grep -i tahakart > /tmp/shots/process.txt
           timeout 90 adb logcat -d 2>/dev/null > /tmp/shots/logcat.txt
+          grep -E "FATAL|SIGSEGV|ANR" /tmp/shots/logcat.txt | head -20 > /tmp/shots/crashes.txt
+          cat /tmp/shots/crashes.txt
+          for f in p1 p2 p3; do
+            ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 \
+              /tmp/shots/$f.mp4 > /tmp/shots/$f-duration.txt 2>&1 || true
+            echo "$f duration: $(cat /tmp/shots/$f-duration.txt 2>/dev/null)"
+          done
           ls -l /tmp/shots
 
-      - name: Publish results to the ci-logs branch
+      - name: Publish the recordings to the ci-video branch
+        if: always()
+        run: |
+          set +e
+          mkdir -p /tmp/vid
+          for f in p1 p2 p3; do
+            [ -s /tmp/shots/$f.mp4 ] || continue
+            ffmpeg -y -loglevel error -i /tmp/shots/$f.mp4 \
+              -vf scale=1280:-2 -c:v libx264 -crf 22 -preset veryfast -pix_fmt yuv420p \
+              -an /tmp/vid/$f.mp4
+            ffmpeg -y -loglevel error -i /tmp/shots/$f.mp4 \
+              -vf "fps=1/2,scale=260:-1,tile=6x6" /tmp/vid/$f-sheet.png 2>/dev/null
+          done
+          ls -l /tmp/vid
+          git config user.email "ci@taha-kart.local"
+          git config user.name "taha-kart ci"
+          git checkout --orphan ci-video 2>/dev/null || git checkout ci-video
+          git rm -rf --cached . > /dev/null 2>&1 || true
+          rm -rf ci-video-out
+          mkdir -p ci-video-out
+          cp /tmp/vid/* ci-video-out/ 2>/dev/null || true
+          cat /tmp/shots/*-duration.txt > ci-video-out/durations.txt 2>/dev/null || true
+          echo "run=${GITHUB_RUN_NUMBER}" > ci-video-out/run.txt
+          git add -f ci-video-out
+          git commit -m "recordings run=${GITHUB_RUN_NUMBER}" || true
+          git push --force origin HEAD:refs/heads/ci-video || true
+
+      - name: Publish results to the ci-shots branch
         if: always()
         run: |
           git config user.email "ci@taha-kart.local"
           git config user.name "taha-kart ci"
           # Its own branch: the build job force-pushes its log to ci-logs and would
           # take these files with it, which is exactly what happened to run 5.
+          git checkout -f emu 2>/dev/null || git checkout -f -B emu origin/emu
           mkdir -p ci-shots
           rm -f ci-shots/*
           cp /tmp/shots/* ci-shots/ 2>/dev/null || true
+          rm -f ci-shots/*.mp4
           ls -l ci-shots || true
           git add -f ci-shots || true
           git commit -m "emulator check run=${GITHUB_RUN_NUMBER}" || true
