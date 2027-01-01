@@ -12,8 +12,8 @@
 
         <!-- Two ways to reach the studio. The numbers live in credits.cpp, one list. -->
         <div width="100%" height="fit" layout="horizontal-row" align="center">
-            <button id="wa-1" proportion="1" text="واتساب 01156609045"/>
-            <button id="wa-2" proportion="1" text="واتساب 01215063245"/>
+            <button id="wa-1" proportion="1" text="WhatsApp"/>
+            <button id="wa-2" proportion="1" text="WhatsApp"/>
         </div>
 
         <icon id="logo" align="center" proportion="4" width="100%" icon="gui/icons/logo_slim.png"/>

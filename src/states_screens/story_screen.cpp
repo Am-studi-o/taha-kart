@@ -369,7 +369,7 @@ void StoryScreen::onDraw(float dt)
     // above the Next button: everything drawn here lands on top of the widgets, so a
     // panel that reached the bottom of the screen painted over the button and left it
     // looking washed out.
-    const s32 panel_top = (s32)(h * 0.56f);
+    const s32 panel_top = (s32)(h * 0.52f);
     const s32 panel_bottom = (s32)(h * 0.84f);
     GL32_draw2DRectangle(video::SColor(180, 8, 8, 10),
                          core::rect<s32>((s32)(w * 0.03f), panel_top,
@@ -420,8 +420,8 @@ void StoryScreen::onDraw(float dt)
 
     const core::stringw text = StringUtils::utf8ToWide(lines[m_index].m_text);
     std::vector<core::stringw> rows;
-    float body_scale = 1.55f;
-    for (int attempt = 0; attempt < 5; attempt++)
+    float body_scale = 1.95f;
+    for (int attempt = 0; attempt < 7; attempt++)
     {
         text_font->setScale(body_scale);
         rows = wrapText(text_font, text, text_width);
@@ -439,7 +439,7 @@ void StoryScreen::onDraw(float dt)
     // it thickens a thin face that has no bold variant to switch to.
     text_font->setBlackBorder(true);
     title_font->setBlackBorder(true);
-    title_font->setScale(1.15f);
+    title_font->setScale(1.45f);
 
     // The speaker, larger than the line, above it.
     const core::stringw speaker = StringUtils::utf8ToWide(lines[m_index].m_speaker);
@@ -450,13 +450,26 @@ void StoryScreen::onDraw(float dt)
                      white, true, false, NULL);
 
     // The line, wrapped to the space beside the face.
+    // A dark halo drawn round every letter, then the letter on top: the font has no bold
+    // face, and the black edge alone was too thin to hold the words apart from a bright
+    // track. The offset grows with the screen so it stays the same weight on a phone.
+    const s32 edge = (s32)(h * 0.0022f) + 1;
+    const video::SColor ink(255, 0, 0, 0);
     s32 y = panel_top + (s32)(h * 0.012f) + speaker_h + (s32)(h * 0.012f);
     for (u32 i = 0; i < rows.size(); i++)
     {
         const s32 row_h = (s32)text_font->getDimension(rows[i].c_str()).Height;
-        text_font->draw(rows[i],
-                        core::rect<s32>(text_left, y, text_right, y + row_h),
-                        white, true, false, NULL);
+        const core::rect<s32> box(text_left, y, text_right, y + row_h);
+        for (s32 dx = -edge; dx <= edge; dx += edge)
+            for (s32 dy = -edge; dy <= edge; dy += edge)
+                if (dx != 0 || dy != 0)
+                    text_font->draw(rows[i],
+                                    core::rect<s32>(box.UpperLeftCorner.X + dx,
+                                                    box.UpperLeftCorner.Y + dy,
+                                                    box.LowerRightCorner.X + dx,
+                                                    box.LowerRightCorner.Y + dy),
+                                    ink, true, false, NULL);
+        text_font->draw(rows[i], box, white, true, false, NULL);
         y += row_h + (s32)(h * 0.010f);
     }
 

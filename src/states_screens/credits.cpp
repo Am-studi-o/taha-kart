@@ -250,6 +250,17 @@ void CreditsScreen::init()
 
     GUIEngine::ButtonWidget *link = getWidget<GUIEngine::ButtonWidget>("stk-website");
     link->setText("supertuxkart.net");
+
+    // The two numbers are labelled here, not in the xml: the stkgui reader does not
+    // read Arabic from the file, and the numbers have to come from one place anyway.
+    static const char *contact_ids[] = { "wa-1", "wa-2" };
+    for (int i = 0; i < STUDIO_NUMBER_COUNT && i < 2; i++)
+    {
+        GUIEngine::ButtonWidget *b = getWidget<GUIEngine::ButtonWidget>(contact_ids[i]);
+        if (b != NULL)
+            b->setText(StringUtils::utf8ToWide(std::string("\xd9\x88\xd8\xa7\xd8\xaa\xd8\xb3\xd8\xa7\xd8\xa8 ") +
+                                               STUDIO_NUMBERS[i].shown));
+    }
     onResize(); // Ensure the icon-button is properly sized
 
     reset();
