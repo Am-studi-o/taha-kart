@@ -1,20 +1,4 @@
-ue_a_flame.spm
-Update spm file: assets/data/library/stklib_pinetree_a/stklib_pinetree_a_lod_med.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/library/stklib_pinetree_a/stklib_conifer_a_lodlow.spm
-Update spm file: assets/data/library/stklib_pinetree_a/stklib_pinetree_a_lod_high.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/library/stklib_roots_a/stklib_roots_a_main.spm
+_a/stklib_roots_a_main.spm
 Update spm file: assets/data/library/stklib_palmTree_a/stklib_palmTree_a_LOD_b.spm
 Update spm file: assets/data/library/stklib_palmTree_a/stklib_palmTree_a_LOD_a.spm
 Update spm file: assets/data/library/stklib_palmTree_a/stklib_palmTree_a_LOD_c.spm
@@ -5545,3 +5529,33 @@ rc_make_deps=0
 Creating standalone toolchain
 Building APK
 Downloading https://services.gradle.org/distributions/gradle-8.9-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+
+Welcome to Gradle 8.9!
+
+Here are the highlights of this release:
+ - Enhanced Error and Warning Messages
+ - IDE Integration Improvements
+ - Daemon JVM Information
+
+For more details see https://docs.gradle.org/8.9/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :preBuild UP-TO-DATE
+> Task :preReleaseBuild UP-TO-DATE
+> Task :javaPreCompileRelease
+> Task :checkReleaseAarMetadata
+> Task :generateReleaseResValues
+> Task :mapReleaseSourceSetPaths
+> Task :generateReleaseResources
+> Task :packageReleaseResources
+> Task :createReleaseCompatibleScreenManifests
+> Task :extractDeepLinksRelease
+> Task :parseReleaseLocalResources
+> Task :processReleaseMainManifest
+> Task :processReleaseManifest
+> Task :extractProguardFiles
+> Task :mergeReleaseResources
+> Task :configureNdkBuildRelease[arm64-v8a]
+> Task :processReleaseManifestForPackage
+> Task :buildNdkBuildRelease[arm64-v8a]
