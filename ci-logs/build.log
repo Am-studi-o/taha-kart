@@ -1,17 +1,4 @@
-_a/stklib_roots_a_main.spm
-Update spm file: assets/data/library/stklib_palmTree_a/stklib_palmTree_a_LOD_b.spm
-Update spm file: assets/data/library/stklib_palmTree_a/stklib_palmTree_a_LOD_a.spm
-Update spm file: assets/data/library/stklib_palmTree_a/stklib_palmTree_a_LOD_c.spm
-Update spm file: assets/data/library/stklib_cabbage_a/stklib_cabbage_a_main.spm
-Update spm file: assets/data/library/stklib_silvianGirl_a/stklib_silvianGirl_a_main.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
+ne 578: echo: write error: Broken pipe
 ./generate_assets.sh: line 578: echo: write error: Broken pipe
 ./generate_assets.sh: line 578: echo: write error: Broken pipe
 ./generate_assets.sh: line 578: echo: write error: Broken pipe
@@ -5559,3 +5546,15 @@ Starting a Gradle Daemon (subsequent builds will be faster)
 > Task :configureNdkBuildRelease[arm64-v8a]
 > Task :processReleaseManifestForPackage
 > Task :buildNdkBuildRelease[arm64-v8a]
+C/C++: ./../src/states_screens/kart_selection.cpp:1146:17: warning: logical not is only applied to the left hand side of this comparison [-Wlogical-not-parentheses]
+C/C++:  1146 |             if (!playerID == PLAYER_ID_GAME_MASTER
+C/C++:       |                 ^         ~~
+C/C++: ./../src/states_screens/kart_selection.cpp:1146:17: note: add parentheses after the '!' to evaluate the comparison first
+C/C++:  1146 |             if (!playerID == PLAYER_ID_GAME_MASTER
+C/C++:       |                 ^                                 
+C/C++:       |                  (                                )
+C/C++: ./../src/states_screens/kart_selection.cpp:1146:17: note: add parentheses around left hand side expression to silence this warning
+C/C++:  1146 |             if (!playerID == PLAYER_ID_GAME_MASTER
+C/C++:       |                 ^
+C/C++:       |                 (        )
+C/C++: 1 warning generated.
