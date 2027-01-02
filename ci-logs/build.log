@@ -1,41 +1,4 @@
-st_a/stklib_jetBlast_a_main.spm
-Update spm file: assets/data/library/stklib_autumnTree_a/leaves.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/library/stklib_autumnTree_a/stklib_autumnTree_a_main.spm
-Update spm file: assets/data/library/stklib_lowRockBarrier_a/stklib_lowRockBarrier_a_main.spm
-Update spm file: assets/data/library/stklib_tetrapodUnderwater_a/stklib_tetrapodUnderwater_a_main.spm
-Update spm file: assets/data/library/stklib_stkVertical_a/stklib_stkVertical_a_main.spm
-Update spm file: assets/data/library/stklib_logBarrierEndPost_a/stklib_logBarrierEndPost_a_main.spm
-Update spm file: assets/data/library/stklib_pinetree_b/stklib_pinetree_b_physics.spm
-Update spm file: assets/data/library/stklib_pinetree_b/stklib_pinetree_b_low.spm
-Update spm file: assets/data/library/stklib_pinetree_b/stklib_pinetree_b_high.spm
-Update spm file: assets/data/library/stklib_boxGrid_a/stklib_boxGrid_a_main.spm
-Update spm file: assets/data/library/stklib_welcomeAboard_a/stklib_welcomeAboard_a_main.spm
-Update spm file: assets/data/library/stklib_welcomeAboard_a/stklib_welcomeAboard_a_path.spm
-Update spm file: assets/data/library/stklib_candle_a/stklib_candle_a_main.spm
-Update spm file: assets/data/library/stklib_trainSemaphore_a/stklib_trainSemaphore_a_main.spm
-Update spm file: assets/data/library/stklib_pinkRibbon_a/stklib_pinkRibbon_a.spm
-Update spm file: assets/data/library/stklib_skyBeam_a/stklib_skyBeam_a_main.spm
-Update spm file: assets/data/library/stklib_skyBeam_a/stklib_skyBeam_a_beam.spm
-Update spm file: assets/data/library/stklib_chimney_b/stklib_chimney_b_main.spm
-Update spm file: assets/data/library/stklib_beachGuy_a/stklib_beachGuy_a_main_physics.spm
-Update spm file: assets/data/library/stklib_beachGuy_a/stklib_beachGuy_a_main.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/library/stklib_computer_a/stklib_computer_a_main.spm
-Update spm file: assets/data/library/stklib_computer_a/stklib_computer_a_fan.spm
-Update spm file: assets/data/library/stklib_computer_a/stklib_computer_a_LED.spm
-Update spm file: assets/data/library/stklib_entranceGuardianMale_a/stklib_entranceGuardianMale_a_main.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
+e
 ./generate_assets.sh: line 578: echo: write error: Broken pipe
 ./generate_assets.sh: line 578: echo: write error: Broken pipe
 ./generate_assets.sh: line 578: echo: write error: Broken pipe
@@ -5571,3 +5534,80 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :mergeReleaseAssets
 > Task :extractReleaseVersionControlInfo
 > Task :processReleaseJavaRes NO-SOURCE
+> Task :mergeReleaseJavaResource
+> Task :mergeReleaseNativeDebugMetadata
+> Task :collectReleaseDependencies
+> Task :sdkReleaseDependencyData
+> Task :optimizeReleaseResources
+> Task :validateSigningRelease
+> Task :writeReleaseAppMetadata
+> Task :writeReleaseSigningConfigVersions
+> Task :compressReleaseAssets
+> Task :lintVitalAnalyzeRelease
+> Task :lintVitalReportRelease
+> Task :lintVitalRelease
+> Task :packageRelease
+> Task :createReleaseApkListingFileRedirect
+> Task :assembleRelease
+
+BUILD SUCCESSFUL in 10m 13s
+51 actionable tasks: 51 executed
+> Task :preBuild UP-TO-DATE
+> Task :preReleaseBuild UP-TO-DATE
+> Task :generateReleaseResValues UP-TO-DATE
+> Task :mapReleaseSourceSetPaths UP-TO-DATE
+> Task :generateReleaseResources UP-TO-DATE
+> Task :mergeReleaseResources UP-TO-DATE
+> Task :createReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :extractDeepLinksRelease UP-TO-DATE
+> Task :processReleaseMainManifest UP-TO-DATE
+> Task :processReleaseManifest UP-TO-DATE
+> Task :processApplicationManifestReleaseForBundle
+> Task :checkReleaseAarMetadata UP-TO-DATE
+> Task :packageReleaseResources UP-TO-DATE
+> Task :parseReleaseLocalResources UP-TO-DATE
+> Task :processReleaseManifestForPackage UP-TO-DATE
+> Task :processReleaseResources UP-TO-DATE
+> Task :extractReleaseVersionControlInfo UP-TO-DATE
+> Task :checkReleaseDuplicateClasses UP-TO-DATE
+> Task :javaPreCompileRelease UP-TO-DATE
+> Task :compileReleaseJavaWithJavac UP-TO-DATE
+> Task :dexBuilderRelease UP-TO-DATE
+> Task :desugarReleaseFileDependencies UP-TO-DATE
+> Task :mergeReleaseStartupProfile UP-TO-DATE
+> Task :mergeExtDexRelease UP-TO-DATE
+> Task :mergeDexRelease UP-TO-DATE
+> Task :mergeReleaseShaders UP-TO-DATE
+> Task :compileReleaseShaders NO-SOURCE
+> Task :generateReleaseAssets UP-TO-DATE
+> Task :mergeReleaseAssets UP-TO-DATE
+> Task :mergeReleaseGlobalSynthetics UP-TO-DATE
+> Task :processReleaseJavaRes NO-SOURCE
+> Task :mergeReleaseJavaResource UP-TO-DATE
+> Task :configureNdkBuildRelease[arm64-v8a]
+> Task :bundleReleaseResources
+> Task :buildNdkBuildRelease[arm64-v8a]
+> Task :configureNdkBuildRelease[x86_64]
+> Task :buildNdkBuildRelease[x86_64]
+> Task :mergeReleaseJniLibFolders UP-TO-DATE
+> Task :mergeReleaseNativeLibs UP-TO-DATE
+> Task :stripReleaseDebugSymbols UP-TO-DATE
+> Task :writeReleaseAppMetadata UP-TO-DATE
+> Task :buildReleasePreBundle
+> Task :mergeReleaseArtProfile UP-TO-DATE
+> Task :compileReleaseArtProfile UP-TO-DATE
+> Task :collectReleaseDependencies UP-TO-DATE
+> Task :configureReleaseDependencies
+> Task :parseReleaseIntegrityConfig
+> Task :validateSigningRelease UP-TO-DATE
+> Task :extractReleaseNativeDebugMetadata
+> Task :packageReleaseBundle
+> Task :signReleaseBundle
+> Task :produceReleaseBundleIdeListingFile
+> Task :createReleaseBundleListingFileRedirect
+> Task :bundleRelease
+
+BUILD SUCCESSFUL in 21s
+48 actionable tasks: 14 executed, 34 up-to-date
+rc_make=0
+finished=2027-01-02T11:16:28Z final_rc=0
