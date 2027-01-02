@@ -1,0 +1,31 @@
+01-01 23:58:37.445 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: waiting, story_ready=1, dialog=0, saw=0, frames=0
+01-01 23:59:19.337 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: waiting, story_ready=1, dialog=0, saw=0, frames=60
+01-01 23:59:24.634 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: waiting, story_ready=1, dialog=0, saw=0, frames=120
+01-01 23:59:29.505 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: waiting, story_ready=1, dialog=0, saw=0, frames=180
+01-01 23:59:34.356 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: waiting, story_ready=1, dialog=0, saw=0, frames=240
+01-01 23:59:38.787 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: waiting, story_ready=1, dialog=0, saw=0, frames=300
+01-01 23:59:43.311 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: waiting, story_ready=1, dialog=0, saw=0, frames=360
+01-01 23:59:47.872 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: waiting, story_ready=1, dialog=0, saw=0, frames=420
+01-01 23:59:52.824 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: waiting, story_ready=1, dialog=0, saw=0, frames=480
+01-01 23:59:57.682 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: waiting, story_ready=1, dialog=0, saw=0, frames=540
+01-02 00:00:02.738 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: waiting, story_ready=1, dialog=0, saw=0, frames=600
+01-02 00:00:07.232 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: waiting, story_ready=1, dialog=0, saw=0, frames=660
+01-02 00:00:11.850 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: waiting, story_ready=1, dialog=0, saw=0, frames=720
+01-02 00:00:16.620 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: waiting, story_ready=1, dialog=0, saw=0, frames=780
+01-02 00:00:21.617 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: waiting, story_ready=1, dialog=0, saw=0, frames=840
+01-02 00:00:26.344 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: waiting, story_ready=1, dialog=0, saw=0, frames=900
+01-02 00:00:30.889 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: waiting, story_ready=1, dialog=0, saw=0, frames=960
+01-02 00:00:35.658 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: waiting, story_ready=1, dialog=0, saw=0, frames=1020
+01-02 00:00:40.508 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: waiting, story_ready=1, dialog=0, saw=0, frames=1080
+01-02 00:00:44.830 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: waiting, story_ready=1, dialog=0, saw=0, frames=1140
+01-02 00:00:49.516 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: waiting, story_ready=1, dialog=0, saw=0, frames=1200
+01-02 00:00:49.517 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: pushing the story screen
+01-02 00:00:49.624 I/SuperTuxKart( 3455): [info   ] TahaKart: intro: pushed
+01-02 00:04:42.381 I/SuperTuxKart( 3455): [info   ] RaceVoices: 10 moments of race talk loaded.
+01-02 00:04:42.382 I/SuperTuxKart( 3455): [info   ] TahaKart: race talk: the moment race_start has 2 line(s)
+01-02 00:04:42.382 I/SuperTuxKart( 3455): [info   ] TahaKart: race talk: the moment malek_passes_taha has 1 line(s)
+01-02 00:04:42.537 I/SuperTuxKart( 3455): [info   ] TahaKart: race talk: saying race_taha_start.ogg
+01-02 00:04:42.538 I/SuperTuxKart( 3455): [info   ] TahaKart: race talk: drawing the first line on screen
+01-02 00:04:42.538 I/SuperTuxKart( 3455): [info   ] TahaKart: race talk: screen 2340x1080, text 114x63, at 234,140
+01-02 00:04:50.485 I/SuperTuxKart( 3455): [info   ] TahaKart: race talk: saying race_malek_start.ogg
+01-02 00:04:58.414 I/SuperTuxKart( 3455): [info   ] TahaKart: race talk: saying race_malek_overtake.ogg
