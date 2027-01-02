@@ -606,16 +606,6 @@ scene::ISceneNode* KartModel::attachModel(bool animated_models, bool human_playe
         file_manager->popTextureSearchPath();
     }
 
-    if (animated_models)
-    {
-        LODNode* lod_node = new LODNode("kart",
-            irr_driver->getSceneManager()->getRootSceneNode(),
-            irr_driver->getSceneManager());
-        lod_node->add(human_player ? 10000: 100, node, true);
-        return lod_node;
-    }
-
-    return node;
     if (!m_driver_file.empty())
     {
         // The driver models live with the game's other models, so the same
@@ -649,6 +639,17 @@ scene::ISceneNode* KartModel::attachModel(bool animated_models, bool human_playe
         }
         file_manager->popTextureSearchPath();
     }
+
+    if (animated_models)
+    {
+        LODNode* lod_node = new LODNode("kart",
+            irr_driver->getSceneManager()->getRootSceneNode(),
+            irr_driver->getSceneManager());
+        lod_node->add(human_player ? 10000: 100, node, true);
+        return lod_node;
+    }
+
+    return node;
 }   // attachModel
 
 // ----------------------------------------------------------------------------

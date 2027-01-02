@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<kart name              = "عبدالرحمن"
+<kart name              = "طه"
       version           = "3"
-      model-file        = "driver_test.spm"
+      model-file        = "taha_kart.spm"
       icon-file         = "driver_test_icon.png"
       minimap-icon-file = "driver_test_icon.png"
       shadow-file       = "driver_test_shadow.png"
       type              = "medium"
       groups            = "standard"
       rgb               = "1.00 0.00 0.00" >
+  <driver-model file     = "taha_driver.spm"
+                position = "0 -0.03 -0.12"
+                scale    = "0.73"/>
   <sounds engine = "small">
       skid_sound_grass
   </sounds>

@@ -1,0 +1,141 @@
+name: emulator-shots
+
+# Manual only. Nothing here fires on a push: the APK comes from the newest
+# successful android-apk run on the chosen branch, so this never costs a build.
+on:
+  workflow_dispatch:
+    inputs:
+      apk_run_id:
+        description: 'android-apk run id to take the APK from (blank = newest successful on this branch)'
+        required: false
+        default: ''
+      taps:
+        description: 'comma-separated tap script: x:y:sleep_after_seconds'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: emulator-shots
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm || true
+
+      - name: Fetch APK from the build run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RID: ${{ inputs.apk_run_id }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/out
+          if [ -z "${RID:-}" ]; then
+            RID=$(gh api "repos/${{ github.repository }}/actions/workflows/android.yml/runs?branch=${BRANCH}&status=success&per_page=1" --jq '.workflow_runs[0].id')
+          fi
+          echo "using android-apk run $RID"
+          gh run download "$RID" -n apk -D /tmp/out
+          ls -l /tmp/out
+          if [ -z "$(ls -A /tmp/out 2>/dev/null)" ]; then echo "no apk in that run"; exit 1; fi
+
+      - name: Boot emulator, install, drive, screenshot
+        env:
+          TAPS: ${{ inputs.taps }}
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: |
+            set -x
+            APK=$(ls /tmp/out/*.apk | head -1)
+            PKG=$(aapt dump badging "$APK" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")
+            echo "PKG=$PKG"
+            adb install -r "$APK"
+            adb shell settings put global window_animation_scale 0
+            adb shell settings put global transition_animation_scale 0
+            adb shell settings put global animator_duration_scale 0
+            mkdir -p /tmp/shots
+            adb logcat -c || true
+            adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1
+            # wait for the first-run story screen to appear before touching anything
+            for i in $(seq 1 40); do
+              if adb logcat -d | grep -q "intro: pushed"; then echo "intro up after $i"; break; fi
+              sleep 2
+            done
+            sleep 8
+            adb exec-out screencap -p > /tmp/shots/00-launch.png
+            n=0
+            tap() { adb shell input tap "$1" "$2"; }
+            shoot() { n=$((n+1)); sleep "${1:-2}"; adb exec-out screencap -p > "/tmp/shots/$(printf '%02d' $n)-step.png"; }
+            if [ -n "${TAPS:-}" ]; then
+              IFS=',' read -ra TS <<< "$TAPS"
+              for t in "${TS[@]}"; do
+                IFS=':' read -r tx ty tsleep <<< "$t"
+                tap "$tx" "$ty"; shoot "${tsleep:-2}"
+              done
+            else
+              # default walk: story -> menu -> quick race, screenshots every step
+              tap 1170 900;  shoot 4
+              tap 1170 1000; shoot 4
+              tap 1170 1000; shoot 4
+              tap 193 52;    shoot 5
+              tap 193 52;    shoot 5
+              tap 1170 700;  shoot 5
+              tap 1170 900;  shoot 6
+            fi
+            # during the race: a burst, so a driven frame is caught even if timing drifts
+            for i in $(seq 1 12); do adb exec-out screencap -p > "/tmp/shots/$(printf '%02d' $((n+i)))-race.png"; sleep 3; done
+            adb logcat -d > /tmp/shots/logcat.txt || true
+            ls -l /tmp/shots
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-shots
+          path: /tmp/shots
+          if-no-files-found: warn
+
+      - name: Publish to ci-shots branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ ! -d /tmp/shots ]; then echo "no shots dir"; exit 0; fi
+          rm -rf /tmp/pub && mkdir -p /tmp/pub
+          cp -r /tmp/shots/. /tmp/pub/
+          cd /tmp/pub
+          git init -q -b ci-shots
+          git config user.name "emulator-shots"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "emulator screenshots from run ${{ github.run_id }}"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ci-shots
