@@ -1,18 +1,4 @@
-pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/library/stklib_silvianGirl_a/stklib_aztekGirlCheering_a_physic.spm
-Update spm file: assets/data/library/stklib_ranchPortal_a/stklib_ranchPortal_a.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
+echo: write error: Broken pipe
 ./generate_assets.sh: line 578: echo: write error: Broken pipe
 ./generate_assets.sh: line 578: echo: write error: Broken pipe
 Update spm file: assets/data/library/stklib_redToriiPortal_a/toriBox2.spm
@@ -5559,3 +5545,15 @@ C/C++: 1 warning generated.
 
 > Task :configureNdkBuildRelease[x86_64]
 > Task :buildNdkBuildRelease[x86_64]
+C/C++: ./../src/states_screens/kart_selection.cpp:1146:17: warning: logical not is only applied to the left hand side of this comparison [-Wlogical-not-parentheses]
+C/C++:  1146 |             if (!playerID == PLAYER_ID_GAME_MASTER
+C/C++:       |                 ^         ~~
+C/C++: ./../src/states_screens/kart_selection.cpp:1146:17: note: add parentheses after the '!' to evaluate the comparison first
+C/C++:  1146 |             if (!playerID == PLAYER_ID_GAME_MASTER
+C/C++:       |                 ^                                 
+C/C++:       |                  (                                )
+C/C++: ./../src/states_screens/kart_selection.cpp:1146:17: note: add parentheses around left hand side expression to silence this warning
+C/C++:  1146 |             if (!playerID == PLAYER_ID_GAME_MASTER
+C/C++:       |                 ^
+C/C++:       |                 (        )
+C/C++: 1 warning generated.
