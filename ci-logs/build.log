@@ -1,10 +1,4 @@
-ne 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
+pipe
 ./generate_assets.sh: line 578: echo: write error: Broken pipe
 ./generate_assets.sh: line 578: echo: write error: Broken pipe
 Update spm file: assets/data/library/stklib_silvianGirl_a/stklib_aztekGirlCheering_a_physic.spm
@@ -5558,3 +5552,10 @@ C/C++:  1146 |             if (!playerID == PLAYER_ID_GAME_MASTER
 C/C++:       |                 ^
 C/C++:       |                 (        )
 C/C++: 1 warning generated.
+C/C++: ./../lib/irrlicht/source/Irrlicht/COGLES2Driver.cpp:2644:11: warning: binding dereferenced null pointer to reference has undefined behavior [-Wnull-dereference]
+C/C++:  2644 |                         return *((core::plane3df*)0);
+C/C++:       |                                ^~~~~~~~~~~~~~~~~~~~~
+C/C++: 1 warning generated.
+
+> Task :configureNdkBuildRelease[x86_64]
+> Task :buildNdkBuildRelease[x86_64]
