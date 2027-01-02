@@ -335,11 +335,10 @@ void RaceGUI::renderGlobal(float dt)
             RaceManager::get()->getNumberOfKarts() >= 2 )
             drawLiveDifference();
 
-        if(world->getPhase() == WorldStatus::GO_PHASE ||
-           world->getPhase() == WorldStatus::MUSIC_PHASE)
-        {
-            drawGlobalMusicDescription();
-        }
+        // AM Studios: the song credit is a leftover debug label. It lands in the
+        // middle of the track view with the track's file name and composer, so it
+        // is not drawn at all.
+        (void)0;
     }
 
     if (!m_is_tutorial)

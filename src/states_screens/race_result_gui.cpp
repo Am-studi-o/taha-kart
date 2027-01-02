@@ -203,8 +203,9 @@ void RaceResultGUI::init()
         m_end_track = (int)tracks.size();
     }
 
-    if (!human_win)
-        scheduleTip();
+    // AM Studios: the tip is drawn by the message queue along the bottom of the
+    // screen, where it covers the result buttons, so no tip is scheduled.
+    (void)human_win;
 
     // Load the kart icons
     m_icon_bank = new irr::gui::STKModifiedSpriteBank( GUIEngine::getGUIEnv());
