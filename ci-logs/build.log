@@ -1,21 +1,4 @@
-echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/library/stklib_redToriiPortal_a/toriBox2.spm
-Update spm file: assets/data/library/stklib_redToriiPortal_a/toriBox1.spm
-Update spm file: assets/data/library/stklib_redToriiPortal_a/stklib_redToriiPortal_a_main.spm
-Update spm file: assets/data/library/gfx_lightFlash_a/gfx_lightFlash_a_main.spm
-Update spm file: assets/data/library/stklib_watertower_a/stklib_watertower_a_main.spm
-Update spm file: assets/data/library/stklib_cocoaTree_a/stklib_cocoaTree_a_main.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/library/stklib_jetBlast_a/stklib_jetBlast_a_main.spm
+st_a/stklib_jetBlast_a_main.spm
 Update spm file: assets/data/library/stklib_autumnTree_a/leaves.spm
 ./generate_assets.sh: line 553: echo: write error: Broken pipe
 ./generate_assets.sh: line 561: echo: write error: Broken pipe
@@ -5557,3 +5540,34 @@ C/C++:  1146 |             if (!playerID == PLAYER_ID_GAME_MASTER
 C/C++:       |                 ^
 C/C++:       |                 (        )
 C/C++: 1 warning generated.
+C/C++: ./../lib/irrlicht/source/Irrlicht/COGLES2Driver.cpp:2644:11: warning: binding dereferenced null pointer to reference has undefined behavior [-Wnull-dereference]
+C/C++:  2644 |                         return *((core::plane3df*)0);
+C/C++:       |                                ^~~~~~~~~~~~~~~~~~~~~
+C/C++: 1 warning generated.
+
+> Task :mergeReleaseJniLibFolders
+> Task :checkReleaseDuplicateClasses
+> Task :processReleaseResources
+> Task :desugarReleaseFileDependencies
+> Task :mergeReleaseNativeLibs
+
+> Task :compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :generateReleaseLintVitalReportModel
+> Task :stripReleaseDebugSymbols
+> Task :dexBuilderRelease
+> Task :mergeReleaseStartupProfile
+> Task :extractReleaseNativeSymbolTables
+> Task :mergeExtDexRelease
+> Task :mergeReleaseArtProfile
+> Task :mergeDexRelease
+> Task :mergeReleaseGlobalSynthetics
+> Task :mergeReleaseShaders
+> Task :compileReleaseArtProfile
+> Task :compileReleaseShaders NO-SOURCE
+> Task :generateReleaseAssets UP-TO-DATE
+> Task :mergeReleaseAssets
+> Task :extractReleaseVersionControlInfo
+> Task :processReleaseJavaRes NO-SOURCE
