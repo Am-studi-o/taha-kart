@@ -1,0 +1,9 @@
+=== publish build-111 at 2027-01-02T11:16:35Z
+total 127208
+-rw-r--r-- 1 runner runner 130258924 Jan  2 11:16 android-release.apk
+--- gh release create
+https://github.com/Am-studi-o/taha-kart/releases/tag/build-111
+rc_create=0
+assets=1
+--- final state
+{"assets":[{"apiUrl":"https://api.github.com/repos/Am-studi-o/taha-kart/releases/assets/989236507","contentType":"application/vnd.android.package-archive","createdAt":"2027-01-02T11:16:37Z","digest":"sha256:5bb94d319e964f947ad5af47bcaefa5211ff57ad9d47f3049ff96093415f64ba","downloadCount":0,"id":"RA_kwDOWok_Vs469o0b","label":"","name":"android-release.apk","size":130258924,"state":"uploaded","updatedAt":"2027-01-02T11:16:51Z","url":"https://github.com/Am-studi-o/taha-kart/releases/download/build-111/android-release.apk"}],"tagName":"build-111"}
