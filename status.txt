@@ -1,0 +1,44 @@
+workflow started Sat Jan  2 12:38:57 UTC 2027
+event: push
+crw-rw-rw- 1 root kvm 10, 232 Jan  2 12:39 /dev/kvm
+apk run: 53287127285
+total 127208
+-rw-r--r-- 1 runner runner 130258924 Jan  2 12:39 android-release.apk
+boot step started
+sdkmanager=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
+sdkmanager exit=0 image_dir=/usr/local/lib/android/sdk/system-images/android-30/google_apis/x86_64
+avd exit=0 contents=shots30.avd shots30.ini 
+list-avds=shots30 
+emulator pid=3018
+booted after 12s
+booted=1 devices=List of devices attached emulator-5554	device  
+Physical size: 1080x2340
+pkg=studio.am.tahakart
+Performing Streamed Install
+Success
+Starting: Intent { cmp=studio.am.tahakart/.IntroVideoActivity }
+total 16652
+-rw-r--r-- 1 runner runner  802050 Jan  2 12:42 01-step.png
+-rw-r--r-- 1 runner runner  802050 Jan  2 12:42 02-step.png
+-rw-r--r-- 1 runner runner  802050 Jan  2 12:42 03-step.png
+-rw-r--r-- 1 runner runner  802050 Jan  2 12:43 04-step.png
+-rw-r--r-- 1 runner runner  802050 Jan  2 12:43 05-step.png
+-rw-r--r-- 1 runner runner  802050 Jan  2 12:43 06-step.png
+-rw-r--r-- 1 runner runner  802050 Jan  2 12:43 07-step.png
+-rw-r--r-- 1 runner runner  802050 Jan  2 12:43 08-step.png
+-rw-r--r-- 1 runner runner  802050 Jan  2 12:43 09-race.png
+-rw-r--r-- 1 runner runner  802050 Jan  2 12:43 10-race.png
+-rw-r--r-- 1 runner runner  802050 Jan  2 12:43 11-race.png
+-rw-r--r-- 1 runner runner  802050 Jan  2 12:43 12-race.png
+-rw-r--r-- 1 runner runner  802050 Jan  2 12:43 13-race.png
+-rw-r--r-- 1 runner runner  802050 Jan  2 12:43 14-race.png
+-rw-r--r-- 1 runner runner  802050 Jan  2 12:43 15-race.png
+-rw-r--r-- 1 runner runner  802050 Jan  2 12:43 16-race.png
+-rw-r--r-- 1 runner runner  802050 Jan  2 12:44 17-race.png
+-rw-r--r-- 1 runner runner  802050 Jan  2 12:44 18-race.png
+-rw-r--r-- 1 runner runner     195 Jan  2 12:40 avd.log
+-rw-r--r-- 1 runner runner  118483 Jan  2 12:44 emulator.log
+-rw-r--r-- 1 runner runner 2454336 Jan  2 12:44 logcat.txt
+-rw-r--r-- 1 runner runner   15716 Jan  2 12:39 sdkmanager.log
+-rw-r--r-- 1 runner runner     717 Jan  2 12:40 status.txt
+publishing
