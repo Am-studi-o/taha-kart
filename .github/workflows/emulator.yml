@@ -1,13 +1,15 @@
 name: emulator-shots
 
-# Fires only two ways: a manual dispatch, or a deliberate push to the "shots"
+# Fires two ways only: a manual dispatch, or a deliberate push to the "shots"
 # branch. An ordinary push never runs it. It builds nothing - the APK comes from
-# the newest successful android-apk run on "build".
+# the newest successful android-apk run on "build". Everything it learns is
+# written into /tmp/shots and published to the ci-shots branch, because job logs
+# are not readable from outside.
 on:
   workflow_dispatch:
     inputs:
       apk_run_id:
-        description: 'android-apk run id to take the APK from (blank = newest successful on this branch)'
+        description: 'android-apk run id to take the APK from (blank = newest successful on build)'
         required: false
         default: ''
       taps:
@@ -29,97 +31,118 @@ concurrency:
 jobs:
   shots:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
+    env:
+      SHOTS: /tmp/shots
     steps:
+      - name: Prep
+        run: |
+          mkdir -p /tmp/shots
+          echo "workflow started $(date -u)" > /tmp/shots/status.txt
+          echo "event: ${{ github.event_name }}" >> /tmp/shots/status.txt
+
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
-
-      - name: JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
 
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-          ls -l /dev/kvm || true
+          ls -l /dev/kvm >> /tmp/shots/status.txt 2>&1 || true
 
       - name: Fetch APK from the build run
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RID: ${{ inputs.apk_run_id }}
-          BRANCH: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || 'build' }}
         run: |
           set -euo pipefail
           mkdir -p /tmp/out
           if [ -z "${RID:-}" ]; then
-            RID=$(gh api "repos/${{ github.repository }}/actions/workflows/android.yml/runs?branch=${BRANCH}&status=success&per_page=1" --jq '.workflow_runs[0].id')
+            RID=$(gh api "repos/${{ github.repository }}/actions/workflows/android.yml/runs?branch=build&status=success&per_page=1" --jq '.workflow_runs[0].id')
           fi
-          echo "using android-apk run $RID"
+          echo "apk run: $RID" >> /tmp/shots/status.txt
           gh run download "$RID" -n apk -D /tmp/out
-          ls -l /tmp/out
-          if [ -z "$(ls -A /tmp/out 2>/dev/null)" ]; then echo "no apk in that run"; exit 1; fi
+          ls -l /tmp/out >> /tmp/shots/status.txt
+          test -n "$(ls -A /tmp/out)"
 
-      - name: Boot emulator, install, drive, screenshot
+      - name: Emulator up
+        run: |
+          set -x
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          export ANDROID_HOME="$SDK" ANDROID_SDK_ROOT="$SDK"
+          export PATH="$SDK/platform-tools:$SDK/emulator:$SDK/cmdline-tools/latest/bin:$PATH"
+          echo "boot step started" >> /tmp/shots/status.txt
+          SDKM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKM" ] || SDKM=$(find "$SDK" -name sdkmanager -type f | head -1)
+          yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+          "$SDKM" "system-images;android-30;google_apis;x86_64" "platform-tools" "emulator" > /tmp/shots/sdkmanager.log 2>&1 || tail -20 /tmp/shots/sdkmanager.log
+          AVDM="$SDK/cmdline-tools/latest/bin/avdmanager"
+          echo no | "$AVDM" create avd -n shots30 -k "system-images;android-30;google_apis;x86_64" -d pixel_5 --force > /tmp/shots/avd.log 2>&1 || tail -20 /tmp/shots/avd.log
+          nohup "$SDK/emulator/emulator" -avd shots30 -no-window -no-audio -no-boot-anim -no-snapshot \
+            -gpu swiftshader_indirect -camera-back none -camera-front none -verbose \
+            > /tmp/shots/emulator.log 2>&1 &
+          adb start-server
+          adb wait-for-device
+          for i in $(seq 1 100); do
+            b=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+            [ "$b" = "1" ] && { echo "booted after $((i*3))s" >> /tmp/shots/status.txt; break; }
+            sleep 3
+          done
+          adb shell getprop sys.boot_completed >> /tmp/shots/status.txt 2>&1 || true
+          adb shell wm size >> /tmp/shots/status.txt 2>&1 || true
+          adb devices >> /tmp/shots/status.txt 2>&1 || true
+
+      - name: Install, launch, drive, screenshot
         env:
           TAPS: ${{ inputs.taps }}
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 30
-          target: google_apis
-          arch: x86_64
-          profile: pixel_5
-          disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
-          script: |
-            set -x
-            APK=$(ls /tmp/out/*.apk | head -1)
-            AAPT=$(command -v aapt || ls "$ANDROID_HOME"/build-tools/*/aapt 2>/dev/null | tail -1)
-            echo "AAPT=$AAPT"
-            PKG=$("$AAPT" dump badging "$APK" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")
-            echo "PKG=$PKG"
-            adb install -r "$APK"
-            adb shell settings put global window_animation_scale 0
-            adb shell settings put global transition_animation_scale 0
-            adb shell settings put global animator_duration_scale 0
-            mkdir -p /tmp/shots
-            adb logcat -c || true
-            adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1
-            # wait for the first-run story screen to appear before touching anything
-            for i in $(seq 1 40); do
-              if adb logcat -d | grep -q "intro: pushed"; then echo "intro up after $i"; break; fi
-              sleep 2
+        run: |
+          exec 2>&1
+          set -x
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          export PATH="$SDK/platform-tools:$SDK/emulator:$SDK/cmdline-tools/latest/bin:$PATH"
+          APK=$(ls /tmp/out/*.apk | head -1)
+          AAPT=$(command -v aapt || ls "$SDK"/build-tools/*/aapt 2>/dev/null | tail -1)
+          PKG=$("$AAPT" dump badging "$APK" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")
+          echo "pkg=$PKG" >> /tmp/shots/status.txt
+          adb install -r "$APK" >> /tmp/shots/status.txt 2>&1 || true
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          adb logcat -c || true
+          adb shell am start -n "$PKG/.IntroVideoActivity" >> /tmp/shots/status.txt 2>&1 || \
+            adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >> /tmp/shots/status.txt 2>&1 || true
+          for i in $(seq 1 45); do
+            if adb logcat -d | grep -q "intro: pushed"; then echo "intro up after $((i*2))s" >> /tmp/shots/status.txt; break; fi
+            sleep 2
+          done
+          sleep 8
+          n=0
+          shoot() { n=$((n+1)); sleep "${1:-2}"; adb exec-out screencap -p > "/tmp/shots/$(printf '%02d' $n)-step.png" || true; }
+          shoot 1
+          if [ -n "${TAPS:-}" ]; then
+            IFS=',' read -ra TS <<< "$TAPS"
+            for t in "${TS[@]}"; do
+              IFS=':' read -r tx ty tsleep <<< "$t"
+              adb shell input tap "$tx" "$ty"; shoot "${tsleep:-2}"
             done
-            sleep 8
-            adb exec-out screencap -p > /tmp/shots/00-launch.png
-            n=0
-            tap() { adb shell input tap "$1" "$2"; }
-            shoot() { n=$((n+1)); sleep "${1:-2}"; adb exec-out screencap -p > "/tmp/shots/$(printf '%02d' $n)-step.png"; }
-            if [ -n "${TAPS:-}" ]; then
-              IFS=',' read -ra TS <<< "$TAPS"
-              for t in "${TS[@]}"; do
-                IFS=':' read -r tx ty tsleep <<< "$t"
-                tap "$tx" "$ty"; shoot "${tsleep:-2}"
-              done
-            else
-              # default walk: story -> menu -> quick race, screenshots every step
-              tap 1170 900;  shoot 4
-              tap 1170 1000; shoot 4
-              tap 1170 1000; shoot 4
-              tap 193 52;    shoot 5
-              tap 193 52;    shoot 5
-              tap 1170 700;  shoot 5
-              tap 1170 900;  shoot 6
-            fi
-            # during the race: a burst, so a driven frame is caught even if timing drifts
-            for i in $(seq 1 12); do adb exec-out screencap -p > "/tmp/shots/$(printf '%02d' $((n+i)))-race.png"; sleep 3; done
-            adb logcat -d > /tmp/shots/logcat.txt || true
-            ls -l /tmp/shots
+          else
+            adb shell input tap 1170 900;  shoot 4
+            adb shell input tap 1170 1000; shoot 4
+            adb shell input tap 1170 1000; shoot 4
+            adb shell input tap 193 52;    shoot 5
+            adb shell input tap 193 52;    shoot 5
+            adb shell input tap 1170 700;  shoot 5
+            adb shell input tap 1170 900;  shoot 6
+          fi
+          for i in $(seq 1 10); do
+            adb exec-out screencap -p > "/tmp/shots/$(printf '%02d' $((n+i)))-race.png" || true
+            sleep 3
+          done
+          adb logcat -d > /tmp/shots/logcat.txt 2>/dev/null || true
+          ls -l /tmp/shots >> /tmp/shots/status.txt
 
       - name: Upload screenshots
         if: always()
@@ -135,13 +158,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          if [ ! -d /tmp/shots ]; then echo "no shots dir"; exit 0; fi
-          rm -rf /tmp/pub && mkdir -p /tmp/pub
-          cp -r /tmp/shots/. /tmp/pub/
+          echo "publishing" >> /tmp/shots/status.txt || true
+          mkdir -p /tmp/pub
+          cp -r /tmp/shots/. /tmp/pub/ 2>/dev/null || true
           cd /tmp/pub
           git init -q -b ci-shots
           git config user.name "emulator-shots"
           git config user.email "actions@users.noreply.github.com"
           git add -A
-          git commit -q -m "emulator screenshots from run ${{ github.run_id }}"
+          git commit -q -m "emulator screenshots from run ${{ github.run_id }}" || echo "nothing to commit"
           git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ci-shots
