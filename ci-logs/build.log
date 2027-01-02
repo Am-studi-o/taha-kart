@@ -1,881 +1,4 @@
-racks/cornfield_crossing/ramp_1_non_rev.spm
-Update spm file: assets/data/tracks/scotland/water.spm
-Update spm file: assets/data/tracks/scotland/nessy.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/tracks/scotland/water2.spm
-Update spm file: assets/data/tracks/scotland/scotland_track.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/tracks/candela_city/caracalla_waterfall.spm
-Update spm file: assets/data/tracks/candela_city/elevator_a1.spm
-Update spm file: assets/data/tracks/candela_city/volcano_static.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/tracks/candela_city/SomeModel.spm
-Update spm file: assets/data/tracks/candela_city/car_traffic.spm
-Update spm file: assets/data/tracks/candela_city/gondola.spm
-Update spm file: assets/data/tracks/candela_city/water_canal.spm
-Update spm file: assets/data/tracks/candela_city/start_sign_pattern.spm
-Update spm file: assets/data/tracks/candela_city/start_sign_pattern_reverse.spm
-Update spm file: assets/data/tracks/candela_city/clockWork_a.spm
-Update spm file: assets/data/tracks/candela_city/elevator_a2.spm
-Update spm file: assets/data/tracks/candela_city/start_sign.spm
-Update spm file: assets/data/tracks/candela_city/clockWork_b.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/tracks/candela_city/candela_city_track.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/tracks/candela_city/toy_train.spm
-Update spm file: assets/data/tracks/candela_city/start_sign_reverse.spm
-Update spm file: assets/data/tracks/abyss/submarine_sphere_a.spm
-Update spm file: assets/data/tracks/abyss/water_flow_minor_a.spm
-Update spm file: assets/data/tracks/abyss/underwater_lights.spm
-Update spm file: assets/data/tracks/abyss/limit-mainbuilding.spm
-Update spm file: assets/data/tracks/abyss/start_checker_reverse.spm
-Update spm file: assets/data/tracks/abyss/abyss_track.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/tracks/abyss/windows_restaurant.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/tracks/abyss/sea-surface.spm
-Update spm file: assets/data/tracks/abyss/start_checker.spm
-Update spm file: assets/data/tracks/abyss/starting_sign_reverse.spm
-Update spm file: assets/data/tracks/abyss/big_windows_temple.spm
-Update spm file: assets/data/tracks/abyss/entrace_windows_temple.spm
-Update spm file: assets/data/tracks/abyss/starting_sign.spm
-Update spm file: assets/data/tracks/gran_paradiso_island/beachball_playable_b.spm
-Update spm file: assets/data/tracks/gran_paradiso_island/beachball_play_2.spm
-Update spm file: assets/data/tracks/gran_paradiso_island/landingField_fence_ghost.spm
-Update spm file: assets/data/tracks/gran_paradiso_island/airbing_512.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/tracks/gran_paradiso_island/limits.spm
-Update spm file: assets/data/tracks/gran_paradiso_island/gran_paradiso_island_track.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/tracks/gran_paradiso_island/airbing_behemoth.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/tracks/gran_paradiso_island/beachball_play.spm
-Update spm file: assets/data/tracks/gran_paradiso_island/blast_object.spm
-Update spm file: assets/data/tracks/gran_paradiso_island/airplane_contrail.spm
-Update spm file: assets/data/tracks/gran_paradiso_island/bagage_carrousel_1_a.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/tracks/gran_paradiso_island/airplane_minii_contrail.spm
-Update spm file: assets/data/tracks/gran_paradiso_island/start_sign.spm
-Update spm file: assets/data/tracks/gran_paradiso_island/waterfall-lagoon.spm
-Update spm file: assets/data/tracks/gran_paradiso_island/runway_skidway.spm
-Update spm file: assets/data/tracks/gran_paradiso_island/wooden_bridge_physics.spm
-Update spm file: assets/data/tracks/gran_paradiso_island/runway_mark.spm
-Update spm file: assets/data/tracks/gran_paradiso_island/beachball_playable_c.spm
-Update spm file: assets/data/tracks/gran_paradiso_island/beachball_playable_a.spm
-Update spm file: assets/data/tracks/gran_paradiso_island/start_sign_reverse.spm
-Update spm file: assets/data/tracks/gran_paradiso_island/baggage_belt.spm
-Update spm file: assets/data/tracks/snowtuxpeak/PanelDisplay.002.spm
-Update spm file: assets/data/tracks/snowtuxpeak/pillard_LOD180.spm
-Update spm file: assets/data/tracks/snowtuxpeak/PanelDisplay.001.spm
-Update spm file: assets/data/tracks/snowtuxpeak/PanelDisplay.006.spm
-Update spm file: assets/data/tracks/snowtuxpeak/pipe_LOD170.spm
-Update spm file: assets/data/tracks/snowtuxpeak/treelow1.spm
-Update spm file: assets/data/tracks/snowtuxpeak/PanelDisplay.005.spm
-Update spm file: assets/data/tracks/snowtuxpeak/PanelDisplay.009.spm
-Update spm file: assets/data/tracks/snowtuxpeak/pipe_LOD50.spm
-Update spm file: assets/data/tracks/snowtuxpeak/reset.spm
-Update spm file: assets/data/tracks/snowtuxpeak/wpill_LOD150.spm
-Update spm file: assets/data/tracks/snowtuxpeak/wpill_LOD50.spm
-Update spm file: assets/data/tracks/snowtuxpeak/PanelDisplay.004.spm
-Update spm file: assets/data/tracks/snowtuxpeak/treeMod1_LOD80.spm
-Update spm file: assets/data/tracks/snowtuxpeak/pillard_LOD70.spm
-Update spm file: assets/data/tracks/snowtuxpeak/PanelDisplay.007.spm
-Update spm file: assets/data/tracks/snowtuxpeak/Balloon.spm
-Update spm file: assets/data/tracks/snowtuxpeak/adScreen_LOD50.spm
-Update spm file: assets/data/tracks/snowtuxpeak/PanelDisplay.008.spm
-Update spm file: assets/data/tracks/snowtuxpeak/PanelDisplay.spm
-Update spm file: assets/data/tracks/snowtuxpeak/snowtuxpeak_track.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/tracks/snowtuxpeak/adScreen_LOD160.spm
-Update spm file: assets/data/tracks/snowtuxpeak/treeMod1_LOD170.spm
-Update spm file: assets/data/tracks/snowtuxpeak/PanelDisplay.003.spm
-Update spm file: assets/data/tracks/olivermath/limits.spm
-Update spm file: assets/data/tracks/olivermath/non_ctf_mesh.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/tracks/olivermath/olivermath_track.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/tracks/olivermath/easter_egg_ruler.spm
-Update spm file: assets/data/models/red_flag.spm
-Update spm file: assets/data/models/bubblegum-nolok.spm
-Update spm file: assets/data/models/parachute.spm
-Update spm file: assets/data/models/easter_egg.spm
-Update spm file: assets/data/models/cake.spm
-Update spm file: assets/data/models/trophy_silver.spm
-Update spm file: assets/data/models/gift-box.spm
-Update spm file: assets/data/models/trophy_gold.spm
-Update spm file: assets/data/models/trophy_platinum.spm
-Update spm file: assets/data/models/chest.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/models/nitrotank-small.spm
-Update spm file: assets/data/models/tire.spm
-Update spm file: assets/data/models/easter_ears.spm
-Update spm file: assets/data/models/nitrotank-big-low.spm
-Update spm file: assets/data/models/thunderbird.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/models/bomb.spm
-Update spm file: assets/data/models/rubber_ball.spm
-Update spm file: assets/data/models/gift-box-low.spm
-Update spm file: assets/data/models/nitrotank-small-low.spm
-Update spm file: assets/data/models/bubblegum_shield_nolok.spm
-Update spm file: assets/data/models/trophy_bronze.spm
-Update spm file: assets/data/models/plunger.spm
-Update spm file: assets/data/models/swatter_nolok.spm
-Update spm file: assets/data/models/christmas_hat.spm
-Update spm file: assets/data/models/blue_flag.spm
-Update spm file: assets/data/models/bubblegum-nolok-low.spm
-Update spm file: assets/data/models/bubblegum_shield.spm
-Update spm file: assets/data/models/anchor.spm
-Update spm file: assets/data/models/swatter.spm
-Update spm file: assets/data/models/banana.spm
-Update spm file: assets/data/models/bubblegum.spm
-Update spm file: assets/data/models/bubblegum-low.spm
-Update spm file: assets/data/models/banana-low.spm
-Update spm file: assets/data/models/bowling.spm
-Update spm file: assets/data/models/swatter_anim.spm
-Update spm file: assets/data/models/nitrotank-big.spm
-Update spm file: assets/data/karts/gnu/Carpet.spm
-Update spm file: assets/data/karts/gnu/gnu.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/karts/gnu/lantern_1.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/karts/beastie/wheel-front-right.spm
-Update spm file: assets/data/karts/beastie/tail_light.spm
-Update spm file: assets/data/karts/beastie/wheel-front-left.spm
-Update spm file: assets/data/karts/beastie/wheel-rear-right.spm
-Update spm file: assets/data/karts/beastie/godette.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/karts/beastie/wheel-rear-left.spm
-Update spm file: assets/data/karts/konqi/wheel-front-right.spm
-Update spm file: assets/data/karts/konqi/tail_light.spm
-Update spm file: assets/data/karts/konqi/konqi.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/karts/konqi/wheel-front-left.spm
-Update spm file: assets/data/karts/konqi/wheel-rear-right.spm
-Update spm file: assets/data/karts/konqi/wheel-rear-left.spm
-Update spm file: assets/data/karts/wilber/wheel-front-right.spm
-Update spm file: assets/data/karts/wilber/headlight_2.spm
-Update spm file: assets/data/karts/wilber/wheel-front-left.spm
-Update spm file: assets/data/karts/wilber/wilber.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/karts/wilber/wheel-rear-right.spm
-Update spm file: assets/data/karts/wilber/headlight_1.spm
-Update spm file: assets/data/karts/wilber/wheel-rear-left.spm
-Update spm file: assets/data/karts/tux/wheel-front-right.spm
-Update spm file: assets/data/karts/tux/headlight.spm
-Update spm file: assets/data/karts/tux/wheel-front-left.spm
-Update spm file: assets/data/karts/tux/tux.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/karts/tux/wheel-rear-right.spm
-Update spm file: assets/data/karts/tux/wheel-rear-left.spm
-Update spm file: assets/data/library/stklib_aztekTorch_a/stklib_aztekTorch_a_main.spm
-Update spm file: assets/data/library/stklib_mailbox_a/stklib_mailbox_a_main.spm
-Update spm file: assets/data/library/stklib_fishSkeleton_a/stklib_fishSkeleton_a_main.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/library/hd_metalWoodOldChestTop_a/hd_metalWoodOldChestTop_a_main.spm
-Update spm file: assets/data/library/stklib_silvianHouse_b/stklib_silvianHouse_b_main.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/library/stklib_cartraffic_a/car_a.spm
-Update spm file: assets/data/library/stklib_cartraffic_a/car_c.spm
-Update spm file: assets/data/library/stklib_cartraffic_a/car_b.spm
-Update spm file: assets/data/library/hd_palmTree_a/hd_palmTree_a_col.spm
-Update spm file: assets/data/library/hd_palmTree_a/hd_palmTree_a_main.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/library/stklib_balcony_a/stklib_balcony_a.spm
-Update spm file: assets/data/library/stklib_ferryWheels_a/stklib_ferryWheels_a_wheel.spm
-Update spm file: assets/data/library/stklib_ferryWheels_a/stklib_ferryWheels_a_pod-a.spm
-Update spm file: assets/data/library/stklib_ferryWheels_a/stklib_ferryWheels_a_main.spm
-Update spm file: assets/data/library/stklib_partyFlags_a/stklib_partyFlags_a_main.spm
-Update spm file: assets/data/library/stklib_autumnTree_e/stklib_autumnTree_e_low.spm
-Update spm file: assets/data/library/stklib_autumnTree_e/stklib_autumnTree_e_physics.spm
-Update spm file: assets/data/library/stklib_autumnTree_e/stklib_autumnTree_e_high.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/library/stklib_autumnTree_e/stklib_autumnTree_e_medium.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
-Update spm file: assets/data/library/stklib_aztekGirlCheering_a/stklib_aztekGirlCheering_a_main.spm
-./generate_assets.sh: line 553: echo: write error: Broken pipe
-./generate_assets.sh: line 561: echo: write error: Broken pipe
-./generate_assets.sh: line 578: echo: write error: Broken pipe
+: write error: Broken pipe
 ./generate_assets.sh: line 578: echo: write error: Broken pipe
 ./generate_assets.sh: line 578: echo: write error: Broken pipe
 ./generate_assets.sh: line 578: echo: write error: Broken pipe
@@ -5717,3 +4840,753 @@ to suppress it.
 [ 47%] Building C object sharedlib/CMakeFiles/jpeg.dir/__/jdmerge.c.o
 [ 47%] Building C object CMakeFiles/turbojpeg-static.dir/jdmainct.c.o
 [ 47%] Building C object CMakeFiles/jpeg-static.dir/jdmarker.c.o
+[ 48%] Building C object CMakeFiles/jpeg-static.dir/jdmaster.c.o
+[ 48%] Building C object CMakeFiles/turbojpeg-static.dir/jdmarker.c.o
+[ 49%] Building C object CMakeFiles/turbojpeg-static.dir/jdmaster.c.o
+[ 49%] Building C object CMakeFiles/turbojpeg.dir/jdicc.c.o
+[ 49%] Building C object CMakeFiles/turbojpeg.dir/jdinput.c.o
+[ 49%] Building C object CMakeFiles/turbojpeg-static.dir/jdmerge.c.o
+[ 49%] Building C object sharedlib/CMakeFiles/jpeg.dir/__/jdphuff.c.o
+[ 50%] Building C object CMakeFiles/turbojpeg.dir/jdmainct.c.o
+[ 50%] Building C object CMakeFiles/jpeg-static.dir/jdmerge.c.o
+[ 50%] Building C object CMakeFiles/turbojpeg.dir/jdmarker.c.o
+[ 51%] Building C object sharedlib/CMakeFiles/jpeg.dir/__/jdpostct.c.o
+[ 51%] Building C object sharedlib/CMakeFiles/jpeg.dir/__/jdsample.c.o
+[ 51%] Building C object CMakeFiles/turbojpeg-static.dir/jdphuff.c.o
+[ 52%] Building C object CMakeFiles/turbojpeg-static.dir/jdpostct.c.o
+[ 52%] Building C object sharedlib/CMakeFiles/jpeg.dir/__/jdtrans.c.o
+[ 52%] Building C object CMakeFiles/turbojpeg-static.dir/jdsample.c.o
+[ 53%] Building C object sharedlib/CMakeFiles/jpeg.dir/__/jerror.c.o
+[ 53%] Building C object CMakeFiles/jpeg-static.dir/jdphuff.c.o
+[ 53%] Building C object CMakeFiles/turbojpeg.dir/jdmaster.c.o
+[ 53%] Building C object sharedlib/CMakeFiles/jpeg.dir/__/jfdctflt.c.o
+[ 53%] Building C object sharedlib/CMakeFiles/jpeg.dir/__/jfdctfst.c.o
+[ 53%] Building C object CMakeFiles/turbojpeg-static.dir/jdtrans.c.o
+[ 54%] Building C object CMakeFiles/turbojpeg.dir/jdmerge.c.o
+[ 55%] Building C object CMakeFiles/jpeg-static.dir/jdpostct.c.o
+[ 57%] Building C object CMakeFiles/turbojpeg-static.dir/jerror.c.o
+[ 56%] Building C object sharedlib/CMakeFiles/jpeg.dir/__/jfdctint.c.o
+[ 57%] Building C object CMakeFiles/turbojpeg.dir/jdphuff.c.o
+[ 57%] Building C object CMakeFiles/jpeg-static.dir/jdsample.c.o
+[ 57%] Building C object CMakeFiles/turbojpeg-static.dir/jfdctflt.c.o
+[ 57%] Building C object sharedlib/CMakeFiles/jpeg.dir/__/jidctflt.c.o
+[ 57%] Building C object sharedlib/CMakeFiles/jpeg.dir/__/jidctfst.c.o
+[ 57%] Building C object CMakeFiles/turbojpeg-static.dir/jfdctfst.c.o
+[ 57%] Building C object CMakeFiles/turbojpeg-static.dir/jfdctint.c.o
+[ 57%] Building C object CMakeFiles/turbojpeg.dir/jdpostct.c.o
+[ 57%] Building C object CMakeFiles/jpeg-static.dir/jdtrans.c.o
+[ 57%] Building C object sharedlib/CMakeFiles/jpeg.dir/__/jidctint.c.o
+[ 58%] Building C object CMakeFiles/turbojpeg.dir/jdsample.c.o
+[ 59%] Building C object CMakeFiles/jpeg-static.dir/jerror.c.o
+[ 60%] Building C object CMakeFiles/turbojpeg-static.dir/jidctflt.c.o
+[ 60%] Building C object CMakeFiles/jpeg-static.dir/jfdctflt.c.o
+[ 60%] Building C object CMakeFiles/turbojpeg.dir/jdtrans.c.o
+[ 61%] Building C object sharedlib/CMakeFiles/jpeg.dir/__/jidctred.c.o
+[ 61%] Building C object CMakeFiles/turbojpeg.dir/jerror.c.o
+[ 61%] Building C object CMakeFiles/jpeg-static.dir/jfdctfst.c.o
+[ 61%] Building C object CMakeFiles/turbojpeg-static.dir/jidctfst.c.o
+[ 61%] Building C object CMakeFiles/turbojpeg.dir/jfdctflt.c.o
+[ 61%] Building C object CMakeFiles/turbojpeg-static.dir/jidctint.c.o
+[ 61%] Building C object CMakeFiles/jpeg-static.dir/jfdctint.c.o
+[ 62%] Building C object CMakeFiles/turbojpeg.dir/jfdctfst.c.o
+[ 62%] Building C object sharedlib/CMakeFiles/jpeg.dir/__/jquant1.c.o
+[ 63%] Building C object CMakeFiles/jpeg-static.dir/jidctflt.c.o
+[ 63%] Building C object CMakeFiles/turbojpeg.dir/jfdctint.c.o
+[ 63%] Building C object CMakeFiles/jpeg-static.dir/jidctfst.c.o
+[ 63%] Building C object CMakeFiles/jpeg-static.dir/jidctint.c.o
+[ 63%] Building C object CMakeFiles/turbojpeg.dir/jidctflt.c.o
+[ 63%] Building C object sharedlib/CMakeFiles/jpeg.dir/__/jquant2.c.o
+[ 64%] Building C object CMakeFiles/turbojpeg-static.dir/jidctred.c.o
+[ 65%] Building C object CMakeFiles/turbojpeg.dir/jidctfst.c.o
+[ 65%] Building C object CMakeFiles/turbojpeg.dir/jidctint.c.o
+[ 65%] Building C object CMakeFiles/turbojpeg-static.dir/jquant1.c.o
+[ 66%] Building C object CMakeFiles/jpeg-static.dir/jidctred.c.o
+[ 67%] Building C object sharedlib/CMakeFiles/jpeg.dir/__/jutils.c.o
+[ 67%] Building C object sharedlib/CMakeFiles/jpeg.dir/__/jmemmgr.c.o
+[ 67%] Building C object CMakeFiles/turbojpeg-static.dir/jquant2.c.o
+[ 67%] Building C object CMakeFiles/jpeg-static.dir/jquant1.c.o
+[ 67%] Building C object CMakeFiles/turbojpeg.dir/jidctred.c.o
+[ 67%] Building C object sharedlib/CMakeFiles/jpeg.dir/__/jmemnobs.c.o
+[ 68%] Building C object CMakeFiles/turbojpeg-static.dir/jutils.c.o
+[ 70%] Building C object sharedlib/CMakeFiles/jpeg.dir/__/jaricom.c.o
+[ 70%] Building C object CMakeFiles/jpeg-static.dir/jquant2.c.o
+[ 70%] Building C object CMakeFiles/turbojpeg.dir/jquant1.c.o
+[ 70%] Building C object CMakeFiles/turbojpeg-static.dir/jmemmgr.c.o
+[ 70%] Building C object sharedlib/CMakeFiles/jpeg.dir/__/jcarith.c.o
+[ 70%] Building C object CMakeFiles/turbojpeg.dir/jquant2.c.o
+[ 70%] Building C object CMakeFiles/turbojpeg-static.dir/jmemnobs.c.o
+[ 71%] Building C object CMakeFiles/turbojpeg-static.dir/jaricom.c.o
+[ 71%] Building C object sharedlib/CMakeFiles/jpeg.dir/__/jdarith.c.o
+[ 72%] Building C object CMakeFiles/jpeg-static.dir/jutils.c.o
+[ 72%] Building C object CMakeFiles/turbojpeg-static.dir/jcarith.c.o
+[ 72%] Building C object CMakeFiles/turbojpeg.dir/jutils.c.o
+[ 72%] Building C object CMakeFiles/jpeg-static.dir/jmemmgr.c.o
+[ 72%] Building C object CMakeFiles/turbojpeg-static.dir/jdarith.c.o
+[ 72%] Building C object CMakeFiles/turbojpeg.dir/jmemmgr.c.o
+[ 72%] Linking C shared library ../libjpeg.so
+[ 72%] Building C object CMakeFiles/jpeg-static.dir/jmemnobs.c.o
+[ 72%] Built target jpeg
+[ 73%] Building C object CMakeFiles/turbojpeg.dir/jmemnobs.c.o
+[ 74%] Building C object CMakeFiles/jpeg-static.dir/jaricom.c.o
+[ 74%] Building C object CMakeFiles/turbojpeg-static.dir/turbojpeg.c.o
+[ 74%] Building C object CMakeFiles/turbojpeg.dir/jaricom.c.o
+[ 74%] Building C object CMakeFiles/jpeg-static.dir/jcarith.c.o
+[ 75%] Building C object CMakeFiles/turbojpeg-static.dir/transupp.c.o
+[ 75%] Building C object sharedlib/CMakeFiles/cjpeg.dir/__/cjpeg.c.o
+[ 75%] Building C object CMakeFiles/turbojpeg.dir/jcarith.c.o
+[ 76%] Building C object CMakeFiles/turbojpeg.dir/jdarith.c.o
+[ 76%] Building C object sharedlib/CMakeFiles/cjpeg.dir/__/cdjpeg.c.o
+[ 76%] Building C object CMakeFiles/jpeg-static.dir/jdarith.c.o
+[ 76%] Building C object sharedlib/CMakeFiles/cjpeg.dir/__/rdgif.c.o
+[ 76%] Building C object CMakeFiles/turbojpeg.dir/turbojpeg.c.o
+[ 77%] Building C object sharedlib/CMakeFiles/cjpeg.dir/__/rdppm.c.o
+[ 77%] Linking C static library libjpeg.a
+[ 77%] Built target jpeg-static
+[ 78%] Building C object sharedlib/CMakeFiles/djpeg.dir/__/djpeg.c.o
+[ 79%] Building C object sharedlib/CMakeFiles/jpegtran.dir/__/jpegtran.c.o
+[ 79%] Building C object sharedlib/CMakeFiles/cjpeg.dir/__/rdswitch.c.o
+[ 79%] Building C object sharedlib/CMakeFiles/jpegtran.dir/__/cdjpeg.c.o
+[ 79%] Building C object sharedlib/CMakeFiles/djpeg.dir/__/cdjpeg.c.o
+[ 79%] Building C object sharedlib/CMakeFiles/jpegtran.dir/__/rdswitch.c.o
+[ 79%] Building C object sharedlib/CMakeFiles/djpeg.dir/__/rdcolmap.c.o
+[ 79%] Building C object sharedlib/CMakeFiles/cjpeg.dir/__/rdbmp.c.o
+[ 80%] Building C object sharedlib/CMakeFiles/jpegtran.dir/__/transupp.c.o
+[ 80%] Building C object CMakeFiles/turbojpeg.dir/transupp.c.o
+[ 80%] Building C object CMakeFiles/turbojpeg-static.dir/jdatadst-tj.c.o
+[ 81%] Building C object sharedlib/CMakeFiles/djpeg.dir/__/rdswitch.c.o
+[ 81%] Building C object CMakeFiles/turbojpeg-static.dir/jdatasrc-tj.c.o
+[ 82%] Building C object sharedlib/CMakeFiles/cjpeg.dir/__/rdtarga.c.o
+[ 83%] Building C object CMakeFiles/turbojpeg-static.dir/rdbmp.c.o
+[ 83%] Building C object sharedlib/CMakeFiles/djpeg.dir/__/wrgif.c.o
+[ 83%] Building C object sharedlib/CMakeFiles/djpeg.dir/__/wrppm.c.o
+[ 83%] Linking C executable ../cjpeg
+[ 83%] Built target cjpeg
+[ 83%] Building C object sharedlib/CMakeFiles/jcstest.dir/__/jcstest.c.o
+[ 84%] Building C object sharedlib/CMakeFiles/djpeg.dir/__/wrbmp.c.o
+[ 84%] Building C object CMakeFiles/turbojpeg-static.dir/rdppm.c.o
+[ 85%] Linking C executable ../jcstest
+[ 85%] Built target jcstest
+[ 85%] Building C object CMakeFiles/cjpeg-static.dir/cjpeg.c.o
+[ 85%] Building C object sharedlib/CMakeFiles/djpeg.dir/__/wrtarga.c.o
+[ 85%] Building C object CMakeFiles/turbojpeg-static.dir/wrbmp.c.o
+[ 85%] Linking C executable ../djpeg
+[ 86%] Building C object CMakeFiles/cjpeg-static.dir/cdjpeg.c.o
+[ 86%] Built target djpeg
+[ 86%] Building C object CMakeFiles/djpeg-static.dir/djpeg.c.o
+[ 86%] Building C object CMakeFiles/cjpeg-static.dir/rdgif.c.o
+[ 87%] Building C object CMakeFiles/turbojpeg-static.dir/wrppm.c.o
+[ 87%] Linking C executable ../jpegtran
+[ 87%] Built target jpegtran
+[ 87%] Building C object CMakeFiles/jpegtran-static.dir/jpegtran.c.o
+[ 87%] Linking C static library libturbojpeg.a
+[ 88%] Building C object CMakeFiles/turbojpeg.dir/jdatadst-tj.c.o
+[ 88%] Built target turbojpeg-static
+[ 88%] Building C object CMakeFiles/cjpeg-static.dir/rdppm.c.o
+[ 89%] Building C object CMakeFiles/djpeg-static.dir/cdjpeg.c.o
+[ 90%] Building C object CMakeFiles/jpegtran-static.dir/cdjpeg.c.o
+[ 90%] Building C object CMakeFiles/turbojpeg.dir/jdatasrc-tj.c.o
+[ 90%] Building C object CMakeFiles/djpeg-static.dir/rdcolmap.c.o
+[ 90%] Building C object CMakeFiles/turbojpeg.dir/rdbmp.c.o
+[ 90%] Building C object CMakeFiles/jpegtran-static.dir/rdswitch.c.o
+[ 90%] Building C object CMakeFiles/djpeg-static.dir/rdswitch.c.o
+[ 90%] Building C object CMakeFiles/jpegtran-static.dir/transupp.c.o
+[ 91%] Building C object CMakeFiles/djpeg-static.dir/wrgif.c.o
+[ 91%] Building C object CMakeFiles/cjpeg-static.dir/rdswitch.c.o
+[ 92%] Building C object CMakeFiles/turbojpeg.dir/rdppm.c.o
+[ 92%] Building C object CMakeFiles/djpeg-static.dir/wrbmp.c.o
+[ 92%] Building C object CMakeFiles/djpeg-static.dir/wrppm.c.o
+[ 93%] Building C object CMakeFiles/cjpeg-static.dir/rdbmp.c.o
+[ 94%] Building C object CMakeFiles/djpeg-static.dir/wrtarga.c.o
+[ 94%] Building C object CMakeFiles/cjpeg-static.dir/rdtarga.c.o
+[ 94%] Building C object CMakeFiles/tjunittest-static.dir/tjunittest.c.o
+[ 94%] Building C object CMakeFiles/turbojpeg.dir/wrbmp.c.o
+[ 94%] Linking C executable djpeg-static
+[ 94%] Linking C executable cjpeg-static
+[ 94%] Built target djpeg-static
+[ 95%] Building C object CMakeFiles/tjbench-static.dir/tjbench.c.o
+[ 95%] Built target cjpeg-static
+[ 95%] Building C object CMakeFiles/turbojpeg.dir/wrppm.c.o
+[ 95%] Building C object CMakeFiles/tjbench-static.dir/tjutil.c.o
+[ 95%] Building C object CMakeFiles/tjunittest-static.dir/tjutil.c.o
+[ 95%] Linking C shared library libturbojpeg.so
+[ 95%] Building C object CMakeFiles/tjunittest-static.dir/md5/md5.c.o
+[ 95%] Built target turbojpeg
+[ 95%] Building C object CMakeFiles/tjunittest.dir/tjunittest.c.o
+[ 96%] Building C object CMakeFiles/tjunittest-static.dir/md5/md5hl.c.o
+[ 96%] Building C object CMakeFiles/tjbench.dir/tjbench.c.o
+[ 96%] Linking C executable tjunittest-static
+[ 96%] Linking C executable tjbench-static
+[ 96%] Built target tjunittest-static
+[ 97%] Building C object CMakeFiles/tjexample.dir/tjexample.c.o
+[ 97%] Built target tjbench-static
+[ 98%] Building C object CMakeFiles/tjunittest.dir/tjutil.c.o
+[ 99%] Linking C executable jpegtran-static
+[ 99%] Building C object CMakeFiles/tjbench.dir/tjutil.c.o
+[ 99%] Built target jpegtran-static
+[ 99%] Building C object CMakeFiles/tjunittest.dir/md5/md5.c.o
+[ 99%] Building C object CMakeFiles/tjunittest.dir/md5/md5hl.c.o
+[ 99%] Linking C executable tjexample
+[100%] Linking C executable tjunittest
+[100%] Built target tjexample
+[100%] Built target tjunittest
+[100%] Linking C executable tjbench
+[100%] Built target tjbench
+Compiling x86_64 libogg
+CMake Warning (deprecated) at CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- The C compiler identification is Clang 19.0.0
+-- The CXX compiler identification is Clang 19.0.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/local/lib/android/sdk/ndk/28.1.13356709/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android21-clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/local/lib/android/sdk/ndk/28.1.13356709/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android21-clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring libogg 1.3.5
+-- Looking for include file inttypes.h
+-- Looking for include file inttypes.h - found
+-- Looking for include file stdint.h
+-- Looking for include file stdint.h - found
+-- Looking for include file sys/types.h
+-- Looking for include file sys/types.h - found
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for stddef.h
+-- Looking for stddef.h - found
+-- Check size of int16_t
+-- Check size of int16_t - done
+-- Check size of uint16_t
+-- Check size of uint16_t - done
+-- Check size of u_int16_t
+-- Check size of u_int16_t - done
+-- Check size of int32_t
+-- Check size of int32_t - done
+-- Check size of uint32_t
+-- Check size of uint32_t - done
+-- Check size of u_int32_t
+-- Check size of u_int32_t - done
+-- Check size of int64_t
+-- Check size of int64_t - done
+-- Check size of short
+-- Check size of short - done
+-- Check size of int
+-- Check size of int - done
+-- Check size of long
+-- Check size of long - done
+-- Check size of long long
+-- Check size of long long - done
+-- Configuring done (1.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/runner/work/taha-kart/taha-kart/android/deps-x86_64/libogg
+[ 14%] Building C object CMakeFiles/test_bitwise.dir/src/bitwise.c.o
+[ 28%] Building C object CMakeFiles/ogg.dir/src/bitwise.c.o
+[ 42%] Building C object CMakeFiles/ogg.dir/src/framing.c.o
+[ 57%] Building C object CMakeFiles/test_framing.dir/src/framing.c.o
+[ 71%] Linking C static library libogg.a
+[ 71%] Built target ogg
+[ 85%] Linking C executable test_bitwise
+[ 85%] Built target test_bitwise
+[100%] Linking C executable test_framing
+[100%] Built target test_framing
+Compiling x86_64 libvorbis
+CMake Warning (deprecated) at CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- The C compiler identification is Clang 19.0.0
+-- The CXX compiler identification is Clang 19.0.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/local/lib/android/sdk/ndk/28.1.13356709/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android21-clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/local/lib/android/sdk/ndk/28.1.13356709/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android21-clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring vorbis 1.3.7
+-- Looking for floor in m
+-- Looking for floor in m - found
+-- Found Ogg: /home/runner/work/taha-kart/taha-kart/android/deps-x86_64/libogg/libogg.a
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/runner/work/taha-kart/taha-kart/android/deps-x86_64/libvorbis
+[  4%] Building C object lib/CMakeFiles/vorbis.dir/mdct.c.o
+[  8%] Building C object lib/CMakeFiles/vorbis.dir/smallft.c.o
+[ 12%] Building C object lib/CMakeFiles/vorbis.dir/block.c.o
+[ 20%] Building C object lib/CMakeFiles/vorbis.dir/envelope.c.o
+[ 16%] Building C object lib/CMakeFiles/vorbis.dir/window.c.o
+[ 24%] Building C object lib/CMakeFiles/vorbis.dir/lsp.c.o
+[ 28%] Building C object lib/CMakeFiles/vorbis.dir/lpc.c.o
+[ 32%] Building C object lib/CMakeFiles/vorbis.dir/analysis.c.o
+[ 36%] Building C object lib/CMakeFiles/vorbis.dir/synthesis.c.o
+[ 40%] Building C object lib/CMakeFiles/vorbis.dir/psy.c.o
+[ 44%] Building C object lib/CMakeFiles/vorbis.dir/info.c.o
+[ 48%] Building C object lib/CMakeFiles/vorbis.dir/floor1.c.o
+[ 52%] Building C object lib/CMakeFiles/vorbis.dir/floor0.c.o
+[ 56%] Building C object lib/CMakeFiles/vorbis.dir/res0.c.o
+[ 60%] Building C object lib/CMakeFiles/vorbis.dir/mapping0.c.o
+[ 64%] Building C object lib/CMakeFiles/vorbis.dir/registry.c.o
+[ 68%] Building C object lib/CMakeFiles/vorbis.dir/codebook.c.o
+[ 72%] Building C object lib/CMakeFiles/vorbis.dir/sharedbook.c.o
+[ 76%] Building C object lib/CMakeFiles/vorbis.dir/lookup.c.o
+[ 80%] Building C object lib/CMakeFiles/vorbis.dir/bitrate.c.o
+[ 84%] Linking C static library libvorbis.a
+[ 84%] Built target vorbis
+[ 92%] Building C object lib/CMakeFiles/vorbisfile.dir/vorbisfile.c.o
+[ 92%] Building C object lib/CMakeFiles/vorbisenc.dir/vorbisenc.c.o
+[ 96%] Linking C static library libvorbisfile.a
+[ 96%] Built target vorbisfile
+[100%] Linking C static library libvorbisenc.a
+[100%] Built target vorbisenc
+Compiling x86_64 shaderc
+/home/runner/work/taha-kart/taha-kart/android/deps-x86_64/shaderc/third_party/glslang
+  IS NOT TOP-LEVEL GIT DIRECTORY.
+/home/runner/work/taha-kart/taha-kart/android/deps-x86_64/shaderc/third_party/spirv-headers
+  IS NOT TOP-LEVEL GIT DIRECTORY.
+/home/runner/work/taha-kart/taha-kart/android/deps-x86_64/shaderc/third_party/googletest
+  IS NOT TOP-LEVEL GIT DIRECTORY.
+/home/runner/work/taha-kart/taha-kart/android/deps-x86_64/shaderc/third_party/effcee
+  IS NOT TOP-LEVEL GIT DIRECTORY.
+/home/runner/work/taha-kart/taha-kart/android/deps-x86_64/shaderc/third_party/spirv-tools
+  IS NOT TOP-LEVEL GIT DIRECTORY.
+/home/runner/work/taha-kart/taha-kart/android/deps-x86_64/shaderc/third_party/re2
+  IS NOT TOP-LEVEL GIT DIRECTORY.
+CMake Warning (deprecated) at CMakeLists.txt:15 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- The C compiler identification is Clang 19.0.0
+-- The CXX compiler identification is Clang 19.0.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/local/lib/android/sdk/ndk/28.1.13356709/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android21-clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/local/lib/android/sdk/ndk/28.1.13356709/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android21-clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Shaderc: build type is "Release".
+-- Configuring Shaderc to avoid building tests.
+-- Configuring Shaderc to avoid building examples.
+-- Configuring Shaderc to check copyrights.
+-- asciidoctor was not found - no documentation will be generated
+CMake Warning (policy) at cmake/setup_build.cmake:52 (find_package):
+  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  CMakeLists.txt:74 (include)
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+-- Found PythonInterp: /usr/bin/python3 (found suitable version "3.14.4", minimum required is "3")
+-- Performing Test COMPILER_SUPPORTS_FALLTHROUGH_WARNING
+-- Performing Test COMPILER_SUPPORTS_FALLTHROUGH_WARNING - Success
+-- Performing Test COMPILER_SUPPORTS_EXTRA_SEMI_WARNING
+-- Performing Test COMPILER_SUPPORTS_EXTRA_SEMI_WARNING - Success
+CMake Warning (policy) at cmake/setup_build.cmake:17 (find_package):
+  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  CMakeLists.txt:99 (find_host_package)
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+-- Performing Test COMPILER_SUPPORTS_PIC
+-- Performing Test COMPILER_SUPPORTS_PIC - Success
+CMake Warning (deprecated) at third_party/spirv-headers/CMakeLists.txt:31 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+CMake Warning (policy) at third_party/spirv-headers/CMakeLists.txt:47 (option):
+  Policy CMP0077 is not set: option() honors normal variables.  Run "cmake
+  --help-policy CMP0077" for policy details.  Use the cmake_policy command to
+  set the policy and suppress this warning.
+
+  For compatibility with older versions of CMake, option is clearing the
+  normal variable 'SPIRV_HEADERS_SKIP_EXAMPLES'.
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+CMake Warning (deprecated) at third_party/spirv-tools/CMakeLists.txt:15 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+CMake Warning (policy) at third_party/spirv-tools/CMakeLists.txt:78 (option):
+  Policy CMP0077 is not set: option() honors normal variables.  Run "cmake
+  --help-policy CMP0077" for policy details.  Use the cmake_policy command to
+  set the policy and suppress this warning.
+
+  For compatibility with older versions of CMake, option is clearing the
+  normal variable 'SKIP_SPIRV_TOOLS_INSTALL'.
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+CMake Warning (policy) at cmake/setup_build.cmake:17 (find_package):
+  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  third_party/spirv-tools/CMakeLists.txt:250 (find_host_package)
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+CMake Warning (policy) at cmake/setup_build.cmake:17 (find_package):
+  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  third_party/glslang/CMakeLists.txt:316 (find_host_package)
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+-- optimizer enabled
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Looking for pthread_create in pthreads
+-- Looking for pthread_create in pthreads - not found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - not found
+-- Check if compiler accepts -pthread
+-- Check if compiler accepts -pthread - yes
+-- Found Threads: TRUE
+-- Configuring done (0.8s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/runner/work/taha-kart/taha-kart/android/deps-x86_64/shaderc
+[  0%] Check copyright
+[  0%] Built target shaderc_static-pkg-config
+[  0%] Built target shaderc-pkg-config
+[  0%] Built target shaderc_combined-pkg-config
+[  0%] Update build-version.inc in the SPIRV-Tools build directory (if necessary).
+[  0%] Built target spirv-tools-pkg-config
+[  0%] Built target spirv-tools-shared-pkg-config
+[  1%] Generate info tables for SPIR-V vunified1 core instructions and operands.
+[  1%] Generate tables based on the SPIR-V XML registry.
+[  1%] Generate enum-string mapping for SPIR-V vunified1.
+[  1%] Built target check-copyright
+[  1%] Built target spirv-tools-build-version
+[  1%] Generate language specific header for NonSemanticShaderDebugInfo100.
+[  1%] Generate extended instruction tables for spv-amd-shader-explicit-vertex-parameter.
+[  1%] Generate extended instruction tables for spv-amd-shader-trinary-minmax.
+[  1%] Built target enum_string_mapping
+[  1%] Built target core_tables
+[  1%] Built target spirv-tools-header-NonSemanticShaderDebugInfo100
+[  2%] Generate extended instruction tables for spv-amd-gcn-shader.
+[  2%] Generate extended instruction tables for spv-amd-shader-ballot.
+[  2%] Generate extended instruction tables for debuginfo.
+[  2%] Built target spv-tools-spv-amd-gs
+[  2%] Built target spv-tools-spv-amd-sb
+[  2%] Built target spv-tools-debuginfo
+[  3%] Built target spv-tools-spv-amd-sevp
+[  3%] Generate extended instruction tables for opencl.debuginfo.100.
+[  3%] Generate extended instruction tables for nonsemantic.shader.debuginfo.100.
+[  3%] Generate extended instruction tables for nonsemantic.clspvreflection.
+[  4%] Generate language specific header for DebugInfo.
+[  4%] Built target spv-tools-spv-amd-stm
+[  4%] Generate language specific header for OpenCLDebugInfo100.
+[  4%] Built target spv-tools-shdi100
+[  4%] Built target spv-tools-clspvreflection
+[  4%] Building CXX object third_party/glslang/glslang/CMakeFiles/GenericCodeGen.dir/GenericCodeGen/CodeGen.cpp.o
+[  4%] Building CXX object third_party/glslang/glslang/CMakeFiles/GenericCodeGen.dir/GenericCodeGen/Link.cpp.o
+[  4%] Built target spirv-tools-header-OpenCLDebugInfo100
+[  4%] Building CXX object third_party/glslang/OGLCompilersDLL/CMakeFiles/OGLCompiler.dir/InitializeDll.cpp.o
+[  4%] Built target spv-tools-cldi100
+[  5%] Building CXX object third_party/glslang/glslang/OSDependent/Unix/CMakeFiles/OSDependent.dir/ossource.cpp.o
+[  5%] Built target spirv-tools-header-DebugInfo
+[  5%] Building CXX object third_party/glslang/SPIRV/CMakeFiles/SPVRemapper.dir/SPVRemapper.cpp.o
+[  5%] Linking CXX static library libOSDependent.a
+[  5%] Built target OSDependent
+[  5%] Building CXX object third_party/glslang/hlsl/CMakeFiles/HLSL.dir/stub.cpp.o
+[  6%] Linking CXX static library libHLSL.a
+[  6%] Built target HLSL
+[  6%] Update build-version.inc in the Shaderc build directory (if necessary).
+[  6%] Built target build-version
+[  6%] Generate info tables for GLSL extended instructions and operands vunified1.
+[  7%] Generate info tables for OpenCL extended instructions and operands vunified1.
+[  7%] Linking CXX static library libOGLCompiler.a
+[  7%] Built target OGLCompiler
+[  7%] Building CXX object third_party/glslang/SPIRV/CMakeFiles/SPVRemapper.dir/doc.cpp.o
+[  7%] Built target extinst_tables
+[  7%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/util/bit_vector.cpp.o
+[  8%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/util/parse_number.cpp.o
+[  8%] Linking CXX static library libGenericCodeGen.a
+[  8%] Built target GenericCodeGen
+[  8%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/util/bit_vector.cpp.o
+[  9%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/util/parse_number.cpp.o
+[  9%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/util/string_utils.cpp.o
+[  9%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/assembly_grammar.cpp.o
+[  9%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/cmake_pch.hxx.pch
+[  9%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/binary.cpp.o
+[  9%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/util/string_utils.cpp.o
+[  9%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/assembly_grammar.cpp.o
+[  9%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/binary.cpp.o
+[ 10%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/diagnostic.cpp.o
+[ 11%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/diagnostic.cpp.o
+[ 11%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/glslang_tab.cpp.o
+[ 11%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/disassemble.cpp.o
+[ 11%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/disassemble.cpp.o
+[ 12%] Linking CXX static library libSPVRemapper.a
+[ 12%] Built target SPVRemapper
+[ 12%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/enum_string_mapping.cpp.o
+[ 12%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/attribute.cpp.o
+[ 12%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/ext_inst.cpp.o
+[ 12%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/enum_string_mapping.cpp.o
+[ 13%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/Constant.cpp.o
+[ 13%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/ext_inst.cpp.o
+[ 14%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/extensions.cpp.o
+[ 14%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/iomapper.cpp.o
+[ 15%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/extensions.cpp.o
+[ 15%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/libspirv.cpp.o
+[ 15%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/name_mapper.cpp.o
+[ 15%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/InfoSink.cpp.o
+[ 15%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/libspirv.cpp.o
+[ 15%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/Initialize.cpp.o
+[ 15%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/name_mapper.cpp.o
+[ 15%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/opcode.cpp.o
+[ 15%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/opcode.cpp.o
+[ 16%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/operand.cpp.o
+[ 17%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/IntermTraverse.cpp.o
+[ 17%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/Intermediate.cpp.o
+[ 18%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/operand.cpp.o
+[ 18%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/ParseContextBase.cpp.o
+[ 18%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/ParseHelper.cpp.o
+[ 18%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/parsed_operand.cpp.o
+[ 18%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/parsed_operand.cpp.o
+[ 19%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/PoolAlloc.cpp.o
+[ 19%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/print.cpp.o
+[ 19%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/print.cpp.o
+[ 19%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/software_version.cpp.o
+[ 19%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/RemoveTree.cpp.o
+[ 20%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/spirv_endian.cpp.o
+[ 20%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/software_version.cpp.o
+[ 20%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/spirv_fuzzer_options.cpp.o
+[ 21%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/spirv_endian.cpp.o
+[ 21%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/Scan.cpp.o
+[ 21%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/spirv_fuzzer_options.cpp.o
+[ 21%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/ShaderLang.cpp.o
+[ 21%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/spirv_optimizer_options.cpp.o
+[ 21%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/spirv_reducer_options.cpp.o
+[ 21%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/spirv_optimizer_options.cpp.o
+[ 21%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/spirv_reducer_options.cpp.o
+[ 22%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/spirv_target_env.cpp.o
+[ 23%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/spirv_target_env.cpp.o
+[ 23%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/spirv_validator_options.cpp.o
+[ 23%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/spirv_validator_options.cpp.o
+[ 23%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/table.cpp.o
+[ 23%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/table.cpp.o
+[ 24%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/SpirvIntrinsics.cpp.o
+[ 24%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/text.cpp.o
+[ 25%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/text_handler.cpp.o
+[ 25%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/text.cpp.o
+[ 26%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/text_handler.cpp.o
+[ 26%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate.cpp.o
+[ 26%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_adjacency.cpp.o
+[ 26%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate.cpp.o
+[ 26%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/SymbolTable.cpp.o
+[ 26%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_adjacency.cpp.o
+[ 26%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/Versions.cpp.o
+[ 26%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_annotation.cpp.o
+[ 26%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_annotation.cpp.o
+[ 27%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_arithmetics.cpp.o
+[ 27%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/intermOut.cpp.o
+[ 28%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/limits.cpp.o
+[ 28%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/linkValidate.cpp.o
+[ 28%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_atomics.cpp.o
+[ 29%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_arithmetics.cpp.o
+[ 29%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_barriers.cpp.o
+[ 29%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_atomics.cpp.o
+[ 29%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/parseConst.cpp.o
+[ 29%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_barriers.cpp.o
+[ 29%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/reflection.cpp.o
+[ 30%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/preprocessor/Pp.cpp.o
+[ 30%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_bitwise.cpp.o
+[ 31%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_builtins.cpp.o
+[ 31%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_capability.cpp.o
+[ 31%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_bitwise.cpp.o
+[ 31%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_cfg.cpp.o
+[ 31%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/preprocessor/PpAtom.cpp.o
+[ 31%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/preprocessor/PpContext.cpp.o
+[ 32%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_builtins.cpp.o
+[ 32%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/preprocessor/PpScanner.cpp.o
+[ 32%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_capability.cpp.o
+[ 33%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/preprocessor/PpTokens.cpp.o
+[ 33%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/MachineIndependent/propagateNoContraction.cpp.o
+[ 33%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/HLSL/hlslAttributes.cpp.o
+[ 33%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/HLSL/hlslParseHelper.cpp.o
+[ 34%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/HLSL/hlslScanContext.cpp.o
+[ 34%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_cfg.cpp.o
+[ 34%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_composites.cpp.o
+[ 34%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_composites.cpp.o
+[ 35%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_constants.cpp.o
+[ 35%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_conversion.cpp.o
+[ 35%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/HLSL/hlslOpMap.cpp.o
+[ 36%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_constants.cpp.o
+[ 36%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_debug.cpp.o
+[ 36%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/HLSL/hlslTokenStream.cpp.o
+[ 36%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_conversion.cpp.o
+[ 36%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_debug.cpp.o
+[ 36%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_decorations.cpp.o
+[ 37%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_derivatives.cpp.o
+[ 37%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/HLSL/hlslGrammar.cpp.o
+[ 37%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_extensions.cpp.o
+[ 37%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_execution_limitations.cpp.o
+[ 38%] Building CXX object third_party/glslang/glslang/CMakeFiles/MachineIndependent.dir/HLSL/hlslParseables.cpp.o
+[ 38%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_decorations.cpp.o
+[ 38%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_function.cpp.o
+[ 38%] Linking CXX static library libMachineIndependent.a
+[ 38%] Built target MachineIndependent
+[ 39%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_id.cpp.o
+[ 39%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_image.cpp.o
+[ 39%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_interfaces.cpp.o
+[ 39%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_instruction.cpp.o
+[ 40%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_layout.cpp.o
+[ 41%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_derivatives.cpp.o
+[ 41%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_literals.cpp.o
+[ 41%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_extensions.cpp.o
+[ 41%] Building CXX object third_party/glslang/glslang/CMakeFiles/glslang.dir/CInterface/glslang_c_interface.cpp.o
+[ 41%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_execution_limitations.cpp.o
+[ 41%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_logicals.cpp.o
+[ 41%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_function.cpp.o
+[ 41%] Linking CXX static library libglslang.a
+[ 41%] Built target glslang
+[ 41%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_memory.cpp.o
+[ 42%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_memory_semantics.cpp.o
+[ 43%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_id.cpp.o
+[ 43%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_image.cpp.o
+[ 43%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_mesh_shading.cpp.o
+[ 43%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_interfaces.cpp.o
+[ 43%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_instruction.cpp.o
+[ 44%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_layout.cpp.o
+[ 44%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_misc.cpp.o
+[ 44%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_mode_setting.cpp.o
+[ 44%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_literals.cpp.o
+[ 45%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_non_uniform.cpp.o
+[ 45%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_logicals.cpp.o
+[ 45%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_primitives.cpp.o
+[ 45%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_memory.cpp.o
+[ 45%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_ray_query.cpp.o
+[ 45%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_ray_tracing.cpp.o
+[ 45%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_ray_tracing_reorder.cpp.o
+[ 46%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_scopes.cpp.o
+[ 46%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_small_type_uses.cpp.o
+[ 47%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_memory_semantics.cpp.o
+[ 47%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validate_type.cpp.o
+[ 47%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/basic_block.cpp.o
+[ 47%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_mesh_shading.cpp.o
+[ 48%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/construct.cpp.o
+[ 48%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_misc.cpp.o
+[ 48%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_mode_setting.cpp.o
+[ 48%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_non_uniform.cpp.o
+[ 48%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/function.cpp.o
+[ 49%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_primitives.cpp.o
+[ 49%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_ray_query.cpp.o
+[ 49%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_ray_tracing.cpp.o
+[ 49%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/instruction.cpp.o
+[ 49%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_ray_tracing_reorder.cpp.o
+[ 50%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_scopes.cpp.o
+[ 50%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_small_type_uses.cpp.o
+[ 50%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/validation_state.cpp.o
+[ 50%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validate_type.cpp.o
+[ 51%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-shared.dir/util/timer.cpp.o
+[ 51%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/basic_block.cpp.o
+[ 52%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/construct.cpp.o
+[ 52%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/function.cpp.o
+[ 52%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/instruction.cpp.o
+[ 52%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/val/validation_state.cpp.o
+[ 53%] Building CXX object third_party/spirv-tools/source/CMakeFiles/SPIRV-Tools-static.dir/util/timer.cpp.o
+[ 53%] Linking CXX shared library libSPIRV-Tools-shared.so
+[ 53%] Built target SPIRV-Tools-shared
+[ 53%] Linking CXX static library libSPIRV-Tools.a
+[ 53%] Built target SPIRV-Tools-static
+[ 54%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/fix_func_call_arguments.cpp.o
+[ 54%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/aggressive_dead_code_elim_pass.cpp.o
+[ 54%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/amd_ext_to_khr.cpp.o
+[ 54%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/basic_block.cpp.o
+[ 54%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/analyze_live_input_pass.cpp.o
+[ 55%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/block_merge_pass.cpp.o
+[ 55%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/block_merge_util.cpp.o
+[ 55%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/build_module.cpp.o
+[ 55%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/ccp_pass.cpp.o
+[ 56%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/cfg_cleanup_pass.cpp.o
+[ 56%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/cfg.cpp.o
+[ 56%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/code_sink.cpp.o
+[ 56%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/combine_access_chains.cpp.o
+[ 57%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/compact_ids_pass.cpp.o
+[ 57%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/composite.cpp.o
+[ 57%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/const_folding_rules.cpp.o
+[ 57%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/constants.cpp.o
+[ 58%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/control_dependence.cpp.o
+[ 58%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/convert_to_sampled_image_pass.cpp.o
+[ 58%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/convert_to_half_pass.cpp.o
+[ 58%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/copy_prop_arrays.cpp.o
+[ 59%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/dataflow.cpp.o
+[ 59%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/dead_branch_elim_pass.cpp.o
+[ 59%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/dead_insert_elim_pass.cpp.o
+[ 59%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/dead_variable_elimination.cpp.o
+[ 60%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/decoration_manager.cpp.o
+[ 60%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/debug_info_manager.cpp.o
+[ 60%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/def_use_manager.cpp.o
+[ 60%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/desc_sroa.cpp.o
+[ 61%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/desc_sroa_util.cpp.o
+[ 61%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/dominator_analysis.cpp.o
+[ 61%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/dominator_tree.cpp.o
+[ 61%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/eliminate_dead_constant_pass.cpp.o
+[ 62%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/eliminate_dead_functions_pass.cpp.o
+[ 62%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/eliminate_dead_functions_util.cpp.o
+[ 62%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/eliminate_dead_io_components_pass.cpp.o
+[ 62%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/eliminate_dead_members_pass.cpp.o
+[ 63%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/eliminate_dead_output_stores_pass.cpp.o
+[ 63%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/feature_manager.cpp.o
+[ 63%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/fix_storage_class.cpp.o
+[ 63%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/flatten_decoration_pass.cpp.o
+[ 64%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/fold.cpp.o
+[ 64%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/folding_rules.cpp.o
+[ 64%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/fold_spec_constant_op_and_composite_pass.cpp.o
+[ 64%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/freeze_spec_constant_value_pass.cpp.o
+[ 65%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/function.cpp.o
+[ 65%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/graphics_robust_access_pass.cpp.o
+[ 65%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/if_conversion.cpp.o
+[ 65%] Building CXX object third_party/spirv-tools/source/opt/CMakeFiles/SPIRV-Tools-opt.dir/inline_exhaustive_pass.cpp.o
