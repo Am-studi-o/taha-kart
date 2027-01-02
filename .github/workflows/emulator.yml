@@ -146,13 +146,15 @@ jobs:
               adb shell input tap "$tx" "$ty"; shoot "${tsleep:-2}"
             done
           else
-            adb shell input tap 1170 900;  shoot 4
-            adb shell input tap 1170 1000; shoot 4
-            adb shell input tap 1170 1000; shoot 4
-            adb shell input tap 193 52;    shoot 5
-            adb shell input tap 193 52;    shoot 5
-            adb shell input tap 1170 700;  shoot 5
-            adb shell input tap 1170 900;  shoot 6
+            # the emulator screen is 1578x728 landscape, not the phone's 2340x1080
+            adb shell input tap 789 554;  shoot 5   # "apply" on the input-device dialog
+            shoot 3
+            adb shell input tap 789 600;  shoot 4   # main menu, centre column
+            shoot 3
+            adb shell input tap 789 420;  shoot 4
+            adb shell input tap 400 500;  shoot 4
+            adb shell input tap 1100 500; shoot 4
+            adb shell input tap 789 560;  shoot 6
           fi
           for i in $(seq 1 10); do
             adb exec-out screencap -p > "/tmp/shots/$(printf '%02d' $((n+i)))-race.png" || true
