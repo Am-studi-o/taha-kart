@@ -83,8 +83,14 @@ jobs:
           timeout 900 "$SDKM" --install "system-images;android-30;google_apis;x86_64" "platform-tools" "emulator" > /tmp/shots/sdkmanager.log 2>&1
           say "sdkmanager exit=$? image_dir=$(ls -d "$SDK"/system-images/android-30/google_apis/x86_64 2>/dev/null || echo missing)"
           AVDM="$SDK/cmdline-tools/latest/bin/avdmanager"
+          # avdmanager and the emulator must agree on where the AVD lives; on this
+          # image the default ($HOME/.android/avd) was never created, so the AVD
+          # landed nowhere the emulator looked. Pin it explicitly.
+          export ANDROID_AVD_HOME=/tmp/avd
+          mkdir -p /tmp/avd
           echo no | timeout 180 "$AVDM" create avd -n shots30 -k "system-images;android-30;google_apis;x86_64" -d pixel_5 --force > /tmp/shots/avd.log 2>&1
-          say "avd exit=$? home=$(ls -d "$HOME"/.android/avd 2>/dev/null || echo none)"
+          say "avd exit=$? contents=$(ls /tmp/avd | tr '\n' ' ')"
+          say "list-avds=$(timeout 60 "$SDK/emulator/emulator" -list-avds | tr '\n' ' ')"
           nohup "$SDK/emulator/emulator" -avd shots30 -no-window -no-audio -no-boot-anim -no-snapshot \
             -gpu swiftshader_indirect -camera-back none -camera-front none -verbose \
             > /tmp/shots/emulator.log 2>&1 &
@@ -110,6 +116,7 @@ jobs:
           TAPS: ${{ inputs.taps }}
         run: |
           exec 2>&1
+          set +e
           set -x
           SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           export PATH="$SDK/platform-tools:$SDK/emulator:$SDK/cmdline-tools/latest/bin:$PATH"
