@@ -1,7 +1,8 @@
 name: emulator-shots
 
-# Manual only. Nothing here fires on a push: the APK comes from the newest
-# successful android-apk run on the chosen branch, so this never costs a build.
+# Fires only two ways: a manual dispatch, or a deliberate push to the "shots"
+# branch. An ordinary push never runs it. It builds nothing - the APK comes from
+# the newest successful android-apk run on "build".
 on:
   workflow_dispatch:
     inputs:
@@ -13,6 +14,9 @@ on:
         description: 'comma-separated tap script: x:y:sleep_after_seconds'
         required: false
         default: ''
+
+  push:
+    branches: [shots]
 
 permissions:
   contents: write
@@ -49,7 +53,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RID: ${{ inputs.apk_run_id }}
-          BRANCH: ${{ github.ref_name }}
+          BRANCH: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || 'build' }}
         run: |
           set -euo pipefail
           mkdir -p /tmp/out
@@ -75,7 +79,9 @@ jobs:
           script: |
             set -x
             APK=$(ls /tmp/out/*.apk | head -1)
-            PKG=$(aapt dump badging "$APK" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")
+            AAPT=$(command -v aapt || ls "$ANDROID_HOME"/build-tools/*/aapt 2>/dev/null | tail -1)
+            echo "AAPT=$AAPT"
+            PKG=$("$AAPT" dump badging "$APK" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")
             echo "PKG=$PKG"
             adb install -r "$APK"
             adb shell settings put global window_animation_scale 0
